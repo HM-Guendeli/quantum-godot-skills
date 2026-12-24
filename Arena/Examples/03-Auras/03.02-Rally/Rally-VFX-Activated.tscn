@@ -8,17 +8,18 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSpinner.cs" id="6_VfxSpinner"]
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Flag.tres" id="7_VFX-Rally-Flag"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Cloth.obj" id="8_Cloth"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="9_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Dust.tres" id="10_VFX-Rally-Dust"]
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Ring.tres" id="11_VFX-Rally-Ring"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="12_Quad-XZ"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGround.cs" id="13_VfxGround"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Blood-Mote.tres" id="14_VFX-Rally-Blood-Mote"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Poison-Spark.tres" id="15_VFX-Rally-Poison-Spark"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="16_VfxDestroyAfter"]
 [ext_resource type="Animation" path="res://Arena/Examples/03-Auras/03.02-Rally/Rally-VFX-Activated.tres" id="17_Rally-VFX-Activated"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="18_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="19_VfxStopOnDespawn"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Dust-Gpu.tres" id="gpu0_VFX-Rally-Dust-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Blood-Mote-Gpu.tres" id="gpu3_VFX-Rally-Blood-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Poison-Spark-Gpu.tres" id="gpu4_VFX-Rally-Poison-Spark-Gpu"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -59,6 +60,131 @@ _data = {
 &"Rally-VFX-Activated": ExtResource("17_Rally-VFX-Activated")
 }
 
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_1"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_3"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_4"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_2")
+shader_parameter/gravity = -0.05
+shader_parameter/lifetime = Vector2(0.4, 0.6)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 2
+shader_parameter/shape_angle = 70
+shader_parameter/shape_radius = 0.15
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.3, 0.5)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_1")
+shader_parameter/speed = Vector2(1, 2)
+shader_parameter/start_delay = 0.22
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_5"]
+gradient = SubResource("Gradient_3")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_6"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_5")
+shader_parameter/gravity = -0.2
+shader_parameter/lifetime = Vector2(0.9, 1.4)
+shader_parameter/rate = 16
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 0.25
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0.3
+shader_parameter/size = Vector2(0.05, 0.09)
+shader_parameter/speed = Vector2(0.8, 1.4)
+shader_parameter/start_delay = 0.22
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_7"]
+gradient = SubResource("Gradient_4")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_8"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_7")
+shader_parameter/gravity = -0.1
+shader_parameter/lifetime = Vector2(0.6, 1)
+shader_parameter/orbital = 3
+shader_parameter/rate = 24
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 1.25
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0.1
+shader_parameter/size = Vector2(0.05, 0.1)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_9"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_5")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_10"]
+gradient = SubResource("Gradient_6")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_11"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_10")
+shader_parameter/gravity = -0.05
+shader_parameter/lifetime = Vector2(0.4, 0.6)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 2
+shader_parameter/shape_angle = 70
+shader_parameter/shape_radius = 0.15
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.3, 0.5)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_9")
+shader_parameter/speed = Vector2(1, 2)
+shader_parameter/start_delay = 0.57
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_12"]
+gradient = SubResource("Gradient_7")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_13"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_12")
+shader_parameter/gravity = -0.2
+shader_parameter/lifetime = Vector2(0.9, 1.4)
+shader_parameter/rate = 16
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 0.25
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0.3
+shader_parameter/size = Vector2(0.05, 0.09)
+shader_parameter/speed = Vector2(0.8, 1.4)
+shader_parameter/start_delay = 0.57
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_14"]
+gradient = SubResource("Gradient_8")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_15"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_14")
+shader_parameter/gravity = -0.1
+shader_parameter/lifetime = Vector2(0.6, 1)
+shader_parameter/orbital = 3
+shader_parameter/rate = 24
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 1.25
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0.1
+shader_parameter/size = Vector2(0.05, 0.1)
+shader_parameter/start_delay = 0.35
+
 [node name="Rally-VFX-Activated" type="Node3D"]
 transform = Transform3D(0.888582, 0, 0, 0, 0.888582, 0, 0, 0, 0.888582, 0, 0, 0)
 script = ExtResource("1_SkillViewObjectNode")
@@ -94,25 +220,21 @@ material_override = ExtResource("7_VFX-Rally-Flag")
 cast_shadow = 0
 mesh = ExtResource("8_Cloth")
 
-[node name="Plant" type="Node3D" parent="."]
+[node name="Plant" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 2.2)
-script = ExtResource("9_VfxParticles")
-Duration = 0.3
-StartDelay = 0.22
-Gravity = -0.05
-Lifetime = Vector2(0.4, 0.6)
-Speed = Vector2(1, 2)
-Size = Vector2(0.3, 0.5)
-Rotation2D = Vector2(0, 6.283185)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(10)
-Shape = 2
-ShapeRadius = 0.15
-ShapeAngle = 70
-ShapeRotation = Vector3(-90, 0, 0)
-SizeOverLifetime = SubResource("Curve_1")
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("10_VFX-Rally-Dust")
+material_override = ExtResource("gpu0_VFX-Rally-Dust-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 10
+lifetime = 0.87
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_4")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Pulse" type="MeshInstance3D" parent="."]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0.02, 2.2)
@@ -127,40 +249,37 @@ SearchAbove = 0.5
 MaxDistance = 6
 Follow = false
 
-[node name="Motes" type="Node3D" parent="."]
+[node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 2.2)
-script = ExtResource("9_VfxParticles")
-Duration = 2.4
-StartDelay = 0.22
-Gravity = -0.2
-Lifetime = Vector2(0.9, 1.4)
-Speed = Vector2(0.8, 1.4)
-Size = Vector2(0.05, 0.09)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 16
-Shape = 4
-ShapeRadius = 0.25
-ShapeThickness = 0.3
-ShapeRotation = Vector3(-90, 0, 0)
-ColorOverLifetime = SubResource("Gradient_3")
-Material = ExtResource("14_VFX-Rally-Blood-Mote")
+material_override = ExtResource("gpu3_VFX-Rally-Blood-Mote-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 38
+lifetime = 4.07
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_6")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Deco-Sparkle" type="Node3D" parent="."]
+[node name="Deco-Sparkle" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-script = ExtResource("9_VfxParticles")
-Duration = 2.6
-Gravity = -0.1
-Lifetime = Vector2(0.6, 1)
-Size = Vector2(0.05, 0.1)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 24
-Shape = 4
-ShapeRadius = 1.25
-ShapeThickness = 0.1
-ShapeRotation = Vector3(-90, 0, 0)
-OrbitalY = 3
-ColorOverLifetime = SubResource("Gradient_4")
-Material = ExtResource("15_VFX-Rally-Poison-Spark")
+material_override = ExtResource("gpu4_VFX-Rally-Poison-Spark-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 62
+lifetime = 3.65
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_8")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Echo-1" type="Node3D" parent="."]
 transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
@@ -197,25 +316,21 @@ material_override = ExtResource("7_VFX-Rally-Flag")
 cast_shadow = 0
 mesh = ExtResource("8_Cloth")
 
-[node name="Plant" type="Node3D" parent="Echo-1"]
+[node name="Plant" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 2.2)
-script = ExtResource("9_VfxParticles")
-Duration = 0.3
-StartDelay = 0.57
-Gravity = -0.05
-Lifetime = Vector2(0.4, 0.6)
-Speed = Vector2(1, 2)
-Size = Vector2(0.3, 0.5)
-Rotation2D = Vector2(0, 6.283185)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(10)
-Shape = 2
-ShapeRadius = 0.15
-ShapeAngle = 70
-ShapeRotation = Vector3(-90, 0, 0)
-SizeOverLifetime = SubResource("Curve_5")
-ColorOverLifetime = SubResource("Gradient_6")
-Material = ExtResource("10_VFX-Rally-Dust")
+material_override = ExtResource("gpu0_VFX-Rally-Dust-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 10
+lifetime = 1.22
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_11")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Pulse" type="MeshInstance3D" parent="Echo-1"]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0.02, 2.2)
@@ -230,41 +345,37 @@ SearchAbove = 0.5
 MaxDistance = 6
 Follow = false
 
-[node name="Motes" type="Node3D" parent="Echo-1"]
+[node name="Motes" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 2.2)
-script = ExtResource("9_VfxParticles")
-Duration = 2.4
-StartDelay = 0.57
-Gravity = -0.2
-Lifetime = Vector2(0.9, 1.4)
-Speed = Vector2(0.8, 1.4)
-Size = Vector2(0.05, 0.09)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 16
-Shape = 4
-ShapeRadius = 0.25
-ShapeThickness = 0.3
-ShapeRotation = Vector3(-90, 0, 0)
-ColorOverLifetime = SubResource("Gradient_7")
-Material = ExtResource("14_VFX-Rally-Blood-Mote")
+material_override = ExtResource("gpu3_VFX-Rally-Blood-Mote-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 38
+lifetime = 4.42
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_13")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Deco-Sparkle" type="Node3D" parent="Echo-1"]
+[node name="Deco-Sparkle" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-script = ExtResource("9_VfxParticles")
-Duration = 2.6
-StartDelay = 0.35
-Gravity = -0.1
-Lifetime = Vector2(0.6, 1)
-Size = Vector2(0.05, 0.1)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 24
-Shape = 4
-ShapeRadius = 1.25
-ShapeThickness = 0.1
-ShapeRotation = Vector3(-90, 0, 0)
-OrbitalY = 3
-ColorOverLifetime = SubResource("Gradient_8")
-Material = ExtResource("15_VFX-Rally-Poison-Spark")
+material_override = ExtResource("gpu4_VFX-Rally-Poison-Spark-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 62
+lifetime = 4
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_15")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="DestroyAfter" type="Node" parent="."]
 script = ExtResource("16_VfxDestroyAfter")

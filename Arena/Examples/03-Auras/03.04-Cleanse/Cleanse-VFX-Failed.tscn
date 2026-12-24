@@ -1,10 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="2_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.04-Cleanse/Materials/VFX-Cleanse-White-Glow.tres" id="3_VFX-Cleanse-White-Glow"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="4_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="5_VfxStopOnDespawn"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.04-Cleanse/Materials/VFX-Cleanse-White-Glow-Gpu.tres" id="gpu0_VFX-Cleanse-White-Glow-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -15,23 +16,45 @@ point_count = 3
 offsets = PackedFloat32Array(0, 0.050004, 0.4, 0.6, 1)
 colors = PackedColorArray(0.6, 0.6, 0.65, 0, 0.562497, 0.562497, 0.612497, 1, 0.3, 0.3, 0.35, 1, 0.366667, 0.366667, 0.416667, 1, 0.5, 0.5, 0.55, 0)
 
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_1"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_3"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_4"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_2")
+shader_parameter/lifetime = Vector2(0.28, 0.336)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.01
+shader_parameter/size = Vector2(0.7, 0.8)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_1")
+shader_parameter/tint = Vector4(0.55, 0.56, 0.6, 1)
+
 [node name="Cleanse-VFX-Failed" type="Node3D"]
 script = ExtResource("1_SkillViewObjectNode")
 
-[node name="Flicker" type="Node3D" parent="."]
+[node name="Flicker" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.35)
-script = ExtResource("2_VfxParticles")
-Duration = 0.3
-Lifetime = Vector2(0.28, 0.336)
-Size = Vector2(0.7, 0.8)
-Rotation2D = Vector2(0, 6.283185)
-Color = Color(0.55, 0.56, 0.6, 1)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(1)
-ShapeRadius = 0.01
-SizeOverLifetime = SubResource("Curve_1")
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("3_VFX-Cleanse-White-Glow")
+material_override = ExtResource("gpu0_VFX-Cleanse-White-Glow-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 1
+lifetime = 0.386
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_4")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="DestroyAfter" type="Node" parent="."]
 script = ExtResource("4_VfxDestroyAfter")

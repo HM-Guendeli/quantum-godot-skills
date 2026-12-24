@@ -3,12 +3,13 @@
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.01-Slash/Materials/VFX-Slash-Arc.tres" id="2_VFX-Slash-Arc"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="3_Quad-XZ"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="4_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.01-Slash/Materials/VFX-Slash-Spark.tres" id="5_VFX-Slash-Spark"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="6_VfxDestroyAfter"]
 [ext_resource type="Animation" path="res://Arena/Examples/01-Basics/01.01-Slash/Slash-VFX-Activated.tres" id="7_Slash-VFX-Activated"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="8_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="9_VfxStopOnDespawn"]
+[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.01-Slash/Materials/VFX-Slash-Spark-Gpu.tres" id="gpu0_VFX-Slash-Spark-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.250004, 1)
@@ -18,6 +19,27 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 _data = {
 &"Slash-VFX-Activated": ExtResource("7_Slash-VFX-Activated")
 }
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_1"]
+gradient = SubResource("Gradient_1")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_2"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_3"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_1")
+shader_parameter/gravity = 0.5
+shader_parameter/lifetime = Vector2(0.12, 0.24)
+shader_parameter/render = 1
+shader_parameter/shape = 2
+shader_parameter/shape_angle = 60
+shader_parameter/shape_radius = 0.7
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.07, 0.17)
+shader_parameter/speed = Vector2(4, 7.5)
+shader_parameter/start_delay = 0.23
+shader_parameter/velocity_scale = 0.018
 
 [node name="Slash-VFX-Activated" type="Node3D"]
 script = ExtResource("1_SkillViewObjectNode")
@@ -36,25 +58,21 @@ material_override = ExtResource("2_VFX-Slash-Arc")
 cast_shadow = 0
 mesh = ExtResource("3_Quad-XZ")
 
-[node name="Sparks" type="Node3D" parent="."]
+[node name="Sparks" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 1.7)
-script = ExtResource("4_VfxParticles")
-Duration = 0.4
-StartDelay = 0.23
-Gravity = 0.5
-Lifetime = Vector2(0.12, 0.24)
-Speed = Vector2(4, 7.5)
-Size = Vector2(0.07, 0.17)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(10)
-Shape = 2
-ShapeRadius = 0.7
-ShapeAngle = 60
-ShapeRotation = Vector3(-90, 0, 0)
-ColorOverLifetime = SubResource("Gradient_1")
-Render = 1
-VelocityScale = 0.018
-Material = ExtResource("5_VFX-Slash-Spark")
+material_override = ExtResource("gpu0_VFX-Slash-Spark-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 10
+lifetime = 0.52
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_3")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="DestroyAfter" type="Node" parent="."]
 script = ExtResource("6_VfxDestroyAfter")

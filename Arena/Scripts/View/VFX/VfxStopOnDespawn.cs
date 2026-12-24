@@ -9,7 +9,7 @@ using Godot;
 /// </summary>
 [GlobalClass]
 public partial class VfxStopOnDespawn : VfxBehaviour {
-  VfxParticles[] _systems;
+  VfxGpuParticles[] _systems;
   float _time;
   float _duration;
 
@@ -32,7 +32,7 @@ public partial class VfxStopOnDespawn : VfxBehaviour {
     if (delay <= 0) {
       return;
     }
-    _systems = Find<VfxParticles>(Target).ToArray();
+    _systems = Find<VfxGpuParticles>(Target).ToArray();
     _time = 0;
     _duration = delay;
     foreach (var system in _systems) {

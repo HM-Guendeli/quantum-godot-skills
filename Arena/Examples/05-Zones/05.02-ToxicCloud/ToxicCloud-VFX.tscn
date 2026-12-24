@@ -1,17 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="1_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Fog.tres" id="2_VFX-ToxicCloud-Fog"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Spore.tres" id="3_VFX-ToxicCloud-Spore"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Star.tres" id="4_VFX-ToxicCloud-Star"]
 [ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Disc.tres" id="5_VFX-ToxicCloud-Disc"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="6_Quad-XZ"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGround.cs" id="7_VfxGround"]
 [ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Ring.tres" id="8_VFX-ToxicCloud-Ring"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Splash.tres" id="9_VFX-ToxicCloud-Splash"]
 [ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/ToxicCloud-VFX-Spawn.tres" id="10_ToxicCloud-VFX-Spawn"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="11_VfxAnimation"]
 [ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/ToxicCloud-VFX-Pool.tres" id="12_ToxicCloud-VFX-Pool"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Fog-Gpu.tres" id="gpu0_VFX-ToxicCloud-Fog-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Spore-Gpu.tres" id="gpu3_VFX-ToxicCloud-Spore-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Star-Gpu.tres" id="gpu4_VFX-ToxicCloud-Star-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Splash-Gpu.tres" id="gpu5_VFX-ToxicCloud-Splash-Gpu"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -68,61 +69,171 @@ _data = {
 &"ToxicCloud-VFX-Pool": ExtResource("12_ToxicCloud-VFX-Pool")
 }
 
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_1"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_3"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_4"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_2")
+shader_parameter/gravity = -0.01
+shader_parameter/lifetime = Vector2(2, 3)
+shader_parameter/one_shot = false
+shader_parameter/orbital = 0.25
+shader_parameter/rate = 14
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 2.2
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(1.6, 2.4)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_1")
+shader_parameter/slots = 14
+shader_parameter/speed = Vector2(0.1, 0.3)
+shader_parameter/spin_max = Vector3(0, 0, 0.261799)
+shader_parameter/spin_min = Vector3(0, 0, -0.261799)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_5"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_3")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_6"]
+gradient = SubResource("Gradient_4")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_7"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_6")
+shader_parameter/gravity = -0.05
+shader_parameter/lifetime = Vector2(0.8, 1.3)
+shader_parameter/one_shot = false
+shader_parameter/rate = 10
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 2.4
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.12, 0.24)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_5")
+shader_parameter/slots = 10
+shader_parameter/speed = Vector2(0.3, 0.6)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_8"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_5")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_9"]
+gradient = SubResource("Gradient_6")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_10"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_9")
+shader_parameter/gravity = -0.05
+shader_parameter/lifetime = Vector2(0.6, 1)
+shader_parameter/one_shot = false
+shader_parameter/rate = 5
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 2.4
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.06, 0.12)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_8")
+shader_parameter/slots = 5
+shader_parameter/speed = Vector2(0.1, 0.3)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_11"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_7")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_12"]
+gradient = SubResource("Gradient_8")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_13"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_12")
+shader_parameter/lifetime = Vector2(0.16, 0.192)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.01
+shader_parameter/size = Vector2(2.2, 2.6)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_11")
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_14"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_9")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_15"]
+gradient = SubResource("Gradient_10")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_16"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_15")
+shader_parameter/gravity = 0.6
+shader_parameter/lifetime = Vector2(0.5, 0.8)
+shader_parameter/render = 1
+shader_parameter/shape = 2
+shader_parameter/shape_angle = 60
+shader_parameter/shape_radius = 0.3
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.3, 0.6)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_14")
+shader_parameter/speed = Vector2(3, 6)
+shader_parameter/velocity_scale = 0.06
+
 [node name="ToxicCloud-VFX" type="Node3D"]
 
-[node name="Fog" type="Node3D" parent="."]
+[node name="Fog" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-script = ExtResource("1_VfxParticles")
-Looping = true
-Gravity = -0.01
-Lifetime = Vector2(2, 3)
-Speed = Vector2(0.1, 0.3)
-Size = Vector2(1.6, 2.4)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 14
-Shape = 4
-ShapeRadius = 2.2
-ShapeRotation = Vector3(-90, 0, 0)
-OrbitalY = 0.25
-SpinMin = Vector3(0, 0, -0.261799)
-SpinMax = Vector3(0, 0, 0.261799)
-SizeOverLifetime = SubResource("Curve_1")
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("2_VFX-ToxicCloud-Fog")
+material_override = ExtResource("gpu0_VFX-ToxicCloud-Fog-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 42
+lifetime = 3
+fixed_fps = 0
+visibility_aabb = AABB(-11, -11, -11, 22, 22, 22)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_4")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Bubbles" type="Node3D" parent="."]
+[node name="Bubbles" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-script = ExtResource("1_VfxParticles")
-Looping = true
-Gravity = -0.05
-Lifetime = Vector2(0.8, 1.3)
-Speed = Vector2(0.3, 0.6)
-Size = Vector2(0.12, 0.24)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 10
-Shape = 4
-ShapeRadius = 2.4
-ShapeRotation = Vector3(-90, 0, 0)
-SizeOverLifetime = SubResource("Curve_3")
-ColorOverLifetime = SubResource("Gradient_4")
-Material = ExtResource("3_VFX-ToxicCloud-Spore")
+material_override = ExtResource("gpu3_VFX-ToxicCloud-Spore-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 13
+lifetime = 1.3
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_7")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Stars" type="Node3D" parent="."]
+[node name="Stars" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-script = ExtResource("1_VfxParticles")
-Looping = true
-Gravity = -0.05
-Lifetime = Vector2(0.6, 1)
-Speed = Vector2(0.1, 0.3)
-Size = Vector2(0.06, 0.12)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 5
-Shape = 4
-ShapeRadius = 2.4
-ShapeRotation = Vector3(-90, 0, 0)
-SizeOverLifetime = SubResource("Curve_5")
-ColorOverLifetime = SubResource("Gradient_6")
-Material = ExtResource("4_VFX-ToxicCloud-Star")
+material_override = ExtResource("gpu4_VFX-ToxicCloud-Star-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 5
+lifetime = 1
+fixed_fps = 0
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_10")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Pool" type="MeshInstance3D" parent="."]
 transform = Transform3D(6.6, 0, 0, 0, 1, 0, 0, 0, 6.6, 0, 0.014, 0)
@@ -152,39 +263,37 @@ Follow = false
 
 [node name="Spawn" type="Node3D" parent="."]
 
-[node name="Flash" type="Node3D" parent="Spawn"]
+[node name="Flash" type="GPUParticles3D" parent="Spawn"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-script = ExtResource("1_VfxParticles")
-Duration = 0.3
-Lifetime = Vector2(0.16, 0.192)
-Size = Vector2(2.2, 2.6)
-Rotation2D = Vector2(0, 6.283185)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(1)
-ShapeRadius = 0.01
-SizeOverLifetime = SubResource("Curve_7")
-ColorOverLifetime = SubResource("Gradient_8")
-Material = ExtResource("4_VFX-ToxicCloud-Star")
+material_override = ExtResource("gpu4_VFX-ToxicCloud-Star-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 1
+lifetime = 0.242
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-8, -8, -8, 16, 16, 16)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_13")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Splash" type="Node3D" parent="Spawn"]
+[node name="Splash" type="GPUParticles3D" parent="Spawn"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-script = ExtResource("1_VfxParticles")
-Duration = 0.3
-Gravity = 0.6
-Lifetime = Vector2(0.5, 0.8)
-Speed = Vector2(3, 6)
-Size = Vector2(0.3, 0.6)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(30)
-Shape = 2
-ShapeRadius = 0.3
-ShapeAngle = 60
-ShapeRotation = Vector3(-90, 0, 0)
-SizeOverLifetime = SubResource("Curve_9")
-ColorOverLifetime = SubResource("Gradient_10")
-Render = 1
-VelocityScale = 0.06
-Material = ExtResource("9_VFX-ToxicCloud-Splash")
+material_override = ExtResource("gpu5_VFX-ToxicCloud-Splash-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 30
+lifetime = 0.85
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-11, -11, -11, 22, 22, 22)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_16")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Shock" type="MeshInstance3D" parent="Spawn"]
 transform = Transform3D(7, 0, 0, 0, 1, 0, 0, 0, 7, 0, 0.024, 0)

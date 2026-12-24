@@ -1,15 +1,16 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="1_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Star.tres" id="2_VFX-VenomDart-Star"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Splash.tres" id="3_VFX-VenomDart-Splash"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Drip.tres" id="4_VFX-VenomDart-Drip"]
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Ring.tres" id="5_VFX-VenomDart-Ring"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="6_Quad-XZ"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGround.cs" id="7_VfxGround"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="8_VfxDestroyAfter"]
 [ext_resource type="Animation" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/VenomDart-VFX-Impact.tres" id="9_VenomDart-VFX-Impact"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="10_VfxAnimation"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Star-Gpu.tres" id="gpu0_VFX-VenomDart-Star-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Splash-Gpu.tres" id="gpu3_VFX-VenomDart-Splash-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Drip-Gpu.tres" id="gpu4_VFX-VenomDart-Drip-Gpu"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -38,51 +39,108 @@ _data = {
 &"VenomDart-VFX-Impact": ExtResource("9_VenomDart-VFX-Impact")
 }
 
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_1"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_3"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_4"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_2")
+shader_parameter/lifetime = Vector2(0.12, 0.144)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.01
+shader_parameter/size = Vector2(1.2, 1.4)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_1")
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_5"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_3")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_6"]
+gradient = SubResource("Gradient_4")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_7"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_6")
+shader_parameter/gravity = 0.8
+shader_parameter/lifetime = Vector2(0.4, 0.7)
+shader_parameter/render = 1
+shader_parameter/shape_radius = 0.15
+shader_parameter/size = Vector2(0.2, 0.4)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_5")
+shader_parameter/speed = Vector2(2, 4)
+shader_parameter/velocity_scale = 0.08
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_8"]
+gradient = SubResource("Gradient_5")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_9"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_8")
+shader_parameter/gravity = 1.2
+shader_parameter/lifetime = Vector2(0.5, 0.9)
+shader_parameter/render = 1
+shader_parameter/shape_radius = 0.15
+shader_parameter/size = Vector2(0.08, 0.16)
+shader_parameter/speed = Vector2(1, 2.5)
+shader_parameter/velocity_scale = 0.06
+
 [node name="VenomDart-VFX-Impact" type="Node3D"]
 
-[node name="Flash" type="Node3D" parent="."]
-script = ExtResource("1_VfxParticles")
-Duration = 0.3
-Lifetime = Vector2(0.12, 0.144)
-Size = Vector2(1.2, 1.4)
-Rotation2D = Vector2(0, 6.283185)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(1)
-ShapeRadius = 0.01
-SizeOverLifetime = SubResource("Curve_1")
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("2_VFX-VenomDart-Star")
+[node name="Flash" type="GPUParticles3D" parent="."]
+material_override = ExtResource("gpu0_VFX-VenomDart-Star-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 1
+lifetime = 0.194
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_4")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Splash" type="Node3D" parent="."]
-script = ExtResource("1_VfxParticles")
-Duration = 0.3
-Gravity = 0.8
-Lifetime = Vector2(0.4, 0.7)
-Speed = Vector2(2, 4)
-Size = Vector2(0.2, 0.4)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(18)
-ShapeRadius = 0.15
-SizeOverLifetime = SubResource("Curve_3")
-ColorOverLifetime = SubResource("Gradient_4")
-Render = 1
-VelocityScale = 0.08
-Material = ExtResource("3_VFX-VenomDart-Splash")
+[node name="Splash" type="GPUParticles3D" parent="."]
+material_override = ExtResource("gpu3_VFX-VenomDart-Splash-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 18
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-8, -8, -8, 16, 16, 16)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_7")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Drops" type="Node3D" parent="."]
-script = ExtResource("1_VfxParticles")
-Duration = 0.3
-Gravity = 1.2
-Lifetime = Vector2(0.5, 0.9)
-Speed = Vector2(1, 2.5)
-Size = Vector2(0.08, 0.16)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(14)
-ShapeRadius = 0.15
-ColorOverLifetime = SubResource("Gradient_5")
-Render = 1
-VelocityScale = 0.06
-Material = ExtResource("4_VFX-VenomDart-Drip")
+[node name="Drops" type="GPUParticles3D" parent="."]
+material_override = ExtResource("gpu4_VFX-VenomDart-Drip-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 14
+lifetime = 0.95
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-10, -10, -10, 20, 20, 20)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_9")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Ring" type="MeshInstance3D" parent="."]
 transform = Transform3D(2.4, 0, 0, 0, 1, 0, 0, 0, 2.4, 0, 0.02, 0)

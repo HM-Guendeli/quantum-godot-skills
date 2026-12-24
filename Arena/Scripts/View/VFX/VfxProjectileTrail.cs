@@ -17,7 +17,7 @@ public partial class VfxProjectileTrail : Node, IEntityViewListener {
     if (view.Manager == null || !view.Manager.IsInsideTree()) {
       return;
     }
-    foreach (var system in VfxBehaviour.Find<VfxParticles>(GetParent()).Where(s => s.IsVisibleInTree()).ToList()) {
+    foreach (var system in VfxBehaviour.Find<VfxGpuParticles>(GetParent()).Where(s => s.IsVisibleInTree()).ToList()) {
       system.Release(view.Manager, DrainTime);
     }
   }

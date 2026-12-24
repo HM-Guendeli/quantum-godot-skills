@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/GpuParticleTrail.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/VFX/Trail.png" id="2_Trail"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Texture_1"]
+gradient = SubResource("Gradient_1")
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/additive = true
+shader_parameter/base_color = Vector4(1.414214, 0.275231, 0.012918, 1)
+shader_parameter/base_map = ExtResource("2_Trail")
+shader_parameter/soft_fade_distance = 0.75
+shader_parameter/soft_particles = false
+shader_parameter/trail_gradient = SubResource("Texture_1")

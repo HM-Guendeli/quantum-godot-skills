@@ -1,12 +1,13 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="1_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Core.tres" id="2_VFX-Fireball-Core"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flash.tres" id="3_VFX-Fireball-Flash"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Body.tres" id="4_VFX-Fireball-Body"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flames.tres" id="5_VFX-Fireball-Flames"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Ember.tres" id="6_VFX-Fireball-Ember"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Smoke.tres" id="7_VFX-Fireball-Smoke"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Core-Gpu.tres" id="gpu0_VFX-Fireball-Core-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flash-Gpu.tres" id="gpu3_VFX-Fireball-Flash-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Body-Gpu.tres" id="gpu4_VFX-Fireball-Body-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flames-Gpu.tres" id="gpu5_VFX-Fireball-Flames-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Ember-Gpu.tres" id="gpu6_VFX-Fireball-Ember-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Smoke-Gpu.tres" id="gpu7_VFX-Fireball-Smoke-Gpu"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
@@ -42,95 +43,214 @@ point_count = 3
 offsets = PackedFloat32Array(0, 0.149996, 0.4, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_1"]
+gradient = SubResource("Gradient_1")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_2"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_3"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_1")
+shader_parameter/lifetime = Vector2(0.12, 0.12)
+shader_parameter/local_space = true
+shader_parameter/one_shot = false
+shader_parameter/rate = 30
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.02
+shader_parameter/size = Vector2(1.15, 1.3)
+shader_parameter/slots = 33.3333
+shader_parameter/spin_max = Vector3(0, 0, 3.490659)
+shader_parameter/spin_min = Vector3(0, 0, -3.490659)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_4"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_5"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_4")
+shader_parameter/lifetime = Vector2(0.12, 0.12)
+shader_parameter/local_space = true
+shader_parameter/one_shot = false
+shader_parameter/rate = 30
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.02
+shader_parameter/size = Vector2(0.75, 0.85)
+shader_parameter/slots = 33.3333
+shader_parameter/spin_max = Vector3(0, 0, 6.981317)
+shader_parameter/spin_min = Vector3(0, 0, -6.981317)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_6"]
+gradient = SubResource("Gradient_3")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_7"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_6")
+shader_parameter/lifetime = Vector2(0.12, 0.12)
+shader_parameter/local_space = true
+shader_parameter/one_shot = false
+shader_parameter/rate = 30
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.02
+shader_parameter/size = Vector2(1.5, 1.7)
+shader_parameter/slots = 33.3333
+shader_parameter/spin_max = Vector3(0, 0, 2.094395)
+shader_parameter/spin_min = Vector3(0, 0, -2.094395)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_8"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_4")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_9"]
+gradient = SubResource("Gradient_5")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_10"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_9")
+shader_parameter/gravity = -0.05
+shader_parameter/lifetime = Vector2(0.25, 0.45)
+shader_parameter/one_shot = false
+shader_parameter/rate = 40
+shader_parameter/rate_over_distance = 6
+shader_parameter/shape_radius = 0.156
+shader_parameter/size = Vector2(0.715, 1.3)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_8")
+shader_parameter/slots = 124.444
+shader_parameter/speed = Vector2(0.2, 0.8)
+shader_parameter/velocity_max = Vector3(0.3, 1.5, 0.3)
+shader_parameter/velocity_min = Vector3(-0.3, 0.5, -0.3)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_11"]
+gradient = SubResource("Gradient_6")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_12"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_11")
+shader_parameter/gravity = 0.4
+shader_parameter/lifetime = Vector2(0.4, 0.8)
+shader_parameter/one_shot = false
+shader_parameter/rate = 0
+shader_parameter/rate_over_distance = 8
+shader_parameter/render = 1
+shader_parameter/shape_radius = 0.26
+shader_parameter/size = Vector2(0.065, 0.13)
+shader_parameter/slots = 112.5
+shader_parameter/speed = Vector2(0.3, 1.2)
+shader_parameter/velocity_scale = 0.04
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_13"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_7")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_14"]
+gradient = SubResource("Gradient_8")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_15"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_14")
+shader_parameter/gravity = -0.08
+shader_parameter/lifetime = Vector2(0.6, 1)
+shader_parameter/one_shot = false
+shader_parameter/rate = 0
+shader_parameter/rate_over_distance = 5
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.13
+shader_parameter/size = Vector2(0.455, 0.78)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_13")
+shader_parameter/slots = 70
+shader_parameter/speed = Vector2(0.1, 0.4)
+shader_parameter/spin_max = Vector3(0, 0, 0.698132)
+shader_parameter/spin_min = Vector3(0, 0, -0.698132)
+shader_parameter/start_delay = 0.04
+
 [node name="Fireball-VFX-Flight" type="Node3D"]
 
 [node name="Head" type="Node3D" parent="."]
 
-[node name="Core" type="Node3D" parent="Head"]
-script = ExtResource("1_VfxParticles")
-Looping = true
-WorldSpace = false
-Lifetime = Vector2(0.12, 0.12)
-Size = Vector2(1.15, 1.3)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 30
-ShapeRadius = 0.02
-SpinMin = Vector3(0, 0, -3.490659)
-SpinMax = Vector3(0, 0, 3.490659)
-ColorOverLifetime = SubResource("Gradient_1")
-Material = ExtResource("2_VFX-Fireball-Core")
+[node name="Core" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu0_VFX-Fireball-Core-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 4
+lifetime = 0.12
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+local_coords = true
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_3")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Flare" type="Node3D" parent="Head"]
-script = ExtResource("1_VfxParticles")
-Looping = true
-WorldSpace = false
-Lifetime = Vector2(0.12, 0.12)
-Size = Vector2(0.75, 0.85)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 30
-ShapeRadius = 0.02
-SpinMin = Vector3(0, 0, -6.981317)
-SpinMax = Vector3(0, 0, 6.981317)
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("3_VFX-Fireball-Flash")
+[node name="Flare" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu3_VFX-Fireball-Flash-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 4
+lifetime = 0.12
+fixed_fps = 0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_5")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Body" type="Node3D" parent="Head"]
-script = ExtResource("1_VfxParticles")
-Looping = true
-WorldSpace = false
-Lifetime = Vector2(0.12, 0.12)
-Size = Vector2(1.5, 1.7)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 30
-ShapeRadius = 0.02
-SpinMin = Vector3(0, 0, -2.094395)
-SpinMax = Vector3(0, 0, 2.094395)
-ColorOverLifetime = SubResource("Gradient_3")
-Material = ExtResource("4_VFX-Fireball-Body")
+[node name="Body" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu4_VFX-Fireball-Body-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 4
+lifetime = 0.12
+fixed_fps = 0
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+local_coords = true
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_7")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Flames" type="Node3D" parent="Head"]
-script = ExtResource("1_VfxParticles")
-Looping = true
-Gravity = -0.05
-Lifetime = Vector2(0.25, 0.45)
-Speed = Vector2(0.2, 0.8)
-Size = Vector2(0.715, 1.3)
-RateOverTime = 40
-RateOverDistance = 6
-ShapeRadius = 0.156
-VelocityMin = Vector3(-0.3, 0.5, -0.3)
-VelocityMax = Vector3(0.3, 1.5, 0.3)
-SizeOverLifetime = SubResource("Curve_4")
-ColorOverLifetime = SubResource("Gradient_5")
-Material = ExtResource("5_VFX-Fireball-Flames")
+[node name="Flames" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu5_VFX-Fireball-Flames-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 56
+lifetime = 0.45
+fixed_fps = 0
+visibility_aabb = AABB(-11, -11, -11, 22, 22, 22)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_10")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Embers" type="Node3D" parent="Head"]
-script = ExtResource("1_VfxParticles")
-Looping = true
-Gravity = 0.4
-Lifetime = Vector2(0.4, 0.8)
-Speed = Vector2(0.3, 1.2)
-Size = Vector2(0.065, 0.13)
-RateOverDistance = 8
-ShapeRadius = 0.26
-ColorOverLifetime = SubResource("Gradient_6")
-Render = 1
-VelocityScale = 0.04
-Material = ExtResource("6_VFX-Fireball-Ember")
+[node name="Embers" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu6_VFX-Fireball-Ember-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 90
+lifetime = 0.8
+fixed_fps = 0
+visibility_aabb = AABB(-14, -14, -14, 28, 28, 28)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_12")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Smoke" type="Node3D" parent="Head"]
-script = ExtResource("1_VfxParticles")
-Looping = true
-StartDelay = 0.04
-Gravity = -0.08
-Lifetime = Vector2(0.6, 1)
-Speed = Vector2(0.1, 0.4)
-Size = Vector2(0.455, 0.78)
-Rotation2D = Vector2(0, 6.283185)
-RateOverDistance = 5
-ShapeRadius = 0.13
-SpinMin = Vector3(0, 0, -0.698132)
-SpinMax = Vector3(0, 0, 0.698132)
-SizeOverLifetime = SubResource("Curve_7")
-ColorOverLifetime = SubResource("Gradient_8")
-Material = ExtResource("7_VFX-Fireball-Smoke")
+[node name="Smoke" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu7_VFX-Fireball-Smoke-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 70
+lifetime = 1
+fixed_fps = 0
+visibility_aabb = AABB(-17, -17, -17, 34, 34, 34)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_15")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")

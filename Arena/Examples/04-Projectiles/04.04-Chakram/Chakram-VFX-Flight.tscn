@@ -2,32 +2,14 @@
 
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Blade.tres" id="1_VFX-Chakram-Blade"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Disc-Serrated.obj" id="2_Disc-Serrated"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="3_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Trail.tres" id="4_VFX-Chakram-Trail"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSpinner.cs" id="5_VfxSpinner"]
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Twirl.tres" id="6_VFX-Chakram-Twirl"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="7_Quad-XZ"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Shimmer.tres" id="8_VFX-Chakram-Shimmer"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Spark.tres" id="9_VFX-Chakram-Spark"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Glow.tres" id="10_VFX-Chakram-Glow"]
-
-[sub_resource type="Curve" id="Curve_1"]
-_limits = [0.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 0.1), -0.1, -0.1, 0, 0, Vector2(1, 0), -0.1, -0.1, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_2"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="Curve" id="Curve_3"]
-_limits = [0.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 0.1), -0.1, -0.1, 0, 0, Vector2(1, 0), -0.1, -0.1, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_4"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Shimmer-Gpu.tres" id="gpu0_VFX-Chakram-Shimmer-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Spark-Gpu.tres" id="gpu3_VFX-Chakram-Spark-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Glow-Gpu.tres" id="gpu4_VFX-Chakram-Glow-Gpu"]
 
 [sub_resource type="Gradient" id="Gradient_5"]
 offsets = PackedFloat32Array(0, 0.2, 0.500008, 1)
@@ -41,6 +23,68 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_1"]
+gradient = SubResource("Gradient_5")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_2"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_3"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_1")
+shader_parameter/lifetime = Vector2(0.15, 0.25)
+shader_parameter/local_space = true
+shader_parameter/one_shot = false
+shader_parameter/rate = 20
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 0.88
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0
+shader_parameter/size = Vector2(0.12, 0.2)
+shader_parameter/slots = 20
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_4"]
+gradient = SubResource("Gradient_6")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_5"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_4")
+shader_parameter/gravity = 0.4
+shader_parameter/lifetime = Vector2(0.2, 0.35)
+shader_parameter/one_shot = false
+shader_parameter/rate = 0
+shader_parameter/rate_over_distance = 6
+shader_parameter/render = 1
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 0.62
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0
+shader_parameter/size = Vector2(0.04, 0.08)
+shader_parameter/slots = 85.7143
+shader_parameter/speed = Vector2(0.5, 1.5)
+shader_parameter/velocity_scale = 0.04
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_6"]
+gradient = SubResource("Gradient_7")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_7"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_6")
+shader_parameter/lifetime = Vector2(0.12, 0.12)
+shader_parameter/local_space = true
+shader_parameter/one_shot = false
+shader_parameter/rate = 30
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.02
+shader_parameter/size = Vector2(1.2, 1.3)
+shader_parameter/slots = 33.3333
+shader_parameter/spin_max = Vector3(0, 0, 1.047198)
+shader_parameter/spin_min = Vector3(0, 0, -1.047198)
+shader_parameter/tint = Vector4(0.6, 0.85, 1, 0.08)
+
 [node name="Chakram-VFX-Flight" type="Node3D"]
 
 [node name="Head" type="Node3D" parent="."]
@@ -53,36 +97,6 @@ transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
 material_override = ExtResource("1_VFX-Chakram-Blade")
 cast_shadow = 0
 mesh = ExtResource("2_Disc-Serrated")
-
-[node name="Rim-A" type="Node3D" parent="Head/Wobble/Blade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 0, 0)
-script = ExtResource("3_VfxParticles")
-Looping = true
-Lifetime = Vector2(0.03, 0.03)
-Size = Vector2(0.02, 0.02)
-RateOverTime = 60
-ShapeRadius = 0.001
-Render = 4
-TrailMaterial = ExtResource("4_VFX-Chakram-Trail")
-TrailLifetime = 0.3
-TrailMinDistance = 0.03
-TrailWidth = SubResource("Curve_1")
-TrailColor = SubResource("Gradient_2")
-
-[node name="Rim-B" type="Node3D" parent="Head/Wobble/Blade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 0, 0)
-script = ExtResource("3_VfxParticles")
-Looping = true
-Lifetime = Vector2(0.03, 0.03)
-Size = Vector2(0.02, 0.02)
-RateOverTime = 60
-ShapeRadius = 0.001
-Render = 4
-TrailMaterial = ExtResource("4_VFX-Chakram-Trail")
-TrailLifetime = 0.3
-TrailMinDistance = 0.03
-TrailWidth = SubResource("Curve_3")
-TrailColor = SubResource("Gradient_4")
 
 [node name="Spinner" type="Node" parent="Head/Wobble/Blade"]
 script = ExtResource("5_VfxSpinner")
@@ -128,49 +142,43 @@ BobAmplitude = 0.04
 BobFrequency = 2.5
 BobPhase = 0
 
-[node name="Glints" type="Node3D" parent="Head"]
-script = ExtResource("3_VfxParticles")
-Looping = true
-WorldSpace = false
-Lifetime = Vector2(0.15, 0.25)
-Size = Vector2(0.12, 0.2)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 20
-Shape = 4
-ShapeRadius = 0.88
-ShapeThickness = 0
-ShapeRotation = Vector3(-90, 0, 0)
-ColorOverLifetime = SubResource("Gradient_5")
-Material = ExtResource("8_VFX-Chakram-Shimmer")
+[node name="Glints" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu0_VFX-Chakram-Shimmer-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 5
+lifetime = 0.25
+fixed_fps = 0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_3")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Sparks" type="Node3D" parent="Head"]
-script = ExtResource("3_VfxParticles")
-Looping = true
-Gravity = 0.4
-Lifetime = Vector2(0.2, 0.35)
-Speed = Vector2(0.5, 1.5)
-Size = Vector2(0.04, 0.08)
-RateOverDistance = 6
-Shape = 4
-ShapeRadius = 0.62
-ShapeThickness = 0
-ShapeRotation = Vector3(-90, 0, 0)
-ColorOverLifetime = SubResource("Gradient_6")
-Render = 1
-VelocityScale = 0.04
-Material = ExtResource("9_VFX-Chakram-Spark")
+[node name="Sparks" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu3_VFX-Chakram-Spark-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 30
+lifetime = 0.35
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_5")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Glow" type="Node3D" parent="Head"]
-script = ExtResource("3_VfxParticles")
-Looping = true
-WorldSpace = false
-Lifetime = Vector2(0.12, 0.12)
-Size = Vector2(1.2, 1.3)
-Rotation2D = Vector2(0, 6.283185)
-Color = Color(0.6, 0.85, 1, 0.08)
-RateOverTime = 30
-ShapeRadius = 0.02
-SpinMin = Vector3(0, 0, -1.047198)
-SpinMax = Vector3(0, 0, 1.047198)
-ColorOverLifetime = SubResource("Gradient_7")
-Material = ExtResource("10_VFX-Chakram-Glow")
+[node name="Glow" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu4_VFX-Chakram-Glow-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 4
+lifetime = 0.12
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+local_coords = true
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_7")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")

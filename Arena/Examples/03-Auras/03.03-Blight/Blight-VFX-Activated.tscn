@@ -1,11 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="2_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Star.tres" id="3_VFX-Blight-Star"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Mote.tres" id="4_VFX-Blight-Mote"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="5_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="6_VfxStopOnDespawn"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Star-Gpu.tres" id="gpu0_VFX-Blight-Star-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Mote-Gpu.tres" id="gpu3_VFX-Blight-Mote-Gpu"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -20,41 +21,78 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 offsets = PackedFloat32Array(0, 0.140002, 0.4, 0.500008, 1)
 colors = PackedColorArray(0.894118, 0.960784, 0.478431, 0, 0.800783, 0.904509, 0.390587, 1, 0.627451, 0.8, 0.227451, 1, 0.549667, 0.766664, 0.241177, 1, 0.160784, 0.6, 0.309804, 0)
 
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_1"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_3"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_4"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_2")
+shader_parameter/lifetime = Vector2(0.14, 0.168)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.01
+shader_parameter/size = Vector2(1.87, 2.21)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_5"]
+gradient = SubResource("Gradient_3")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_6"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_5")
+shader_parameter/drag = 1.5
+shader_parameter/gravity = 0.2
+shader_parameter/lifetime = Vector2(0.3, 0.45)
+shader_parameter/render = 1
+shader_parameter/shape = 2
+shader_parameter/shape_angle = 9
+shader_parameter/shape_radius = 0.1
+shader_parameter/size = Vector2(0.136, 0.272)
+shader_parameter/speed = Vector2(7, 10)
+shader_parameter/velocity_scale = 0.05
+
 [node name="Blight-VFX-Activated" type="Node3D"]
 script = ExtResource("1_SkillViewObjectNode")
 
-[node name="HandFlash" type="Node3D" parent="."]
+[node name="HandFlash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.6)
-script = ExtResource("2_VfxParticles")
-Duration = 0.3
-Lifetime = Vector2(0.14, 0.168)
-Size = Vector2(1.87, 2.21)
-Rotation2D = Vector2(0, 6.283185)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(1)
-ShapeRadius = 0.01
-SizeOverLifetime = SubResource("Curve_1")
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("3_VFX-Blight-Star")
+material_override = ExtResource("gpu0_VFX-Blight-Star-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 1
+lifetime = 0.218
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_4")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Spit" type="Node3D" parent="."]
+[node name="Spit" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.6)
-script = ExtResource("2_VfxParticles")
-Duration = 0.3
-Gravity = 0.2
-Lifetime = Vector2(0.3, 0.45)
-Speed = Vector2(7, 10)
-Size = Vector2(0.136, 0.272)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(22)
-Shape = 2
-ShapeRadius = 0.1
-ShapeAngle = 9
-Drag = 1.5
-ColorOverLifetime = SubResource("Gradient_3")
-Render = 1
-VelocityScale = 0.05
-Material = ExtResource("4_VFX-Blight-Mote")
+material_override = ExtResource("gpu3_VFX-Blight-Mote-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 22
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-8, -8, -8, 16, 16, 16)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_6")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="DestroyAfter" type="Node" parent="."]
 script = ExtResource("5_VfxDestroyAfter")
