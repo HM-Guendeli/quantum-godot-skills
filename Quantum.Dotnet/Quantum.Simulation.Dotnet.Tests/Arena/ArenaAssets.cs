@@ -15,8 +15,7 @@ namespace Quantum.SkillsAddon.Tests {
   /// <summary>
   /// Builds Quantum assets from the project's <c>.tres</c> files without Godot, for simulation tests of the real configs.
   /// It reads the text the asset codec writes (<c>addons/quantum/Runtime/Assets/README.md</c>), without dictionaries and
-  /// entity references, and throws on anything it does not know. Godot's own loading of the same files is checked by
-  /// <c>Arena/Checks/ArenaAssetsCheck.tscn</c>.
+  /// entity references, and throws on anything it does not know.
   /// </summary>
   public static class ArenaAssets {
     sealed class Node {

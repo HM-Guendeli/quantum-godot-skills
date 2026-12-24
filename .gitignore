@@ -25,3 +25,7 @@ mono_crash.*.json
 # *.pck
 Arena/.DS_Store
 .DS_Store
+
+# Build output of the simulation and its tests
+/Quantum.Dotnet/**/bin/
+/Quantum.Dotnet/**/obj/

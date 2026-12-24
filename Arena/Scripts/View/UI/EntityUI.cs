@@ -44,9 +44,6 @@ public unsafe partial class EntityUI : Node3D, IEntityViewListener {
 
   bool IsLocal => _context != null && _entity == _context.LocalPlayerEntity;
 
-  /// <summary>The numbers, some of them hidden.</summary>
-  public IReadOnlyList<UIFloatingText> FloatingTexts => _floatingTexts;
-
   public override void _Ready() {
     ProcessPriority = 100;   // after the camera moved
     ((ShaderMaterial)Quad.MaterialOverride).SetShaderParameter("canvas", Viewport.GetTexture());

@@ -91,12 +91,6 @@ public unsafe partial class PlayerAnimator : Node, IEntityViewListener {
   /// <summary>The state of the base layer, for checks and debugging.</summary>
   public StringName State => _state;
 
-  /// <summary>The skill clip that is playing (the active clip once it has started), or null.</summary>
-  public string PlayingClip => !_isSkillPlaying ? null : _isActivated ? _active.Name : _trigger.Name;
-
-  /// <summary>How much of the pose the skill clips are, from 0 to 1.</summary>
-  public float SkillWeight => _skillWeight;
-
   public override void _Ready() {
     foreach (var library in Player.GetAnimationLibraryList()) {
       foreach (var name in Player.GetAnimationLibrary(library).GetAnimationList()) {

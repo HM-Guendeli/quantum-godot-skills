@@ -27,10 +27,6 @@ public unsafe partial class UISkillBar : Control {
 
   public int SkillCount => _skills.Count;
 
-  /// <summary>The slots, some of them hidden.</summary>
-  public IReadOnlyList<UISkillSlot> SkillSlots => _skillSlots;
-  public IReadOnlyList<UISkillSlot> StanceSlots => _stanceSlots;
-
   public int GetSkillIndex(int slot) => slot >= 0 && slot < _skills.Count ? _skills[slot] : -1;
 
   /// <summary>The slot of a skill, -1 if it has none.</summary>

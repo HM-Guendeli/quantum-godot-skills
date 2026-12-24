@@ -239,8 +239,6 @@ namespace Quantum.Addons.Skills.Editor
         internal string      ArrayKey     { get; }
         internal int         ElementIndex { get; }
         internal bool        IsArrayUnfolded { get; set; }
-        internal string      Text         => _button.Text;
-        internal string      Symbols      => string.Concat(_info.Select(info => info.Symbol));
 
         internal void Refresh(bool isOpen)
         {
@@ -314,7 +312,6 @@ namespace Quantum.Addons.Skills.Editor
 
         internal EditorProperty Editor { get; }
         internal string         Key    { get; }
-        internal string         Text   => _label.GetParsedText();
 
         public override void _Ready()
         {

@@ -2,8 +2,6 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
-    <!-- console tools with projects of their own -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);tools/**</DefaultItemExcludes>
   </PropertyGroup>
   <Import Project="addons/quantum/Build/Quantum.Godot.targets" />
 </Project>

@@ -74,9 +74,6 @@ public partial class UISkillPicker : Control {
     }
   }
 
-  /// <summary>The option with a skill, or null.</summary>
-  public UISkillSlot FindOption(AssetGuid config) => _options.Find(o => o.Config == config).Slot;
-
   void Pick(AssetGuid config) {
     var skill = Skill;
     Close();
