@@ -44,20 +44,23 @@ sealed class SceneText {
     return $"ExtResource(\"{id}\")";
   }
 
-  public string Internal(string type, string properties) {
-    var id = $"{type}_{++_internalCount}";
+  public string Internal(string type, string properties, string id = null) {
+    id ??= $"{type}_{++_internalCount}";
     _internal.Append($"[sub_resource type=\"{type}\" id=\"{id}\"]\n{properties}\n");
     return $"SubResource(\"{id}\")";
   }
 
   /// <summary>A node; <paramref name="parent"/> is null for the root and "." for its children.</summary>
-  public void Node(string name, string type, string parent, string properties = "", string instance = null) {
+  public void Node(string name, string type, string parent, string properties = "", string instance = null, params string[] nodePaths) {
     _nodes.Append($"\n[node name=\"{name}\"");
     if (type != null) {
       _nodes.Append($" type=\"{type}\"");
     }
     if (parent != null) {
       _nodes.Append($" parent=\"{parent}\"");
+    }
+    if (nodePaths.Length > 0) {
+      _nodes.Append($" node_paths=PackedStringArray({string.Join(", ", nodePaths.Select(p => $"\"{p}\""))})");
     }
     if (instance != null) {
       _nodes.Append($" instance={instance}");

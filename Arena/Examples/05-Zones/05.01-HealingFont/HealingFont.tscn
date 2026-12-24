@@ -1,11 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_view"]
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_QuantumEntityView"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_QuantumEntityPrototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_QuantumComponentList"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/05-Zones/05.01-HealingFont/HealingFont-VFX-Pool.tscn" id="4_HealingFont-VFX-Pool"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSpawnOnHeal.cs" id="5_VfxSpawnOnHeal"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/05-Zones/05.01-HealingFont/HealingFont-VFX-Heal.tscn" id="6_HealingFont-VFX-Heal"]
 
 [sub_resource type="Resource" id="Components"]
-script = ExtResource("3_components")
+script = ExtResource("3_QuantumComponentList")
 Components/count = 1
 Components/0/__type = "Quantum.Prototypes.SkillZonePrototype"
 Components/0/_empty_prototype_dummy_field_ = 0
@@ -17,12 +20,12 @@ Components/0/QueryInterval = 0
 [node name="HealingFont" type="Node3D"]
 
 [node name="View" type="Node" parent="."]
-script = ExtResource("1_view")
+script = ExtResource("1_QuantumEntityView")
 ViewGuid = 747441220224001032
 BindBehaviour = 0
 
 [node name="Prototype" type="Node" parent="."]
-script = ExtResource("2_prototype")
+script = ExtResource("2_QuantumEntityPrototype")
 Components = SubResource("Components")
 PrototypeGuid = 76635521676416119
 PhysicsCollider3D/ShapeConfig/ShapeType = 1
@@ -46,3 +49,9 @@ PhysicsCollider3D/ShapeConfig/IsScaledBySourceCollider = false
 PhysicsCollider3D/Layer = 0
 PhysicsCollider3D/IsTrigger = true
 PhysicsCollider3D/PhysicsMaterial = 0
+
+[node name="VFX" parent="." instance=ExtResource("4_HealingFont-VFX-Pool")]
+
+[node name="SpawnOnHeal" type="Node" parent="."]
+script = ExtResource("5_VfxSpawnOnHeal")
+Scene = ExtResource("6_HealingFont-VFX-Heal")

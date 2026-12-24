@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/EmissiveSolid.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/alpha = 1.0
+shader_parameter/base_color = Vector4(0.024302, 0.001743, 0.004018, 1)
+shader_parameter/rim_color = Vector4(1.235077, 0.018623, 0.028041, 1)
+shader_parameter/rim_power = 2.0
+shader_parameter/rim_strength = 1.2

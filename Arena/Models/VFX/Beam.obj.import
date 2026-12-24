@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bef148nuqdrpd"
+path="res://.godot/imported/Beam.obj-2c60f51f56d78b4a559073a7fc604535.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Beam.obj-2c60f51f56d78b4a559073a7fc604535.mesh"]
+
+source_file="res://Arena/Models/VFX/Beam.obj"
+dest_files=["res://.godot/imported/Beam.obj-2c60f51f56d78b4a559073a7fc604535.mesh", "res://.godot/imported/Beam.obj-2c60f51f56d78b4a559073a7fc604535.mesh"]
+
+[params]
+
+generate_tangents=false
+generate_lods=false
+generate_shadow_mesh=false
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=true

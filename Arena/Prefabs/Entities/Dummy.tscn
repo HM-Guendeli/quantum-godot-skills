@@ -5,6 +5,9 @@
 [ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/AurasView.cs" id="4_auras"]
 [ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Prototype-Bits/Models/Dummy_Base.fbx" id="5_model"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAimTarget.cs" id="30_aim"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxHitEffects.cs" id="31_hit"]
+[ext_resource type="Material" path="res://Arena/Materials/VFX/VFX-Overlay-Hit.tres" id="32_flash"]
 
 [sub_resource type="Resource" id="Components"]
 script = ExtResource("3_components")
@@ -98,3 +101,9 @@ mesh = SubResource("Mesh_bar")
 
 [node name="AimTarget" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+script = ExtResource("30_aim")
+
+[node name="HitEffects" type="Node" parent="." node_paths=PackedStringArray("Model")]
+script = ExtResource("31_hit")
+Model = NodePath("../Model")
+FlashMaterial = ExtResource("32_flash")

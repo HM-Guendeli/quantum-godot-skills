@@ -1,0 +1,291 @@
+[gd_resource type="Animation" format=3]
+
+[resource]
+length = 1.4
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Runes/Rune-0:material_override:shader_parameter/base_color:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.741101, 0, 0, 0.233333, 0.430111, 3.031433, -0.233333, 0, 0.233333, 0, 1.742023, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Runes/Rune-0:material_override:shader_parameter/base_color:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.158507, 0, 0, 0.233333, 0.519491, 2.716981, -0.233333, 0, 0.233333, 0, 1.159621, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Runes/Rune-0:material_override:shader_parameter/base_color:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.029263, 0, 0, 0.233333, 0.235065, 0.734459, -0.233333, 0, 0.233333, 0, 0.029768, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Runes/Rune-0:material_override:shader_parameter/base_color:w")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Runes/Rune-1:material_override:shader_parameter/base_color:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(2.282406, 0, 0, 0.233333, -0.626888, 0.401742, -0.233333, 0, 0.233333, 0, 2.281062, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Runes/Rune-1:material_override:shader_parameter/base_color:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.862165, 0, 0, 0.233333, -0.566713, 0.162025, -0.233333, 0, 0.233333, 0, 1.86095, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Runes/Rune-1:material_override:shader_parameter/base_color:z")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(2.582633, 0, 0, 0.233333, -0.645423, 0.646363, -0.233333, 0, 0.233333, 0, 2.581249, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Runes/Rune-1:material_override:shader_parameter/base_color:w")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Runes/Rune-2:material_override:shader_parameter/base_color:x")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(2.386267, 0, 0, 0.116667, 0.215055, 3.031433, -0.116667, 0, 0.233333, 0, 1.741101, -0.233333, 0, 0.116667, 0, 2.385344, -0.116667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.35, 1.05, 1.4)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Runes/Rune-2:material_override:shader_parameter/base_color:y")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(1.937744, 0, 0, 0.116667, 0.259746, 2.716981, -0.116667, 0, 0.233333, 0, 1.158507, -0.233333, 0, 0.116667, 0, 1.936629, -0.116667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.35, 1.05, 1.4)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Runes/Rune-2:material_override:shader_parameter/base_color:z")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0.381861, 0, 0, 0.116667, 0.117533, 0.734459, -0.116667, 0, 0.233333, 0, 0.029263, -0.233333, 0, 0.116667, 0, 0.381357, -0.116667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.35, 1.05, 1.4)
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Runes/Rune-2:material_override:shader_parameter/base_color:w")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Crown:material_override:shader_parameter/base_color:x")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.46148, 0, 0, 0.233333, 0.720105, 2.621796, -0.233333, 0, 0.233333, 0, 0.463024, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Crown:material_override:shader_parameter/base_color:y")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.186118, 0, 0, 0.233333, 0.650983, 2.139066, -0.233333, 0, 0.233333, 0, 0.187514, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Crown:material_override:shader_parameter/base_color:z")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.742476, 0, 0, 0.233333, 0.741397, 2.966666, -0.233333, 0, 0.233333, 0, 0.744065, -0.233333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7, 1.4)
+}
+tracks/15/type = "bezier"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Crown:material_override:shader_parameter/base_color:w")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/16/type = "bezier"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Ring:material_override:shader_parameter/radius")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.55, 0, 0, 0.466667, 0.13, 0.68, -0.466667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1.4)
+}
+tracks/17/type = "bezier"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Ring:material_override:shader_parameter/thickness")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.08, 0, 0, 0.466667, -0.06, 0.02, -0.466667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1.4)
+}
+tracks/18/type = "bezier"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Ring:material_override:shader_parameter/base_color:x")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.046667, 0.234164, 0.702493, -0.046667, -0.104073, 0.42, 0.936657, 0.000278, -0.42, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.14, 1.4)
+}
+tracks/19/type = "bezier"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Ring:material_override:shader_parameter/base_color:y")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.046667, 0.19105, 0.573149, -0.046667, -0.084911, 0.42, 0.764198, 0.000228, -0.42, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.14, 1.4)
+}
+tracks/20/type = "bezier"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Ring:material_override:shader_parameter/base_color:z")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.046667, 0.264966, 0.794899, -0.046667, -0.117763, 0.42, 1.059865, 0.000316, -0.42, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.14, 1.4)
+}
+tracks/21/type = "bezier"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Ring:material_override:shader_parameter/base_color:w")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.046667, 0.333333, 1, -0.046667, -0.148148, 0.42, 1.333333, 0.000398, -0.42, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.14, 1.4)
+}
+tracks/22/type = "bezier"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Ring:material_override:shader_parameter/edge_color:x")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.046667, 0.054386, 0.163158, -0.046667, -0.024172, 0.42, 0.217544, 0.000065, -0.42, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.14, 1.4)
+}
+tracks/23/type = "bezier"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Ring:material_override:shader_parameter/edge_color:y")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.046667, 0.021934, 0.065803, -0.046667, -0.009749, 0.42, 0.087737, 0.000026, -0.42, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.14, 1.4)
+}
+tracks/24/type = "bezier"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Ring:material_override:shader_parameter/edge_color:z")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.046667, 0.087502, 0.262505, -0.046667, -0.03889, 0.42, 0.350006, 0.000105, -0.42, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.14, 1.4)
+}
+tracks/25/type = "bezier"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Ring:material_override:shader_parameter/edge_color:w")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.046667, 0.333333, 1, -0.046667, -0.148148, 0.42, 1.333333, 0.000398, -0.42, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.14, 1.4)
+}

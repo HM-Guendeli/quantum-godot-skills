@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://q2kyr7ehqh3w"
+path="res://.godot/imported/Meteor.obj-2a16d0f05bf58e808300f6c27b37628c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Meteor.obj-2a16d0f05bf58e808300f6c27b37628c.mesh"]
+
+source_file="res://Arena/Models/VFX/Meteor.obj"
+dest_files=["res://.godot/imported/Meteor.obj-2a16d0f05bf58e808300f6c27b37628c.mesh", "res://.godot/imported/Meteor.obj-2a16d0f05bf58e808300f6c27b37628c.mesh"]
+
+[params]
+
+generate_tangents=false
+generate_lods=false
+generate_shadow_mesh=false
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=true

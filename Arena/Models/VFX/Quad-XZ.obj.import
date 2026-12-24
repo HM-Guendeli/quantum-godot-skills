@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d4dx7dy62u8rc"
+path="res://.godot/imported/Quad-XZ.obj-4c51cee665f282a386dc9d8aff5a77b1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Quad-XZ.obj-4c51cee665f282a386dc9d8aff5a77b1.mesh"]
+
+source_file="res://Arena/Models/VFX/Quad-XZ.obj"
+dest_files=["res://.godot/imported/Quad-XZ.obj-4c51cee665f282a386dc9d8aff5a77b1.mesh", "res://.godot/imported/Quad-XZ.obj-4c51cee665f282a386dc9d8aff5a77b1.mesh"]
+
+[params]
+
+generate_tangents=false
+generate_lods=false
+generate_shadow_mesh=false
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=true

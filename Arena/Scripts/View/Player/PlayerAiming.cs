@@ -12,7 +12,8 @@ using Quantum.Addons.Skills;
 /// front of the character. The ground is Quantum's static colliders, so the level needs no Godot physics. Main thread.
 /// </summary>
 public unsafe partial class PlayerAiming : Node {
-  static readonly StringName ColorParameter = "color";
+  static readonly StringName BaseColor = "base_color";
+  static readonly StringName EdgeColor = "edge_color";
 
   [Export] public ViewContext Context;
 
@@ -21,7 +22,7 @@ public unsafe partial class PlayerAiming : Node {
   [Export] public Color InRangeColor = new(0.35f, 1.0f, 0.45f);
   [Export] public Color OutOfRangeColor = new(1.0f, 0.3f, 0.25f);
 
-  /// <summary>The radius of the indicator scene at scale 1.</summary>
+  /// <summary>The radius of the ring in the indicator's material, as a part of the mesh.</summary>
   [Export] public float IndicatorRadius = 0.94f;
   [Export] public float IndicatorHeight = 0.03f;
   [Export] public float MaxRayDistance = 100;
@@ -128,15 +129,19 @@ public unsafe partial class PlayerAiming : Node {
   void UpdateIndicator(bool visible, Vector3 point, bool isInRange) {
     if (_indicator == null) {
       _indicator = IndicatorScene.Instantiate<GeometryInstance3D>();
+      _indicator.MaterialOverride = (Material)_indicator.MaterialOverride.Duplicate();
       AddChild(_indicator);
     }
     _indicator.Visible = visible;
     if (!visible) {
       return;
     }
-    var scale = _radius / IndicatorRadius;
+    var scale = _radius * 2 / IndicatorRadius;   // the mesh is one meter wide
     _indicator.GlobalTransform = new Godot.Transform3D(Basis.FromScale(new Vector3(scale, 1, scale)), point + Vector3.Up * IndicatorHeight);
-    _indicator.SetInstanceShaderParameter(ColorParameter, isInRange ? InRangeColor : OutOfRangeColor);
+    var color = (isInRange ? InRangeColor : OutOfRangeColor).SrgbToLinear();
+    var material = (ShaderMaterial)_indicator.MaterialOverride;
+    material.SetShaderParameter(BaseColor, color);
+    material.SetShaderParameter(EdgeColor, color);
   }
 
   bool TryGetGroundPoint(out Vector3 point) {

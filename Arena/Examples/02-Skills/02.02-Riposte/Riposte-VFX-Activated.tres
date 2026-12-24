@@ -1,0 +1,115 @@
+[gd_resource type="Animation" format=3]
+
+[resource]
+length = 0.3
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lunge/Streak:material_override:shader_parameter/core_color:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.04, 0, 0, -0.04, -2.234912, 0.013333, 0.744971, 2.234912, -0.013333, -0.248324, 0.04, 0.744971, 0, -0.04, 0.744971, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.28)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Lunge/Streak:material_override:shader_parameter/core_color:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.04, 0, 0, -0.04, -2.343243, 0.013333, 0.781081, 2.343243, -0.013333, -0.26036, 0.04, 0.781081, 0, -0.04, 0.781081, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.28)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Lunge/Streak:material_override:shader_parameter/core_color:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.04, 0, 0, -0.04, -2.387415, 0.013333, 0.795805, 2.387415, -0.013333, -0.265268, 0.04, 0.795805, 0, -0.04, 0.795805, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.28)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Lunge/Streak:material_override:shader_parameter/core_color:w")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.04, 0, 0, -0.04, -1, 0.013333, 0.333333, 1, -0.013333, -0.111111, 0.04, 0.333333, 0, -0.04, 0.333333, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.28)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Lunge/Streak:material_override:shader_parameter/base_color:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.04, 0, 0, -0.04, -0.461751, 0.013333, 0.153917, 0.461751, -0.013333, -0.051306, 0.04, 0.153917, 0, -0.04, 0.153917, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.28)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Lunge/Streak:material_override:shader_parameter/base_color:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.04, 0, 0, -0.04, -0.550594, 0.013333, 0.183531, 0.550594, -0.013333, -0.061177, 0.04, 0.183531, 0, -0.04, 0.183531, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.28)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Lunge/Streak:material_override:shader_parameter/base_color:z")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.04, 0, 0, -0.04, -0.591485, 0.013333, 0.197162, 0.591485, -0.013333, -0.065721, 0.04, 0.197162, 0, -0.04, 0.197162, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.28)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lunge/Streak:material_override:shader_parameter/base_color:w")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.04, 0, 0, -0.04, -1, 0.013333, 0.333333, 1, -0.013333, -0.111111, 0.04, 0.333333, 0, -0.04, 0.333333, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.16, 0.28)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Lunge/Streak:material_override:shader_parameter/head_fade")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.9, 0, 0, 0.04, 0, 0.9, -0.04, 1.02, 0.033333, -0.85, 0.05, -0.033333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.12, 0.22)
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Lunge:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}

@@ -1,11 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_view"]
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_QuantumEntityView"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_QuantumEntityPrototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_QuantumComponentList"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/05-Zones/05.04-LavaVent/LavaVent-VFX.tscn" id="4_LavaVent-VFX"]
 
 [sub_resource type="Resource" id="Components"]
-script = ExtResource("3_components")
+script = ExtResource("3_QuantumComponentList")
 Components/count = 1
 Components/0/__type = "Quantum.Prototypes.SkillZonePrototype"
 Components/0/_empty_prototype_dummy_field_ = 0
@@ -17,12 +18,12 @@ Components/0/QueryInterval = 0
 [node name="LavaVent" type="Node3D"]
 
 [node name="View" type="Node" parent="."]
-script = ExtResource("1_view")
+script = ExtResource("1_QuantumEntityView")
 ViewGuid = 449709215858602332
 BindBehaviour = 0
 
 [node name="Prototype" type="Node" parent="."]
-script = ExtResource("2_prototype")
+script = ExtResource("2_QuantumEntityPrototype")
 Components = SubResource("Components")
 PrototypeGuid = 1101418033839630193
 PhysicsCollider3D/ShapeConfig/ShapeType = 1
@@ -46,3 +47,5 @@ PhysicsCollider3D/ShapeConfig/IsScaledBySourceCollider = false
 PhysicsCollider3D/Layer = 0
 PhysicsCollider3D/IsTrigger = true
 PhysicsCollider3D/PhysicsMaterial = 0
+
+[node name="VFX" parent="." instance=ExtResource("4_LavaVent-VFX")]

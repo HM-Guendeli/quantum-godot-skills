@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/Cloth.gdshader" id="1_shader"]
+
+[resource]
+render_priority = -10
+shader = ExtResource("1_shader")
+shader_parameter/alpha = 1.0
+shader_parameter/base_color = Color(0.042311, 0.003035, 0.006995, 1)
+shader_parameter/droop = 0.1
+shader_parameter/emblem_color = Color(1, 0.254152, 0.107023, 1)
+shader_parameter/emblem_radius = 0.16
+shader_parameter/notch = 0.35
+shader_parameter/stripe_color = Color(0.814847, 0.012286, 0.0185, 1)
+shader_parameter/stripe_count = 3.0
+shader_parameter/wave_amplitude = 0.1
+shader_parameter/wave_frequency = 6.0
+shader_parameter/wave_speed = 5.0

@@ -1,0 +1,114 @@
+[gd_resource type="Animation" format=3]
+
+[resource]
+length = 0.345
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shock:material_override:shader_parameter/radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.05, 0, 0, 0.1, 0.75, 0.8, -0.1, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shock:material_override:shader_parameter/thickness")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.3, 0, 0, 0.11, -0.27, 0.03, -0.11, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.33)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shock:material_override:shader_parameter/base_color:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.319508, 0, 0, 0.04025, -0.153943, 0.85768, -0.04025, 0.153943, 0.07475, -0.285893, 0, -0.07475, 0.285893, 0, 0),
+"times": PackedFloat32Array(0, 0.12075, 0.345)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shock:material_override:shader_parameter/base_color:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.12817, 0, 0, 0.04025, -0.13162, 0.73331, -0.04025, 0.13162, 0.07475, -0.244437, 0, -0.07475, 0.244437, 0, 0),
+"times": PackedFloat32Array(0, 0.12075, 0.345)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shock:material_override:shader_parameter/base_color:z")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.294551, 0, 0, 0.04025, -0.034364, 0.191458, -0.04025, 0.034364, 0.07475, -0.063819, 0, -0.07475, 0.063819, 0, 0),
+"times": PackedFloat32Array(0, 0.12075, 0.345)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Shock:material_override:shader_parameter/base_color:w")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.04025, -0.116667, 0.65, -0.04025, 0.116667, 0.07475, -0.216667, 0, -0.07475, 0.216667, 0, 0),
+"times": PackedFloat32Array(0, 0.12075, 0.345)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Shock:material_override:shader_parameter/edge_color:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.033, -0.116667, 0.65, -0.033, 0.104762, 0.077, -0.244444, 0, -0.077, 0.216667, 0, 0),
+"times": PackedFloat32Array(0, 0.099, 0.33)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Shock:material_override:shader_parameter/edge_color:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.194618, 0, 0, 0.033, -0.022705, 0.126502, -0.033, 0.020389, 0.077, -0.047573, 0, -0.077, 0.042167, 0, 0),
+"times": PackedFloat32Array(0, 0.099, 0.33)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Shock:material_override:shader_parameter/edge_color:z")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.009134, 0, 0, 0.033, -0.001066, 0.005937, -0.033, 0.000957, 0.077, -0.002233, 0, -0.077, 0.001979, 0, 0),
+"times": PackedFloat32Array(0, 0.099, 0.33)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Shock:material_override:shader_parameter/edge_color:w")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.033, -0.116667, 0.65, -0.033, 0.104762, 0.077, -0.244444, 0, -0.077, 0.216667, 0, 0),
+"times": PackedFloat32Array(0, 0.099, 0.33)
+}

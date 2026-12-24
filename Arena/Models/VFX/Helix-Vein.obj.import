@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cahiwdj6ixtfi"
+path="res://.godot/imported/Helix-Vein.obj-9ef01cdc422d6a7ff259684c8b68d8da.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Helix-Vein.obj-9ef01cdc422d6a7ff259684c8b68d8da.mesh"]
+
+source_file="res://Arena/Models/VFX/Helix-Vein.obj"
+dest_files=["res://.godot/imported/Helix-Vein.obj-9ef01cdc422d6a7ff259684c8b68d8da.mesh", "res://.godot/imported/Helix-Vein.obj-9ef01cdc422d6a7ff259684c8b68d8da.mesh"]
+
+[params]
+
+generate_tangents=false
+generate_lods=false
+generate_shadow_mesh=false
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=true

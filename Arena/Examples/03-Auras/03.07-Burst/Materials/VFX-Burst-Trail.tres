@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/Particle.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/VFX/Trail.png" id="2_Trail"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/additive = true
+shader_parameter/base_color = Vector4(1.505826, 1.228571, 1.703902, 1)
+shader_parameter/base_map = ExtResource("2_Trail")
+shader_parameter/soft_fade_distance = 0.75
+shader_parameter/soft_particles = false

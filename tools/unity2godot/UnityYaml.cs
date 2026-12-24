@@ -51,7 +51,7 @@ sealed class UnityDocument {
 /// </summary>
 sealed class UnityYaml {
   static readonly Regex Header = new(@"^--- !u!(\d+) &(-?\d+)( stripped)?$");
-  static readonly Regex Key = new(@"^([^\s:'""{\[][^:]*):(?: (.*))?$");
+  static readonly Regex Key = new(@"^((?:'[^':]*')|(?:[^\s:'""{\[][^:]*)):(?: (.*))?$");
 
   readonly string _path;
   readonly string[] _lines;
@@ -136,7 +136,7 @@ sealed class UnityYaml {
       if (!match.Success) {
         throw Error("expected 'key: value'");
       }
-      var key = match.Groups[1].Value;
+      var key = match.Groups[1].Value.Trim('\'');
       var rest = match.Groups[2].Value;
       if (map.Has(key)) {
         throw Error($"duplicate key '{key}'");

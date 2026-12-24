@@ -1,11 +1,15 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_view"]
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_QuantumEntityView"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_QuantumEntityPrototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_QuantumComponentList"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Firestorm-VFX-Flight.tscn" id="4_Firestorm-VFX-Flight"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxProjectileImpact.cs" id="5_VfxProjectileImpact"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Firestorm-VFX-Impact.tscn" id="6_Firestorm-VFX-Impact"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxProjectileTrail.cs" id="7_VfxProjectileTrail"]
 
 [sub_resource type="Resource" id="Components"]
-script = ExtResource("3_components")
+script = ExtResource("3_QuantumComponentList")
 Components/count = 3
 Components/0/__type = "Quantum.Prototypes.SkillProjectilePrototype"
 Components/0/_empty_prototype_dummy_field_ = 0
@@ -32,11 +36,22 @@ Components/2/Speed = 2621440
 [node name="Firestorm" type="Node3D"]
 
 [node name="View" type="Node" parent="."]
-script = ExtResource("1_view")
+script = ExtResource("1_QuantumEntityView")
 ViewGuid = 209778116205627405
 BindBehaviour = 0
 
 [node name="Prototype" type="Node" parent="."]
-script = ExtResource("2_prototype")
+script = ExtResource("2_QuantumEntityPrototype")
 Components = SubResource("Components")
 PrototypeGuid = 1312437386082018323
+
+[node name="VFX" parent="." instance=ExtResource("4_Firestorm-VFX-Flight")]
+
+[node name="Impact" type="Node" parent="."]
+script = ExtResource("5_VfxProjectileImpact")
+Impact = ExtResource("6_Firestorm-VFX-Impact")
+Offset = Vector3(0, 0, 0)
+
+[node name="Trail" type="Node" parent="."]
+script = ExtResource("7_VfxProjectileTrail")
+DrainTime = 1.5

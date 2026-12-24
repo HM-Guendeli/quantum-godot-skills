@@ -12,6 +12,9 @@ sealed class UnityProject {
   static readonly Regex MetaGuid = new(@"^guid: ([0-9a-f]{32})", RegexOptions.Multiline);
   static readonly Regex ClipName = new(@"^    - serializedVersion: \d+\n      name: (.*)$", RegexOptions.Multiline);
 
+  /// <summary>The folder of the mesh assets that the effects use.</summary>
+  public const string VfxMeshes = "Models/VFX/";
+
   readonly string _godotRoot;
   readonly Dictionary<string, string> _pathByGuid = new(StringComparer.Ordinal);
   readonly Dictionary<string, List<UnityDocument>> _documents = new(StringComparer.Ordinal);
@@ -44,6 +47,7 @@ sealed class UnityProject {
   /// <summary>Where the converted file of a Unity file goes: the same folders, with the Godot extension.</summary>
   public string GodotPath(string relativePath) {
     var extension = Path.GetExtension(relativePath) switch {
+      ".asset" when relativePath.StartsWith(VfxMeshes, StringComparison.Ordinal) => ".obj",
       ".asset" or ".mat" or ".anim" or ".controller" => ".tres",
       ".prefab" or ".unity" => ".tscn",
       ".shader" => ".gdshader",

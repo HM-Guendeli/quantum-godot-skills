@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum_skills/Runtime/AuraViewObjectNode.cs" id="1_AuraViewObjectNode"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/03-Auras/03.07-Burst/Burst-VFX-Pop.tscn" id="2_Burst-VFX-Pop"]
+
+
+[node name="Burst-VFX-Aura" type="Node3D"]
+script = ExtResource("1_AuraViewObjectNode")
+
+[node name="Burst-VFX-Pop" parent="." instance=ExtResource("2_Burst-VFX-Pop")]

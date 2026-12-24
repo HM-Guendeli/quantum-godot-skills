@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="1_VfxParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Flash.tres" id="2_VFX-Firestorm-Flash"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Core.tres" id="3_VFX-Firestorm-Core"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Body.tres" id="4_VFX-Firestorm-Body"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Ember.tres" id="5_VFX-Firestorm-Ember"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Dark-Smoke.tres" id="6_VFX-Firestorm-Dark-Smoke"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Ring.tres" id="7_VFX-Firestorm-Ring"]
+[ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="8_Quad-XZ"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGround.cs" id="9_VfxGround"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Scorch.tres" id="10_VFX-Firestorm-Scorch"]
+[ext_resource type="Mesh" path="res://Arena/Models/VFX/Shard-Rock.obj" id="11_Shard-Rock"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Meteor.tres" id="12_VFX-Firestorm-Meteor"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="13_VfxDestroyAfter"]
+[ext_resource type="Animation" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Ember-VFX-Impact.tres" id="14_Ember-VFX-Impact"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="15_VfxAnimation"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxCameraShake.cs" id="16_VfxCameraShake"]
+
+[sub_resource type="Curve" id="Curve_1"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 2.333333, 2.333333, 0, 0, Vector2(0.3, 1), 1.309524, 1.309524, 0, 0, Vector2(1, 1.2), 0.285714, 0.285714, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_2"]
+offsets = PackedFloat32Array(0, 0.300008, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_3"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.35), 2.142857, 2.142857, 0, 0, Vector2(0.35, 1.1), 1.225275, 1.225275, 0, 0, Vector2(1, 1.3), 0.307692, 0.307692, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_4"]
+offsets = PackedFloat32Array(0, 0.250004, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_5"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.55), 1.285714, 1.285714, 0, 0, Vector2(0.35, 1), 0.258242, 0.258242, 0, 0, Vector2(1, 0.5), -0.769231, -0.769231, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_6"]
+offsets = PackedFloat32Array(0, 0.050004, 0.349996, 0.4, 1)
+colors = PackedColorArray(1, 0.933333, 0.509804, 0, 1, 0.876466, 0.457839, 1, 1, 0.535298, 0.146082, 1, 1, 0.478431, 0.094118, 0.923072, 0.85098, 0.227451, 0.070588, 0)
+
+[sub_resource type="Gradient" id="Gradient_7"]
+offsets = PackedFloat32Array(0, 0.500008, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_8"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 1.428571, 1.428571, 0, 0, Vector2(0.35, 1.1), 1.021978, 1.021978, 0, 0, Vector2(1, 1.5), 0.615385, 0.615385, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_9"]
+offsets = PackedFloat32Array(0, 0.100008, 0.300008, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_10"]
+_data = {
+&"Ember-VFX-Impact": ExtResource("14_Ember-VFX-Impact")
+}
+
+[node name="Ember-VFX-Impact" type="Node3D"]
+
+[node name="Flash" type="Node3D" parent="."]
+script = ExtResource("1_VfxParticles")
+Duration = 0.3
+Lifetime = Vector2(0.14, 0.168)
+Size = Vector2(1.44, 1.68)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(1)
+ShapeRadius = 0.01
+SizeOverLifetime = SubResource("Curve_1")
+ColorOverLifetime = SubResource("Gradient_2")
+Material = ExtResource("2_VFX-Firestorm-Flash")
+
+[node name="Core" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+script = ExtResource("1_VfxParticles")
+Duration = 0.3
+Lifetime = Vector2(0.16, 0.24)
+Size = Vector2(0.6, 0.78)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(1)
+ShapeRadius = 0.01
+SizeOverLifetime = SubResource("Curve_3")
+ColorOverLifetime = SubResource("Gradient_4")
+Material = ExtResource("3_VFX-Firestorm-Core")
+
+[node name="Flames" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+script = ExtResource("1_VfxParticles")
+Duration = 0.4
+Gravity = -0.15
+Lifetime = Vector2(0.35, 0.65)
+Speed = Vector2(1.32, 3)
+Size = Vector2(0.6, 1.14)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(22)
+ShapeRadius = 0.3
+Drag = 2.5
+SizeOverLifetime = SubResource("Curve_5")
+ColorOverLifetime = SubResource("Gradient_6")
+Material = ExtResource("4_VFX-Firestorm-Body")
+
+[node name="Embers" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+script = ExtResource("1_VfxParticles")
+Duration = 0.5
+Gravity = 0.85
+Lifetime = Vector2(0.55, 1.2)
+Speed = Vector2(2.4, 5.4)
+Size = Vector2(0.06, 0.16)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(16)
+ShapeRadius = 0.18
+ColorOverLifetime = SubResource("Gradient_7")
+Render = 1
+VelocityScale = 0.05
+Material = ExtResource("5_VFX-Firestorm-Ember")
+
+[node name="Smoke" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+script = ExtResource("1_VfxParticles")
+Duration = 0.6
+StartDelay = 0.1
+Gravity = -0.06
+Lifetime = Vector2(0.7, 1.15)
+Speed = Vector2(0.54, 1.2)
+Size = Vector2(0.36, 0.72)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(4)
+ShapeRadius = 0.3
+SpinMin = Vector3(0, 0, -0.698132)
+SpinMax = Vector3(0, 0, 0.698132)
+SizeOverLifetime = SubResource("Curve_8")
+ColorOverLifetime = SubResource("Gradient_9")
+Material = ExtResource("6_VFX-Firestorm-Dark-Smoke")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.6, 0, 0, 0, 1, 0, 0, 0, 2.6, 0, 0.02, 0)
+material_override = ExtResource("7_VFX-Firestorm-Ring")
+cast_shadow = 0
+mesh = ExtResource("8_Quad-XZ")
+
+[node name="Ground" type="Node" parent="Ring"]
+script = ExtResource("9_VfxGround")
+Height = 0.02
+SearchAbove = 0.5
+MaxDistance = 6
+Follow = false
+
+[node name="Scorch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.6, 0, 0, 0, 1, 0, 0, 0, 1.6, 0, 0.008, 0)
+material_override = ExtResource("10_VFX-Firestorm-Scorch")
+cast_shadow = 0
+mesh = ExtResource("8_Quad-XZ")
+
+[node name="Ground" type="Node" parent="Scorch"]
+script = ExtResource("9_VfxGround")
+Height = 0.01
+SearchAbove = 0.5
+MaxDistance = 6
+Follow = false
+
+[node name="Chunks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+script = ExtResource("1_VfxParticles")
+Duration = 0.3
+Gravity = 1.6
+Lifetime = Vector2(0.7, 1.1)
+Speed = Vector2(2.5, 5)
+Size = Vector2(0.08, 0.18)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(6)
+Shape = 2
+ShapeRadius = 0.2
+ShapeAngle = 50
+ShapeRotation = Vector3(-90, 0, 0)
+SpinMin = Vector3(-6.981317, -6.981317, -6.981317)
+SpinMax = Vector3(6.981317, 6.981317, 6.981317)
+Render = 3
+Mesh = ExtResource("11_Shard-Rock")
+Material = ExtResource("12_VFX-Firestorm-Meteor")
+
+[node name="Ground" type="Node" parent="Chunks"]
+script = ExtResource("9_VfxGround")
+Height = 0.2
+SearchAbove = 0.5
+MaxDistance = 6
+Follow = false
+
+[node name="DestroyAfter" type="Node" parent="."]
+script = ExtResource("13_VfxDestroyAfter")
+Time = 3
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries/ = SubResource("AnimationLibrary_10")
+script = ExtResource("15_VfxAnimation")
+Clip = &"Ember-VFX-Impact"
+
+[node name="CameraShake" type="Node" parent="."]
+script = ExtResource("16_VfxCameraShake")
+Delay = 0
+Strength = 0.12
+Duration = 0.25
+Radius = 40

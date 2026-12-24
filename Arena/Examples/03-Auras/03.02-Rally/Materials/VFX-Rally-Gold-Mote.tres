@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/Particle.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://Arena/3rdParty/Kenney-ParticlePack/Textures/star_05.png" id="2_star_05"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/additive = true
+shader_parameter/base_color = Vector4(3.482202, 3.120991, 0.843672, 1)
+shader_parameter/base_map = ExtResource("2_star_05")
+shader_parameter/soft_fade_distance = 0.75
+shader_parameter/soft_particles = true

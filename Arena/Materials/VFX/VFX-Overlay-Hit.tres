@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/Overlay.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/VFX/Noise.png" id="2_Noise"]
+
+[resource]
+render_priority = -20
+shader = ExtResource("1_shader")
+shader_parameter/fill_color = Vector4(1, 0.12, 0.08, 0.35)
+shader_parameter/noise_map = ExtResource("2_Noise")
+shader_parameter/noise_scale = 1.2
+shader_parameter/noise_speed = 0.12
+shader_parameter/noise_strength = 0.0
+shader_parameter/rim_color = Vector4(2, 0.35, 0.25, 1)
+shader_parameter/rim_power = 1.5
+shader_parameter/strength = 1.0

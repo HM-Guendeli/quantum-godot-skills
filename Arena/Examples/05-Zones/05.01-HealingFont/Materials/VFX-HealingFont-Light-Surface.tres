@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/Surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/VFX/Noise.png" id="2_Noise"]
+
+[resource]
+render_priority = -10
+shader = ExtResource("1_shader")
+shader_parameter/additive = false
+shader_parameter/alpha = 1.0
+shader_parameter/crust = 0.45
+shader_parameter/crust_color = Vector4(0.5, 0.439811, 0.276006, 0.55)
+shader_parameter/crust_softness = 0.3
+shader_parameter/feather = 0.06
+shader_parameter/flow_speed = 0.1
+shader_parameter/hot_color = Vector4(0.707107, 0.4705, 0.011885, 0.6)
+shader_parameter/noise_map = ExtResource("2_Noise")
+shader_parameter/noise_scale = 3.0
+shader_parameter/radius = 0.86
+shader_parameter/ripple_color = Vector4(1.414214, 1.267516, 0.342637, 1)
+shader_parameter/ripple_frequency = 22.0
+shader_parameter/ripple_speed = 2.5
+shader_parameter/ripple_strength = 0.6
+shader_parameter/soft_fade_distance = 0.06
+shader_parameter/soft_fade_on = true
+shader_parameter/wobble = 0.0

@@ -1,0 +1,170 @@
+[gd_resource type="Animation" format=3]
+
+[resource]
+length = 2.5
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Soot:material_override:shader_parameter/base_color:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.12, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Soot:material_override:shader_parameter/base_color:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.09, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Soot:material_override:shader_parameter/base_color:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.08, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Soot:material_override:shader_parameter/base_color:w")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.7, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Lava:material_override:shader_parameter/crust")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0.52, 0, 0, 0.125, -0.033333, 0.42, -0.125, 0.013333, 0.375, -0.04, 0.48, -0.375, -0.0175, 0.333333, 0.015556, 0.51998, -0.333333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.375, 1.5, 2.5)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Ripple:material_override:shader_parameter/radius")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0.1, 0, 0, 0.016667, 0, 0.1, -0.016667, 0, 0.15, 0.7, 0.8, -0.15, 0, 0.666667, 0, 0.8, -0.666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.5, 2.5)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Ripple:material_override:shader_parameter/thickness")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0.25, 0, 0, 0.016667, 0, 0.25, -0.016667, 0, 0.165, -0.22, 0.03, -0.165, 0, 0.651667, 0, 0.03, -0.651667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.545, 2.5)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Ripple:material_override:shader_parameter/base_color:x")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(1.414214, 0, 0, 0.016667, 0, 1.414214, -0.016667, 0, 0.060375, -0.164992, 0.919239, -0.060375, 0.164992, 0.112125, -0.306413, 0, -0.112125, 0.306413, 0.644167, 0, 0, -0.644167, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.231125, 0.5675, 2.5)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Ripple:material_override:shader_parameter/base_color:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(1.209142, 0, 0, 0.016667, 0, 1.209142, -0.016667, 0, 0.060375, -0.141067, 0.785942, -0.060375, 0.141067, 0.112125, -0.261981, 0, -0.112125, 0.261981, 0.644167, 0, 0, -0.644167, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.231125, 0.5675, 2.5)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Ripple:material_override:shader_parameter/base_color:z")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0.315692, 0, 0, 0.016667, 0, 0.315692, -0.016667, 0, 0.060375, -0.036831, 0.2052, -0.060375, 0.036831, 0.112125, -0.0684, 0, -0.112125, 0.0684, 0.644167, 0, 0, -0.644167, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.231125, 0.5675, 2.5)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Ripple:material_override:shader_parameter/base_color:w")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.016667, 0, 1, -0.016667, 0, 0.060375, -0.116667, 0.65, -0.060375, 0.116667, 0.112125, -0.216667, 0, -0.112125, 0.216667, 0.644167, 0, 0, -0.644167, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.231125, 0.5675, 2.5)
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Ripple:material_override:shader_parameter/edge_color:x")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.016667, 0, 1, -0.016667, 0, 0.0495, -0.116667, 0.65, -0.0495, 0.104762, 0.1155, -0.244444, 0, -0.1155, 0.216667, 0.651667, 0, 0, -0.651667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.1985, 0.545, 2.5)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Ripple:material_override:shader_parameter/edge_color:y")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0.194618, 0, 0, 0.016667, 0, 0.194618, -0.016667, 0, 0.0495, -0.022705, 0.126502, -0.0495, 0.020389, 0.1155, -0.047573, 0, -0.1155, 0.042167, 0.651667, 0, 0, -0.651667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.1985, 0.545, 2.5)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Ripple:material_override:shader_parameter/edge_color:z")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0.009134, 0, 0, 0.016667, 0, 0.009134, -0.016667, 0, 0.0495, -0.001066, 0.005937, -0.0495, 0.000957, 0.1155, -0.002233, 0, -0.1155, 0.001979, 0.651667, 0, 0, -0.651667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.1985, 0.545, 2.5)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Ripple:material_override:shader_parameter/edge_color:w")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.016667, 0, 1, -0.016667, 0, 0.0495, -0.116667, 0.65, -0.0495, 0.104762, 0.1155, -0.244444, 0, -0.1155, 0.216667, 0.651667, 0, 0, -0.651667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.05, 0.1985, 0.545, 2.5)
+}

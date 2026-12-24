@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/Beam.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/VFX/Noise.png" id="2_Noise"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/additive = true
+shader_parameter/base_color = Vector4(0.102462, 0.121628, 0.131936, 1)
+shader_parameter/base_map = ExtResource("2_Noise")
+shader_parameter/base_map_st = Vector4(3, 1, 0, 0)
+shader_parameter/core_color = Vector4(0.907656, 0.951652, 0.969592, 1)
+shader_parameter/core_width = 0.25
+shader_parameter/edge_feather = 0.5
+shader_parameter/erosion = 0.5
+shader_parameter/head_fade = 0.06
+shader_parameter/noise_strength = 0.8
+shader_parameter/pulse_position = -0.5
+shader_parameter/pulse_strength = 2.0
+shader_parameter/pulse_width = 0.08
+shader_parameter/scroll_speed = Vector4(-4, 0, 0, 0)
+shader_parameter/tail_fade = 0.18

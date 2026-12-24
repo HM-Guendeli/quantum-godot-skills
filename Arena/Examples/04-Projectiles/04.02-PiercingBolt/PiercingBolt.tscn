@@ -1,11 +1,13 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_view"]
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_QuantumEntityView"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_QuantumEntityPrototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_QuantumComponentList"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/PiercingBolt-VFX-Flight.tscn" id="4_PiercingBolt-VFX-Flight"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxProjectileTrail.cs" id="5_VfxProjectileTrail"]
 
 [sub_resource type="Resource" id="Components"]
-script = ExtResource("3_components")
+script = ExtResource("3_QuantumComponentList")
 Components/count = 3
 Components/0/__type = "Quantum.Prototypes.SkillProjectilePrototype"
 Components/0/_empty_prototype_dummy_field_ = 0
@@ -32,11 +34,17 @@ Components/2/Time = 0
 [node name="PiercingBolt" type="Node3D"]
 
 [node name="View" type="Node" parent="."]
-script = ExtResource("1_view")
+script = ExtResource("1_QuantumEntityView")
 ViewGuid = 57705762551669660
 BindBehaviour = 0
 
 [node name="Prototype" type="Node" parent="."]
-script = ExtResource("2_prototype")
+script = ExtResource("2_QuantumEntityPrototype")
 Components = SubResource("Components")
 PrototypeGuid = 1386593816002387683
+
+[node name="VFX" parent="." instance=ExtResource("4_PiercingBolt-VFX-Flight")]
+
+[node name="Trail" type="Node" parent="."]
+script = ExtResource("5_VfxProjectileTrail")
+DrainTime = 1.5

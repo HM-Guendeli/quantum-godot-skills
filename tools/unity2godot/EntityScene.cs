@@ -1,12 +1,12 @@
 namespace Unity2Godot;
 
-using System.Text;
 using Quantum;
 using Quantum.Prototypes;
 
 /// <summary>
 /// An entity prefab as a Godot entity prototype scene: the entity's <c>Node3D</c>, its <c>QuantumEntityView</c> and a
-/// <c>QuantumEntityPrototype</c> with the prefab's components and physics. The visuals are added later, by hand.
+/// <c>QuantumEntityPrototype</c> with the prefab's components and physics. The effects of projectiles and zones are
+/// converted (<see cref="VfxScene"/>); the characters and the dummy got their models by hand.
 /// </summary>
 static class EntityScene {
   /// <summary>
@@ -28,7 +28,9 @@ static class EntityScene {
     ["CinderTrail"] = 1288129983136917792,       // CinderTrail-Skill
   };
 
-  public static string Convert(UnityProject project, string prefab) {
+  const string ComponentsId = "Components";
+
+  public static string Convert(UnityProject project, string prefab, VfxResources resources) {
     var name = Path.GetFileNameWithoutExtension(prefab);
     var documents = project.Documents(prefab);
     var prototype = documents.Single(d => d.ScriptType == "Quantum.QuantumEntityPrototype").Body;
@@ -41,23 +43,23 @@ static class EntityScene {
     }
 
     var view = own.Any(d => d.ScriptType == "Quantum.QuantumEntityView");
-    var scene = new StringBuilder();
-    scene.Append("[gd_scene format=3]\n\n");
+    var scene = new SceneText();
+    var components = $"SubResource(\"{ComponentsId}\")";
+    var viewScript = view ? scene.External("Script", "res://addons/quantum/Runtime/Views/QuantumEntityView.cs") : null;
+    var prototypeScript = scene.External("Script", "res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs");
+    scene.Internal("Resource", $"script = {scene.External("Script", "res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs")}\n{Components(project, prefab, documents)}", ComponentsId);
+    scene.Node(name, "Node3D", null);
     if (view) {
-      scene.Append("[ext_resource type=\"Script\" path=\"res://addons/quantum/Runtime/Views/QuantumEntityView.cs\" id=\"1_view\"]\n");
-    }
-    scene.Append("[ext_resource type=\"Script\" path=\"res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs\" id=\"2_prototype\"]\n");
-    scene.Append("[ext_resource type=\"Script\" path=\"res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs\" id=\"3_components\"]\n\n");
-    scene.Append("[sub_resource type=\"Resource\" id=\"Components\"]\nscript = ExtResource(\"3_components\")\n").Append(Components(project, prefab, documents)).Append('\n');
-    scene.Append($"[node name=\"{name}\" type=\"Node3D\"]\n\n");
-    if (view) {
-      scene.Append($"[node name=\"View\" type=\"Node\" parent=\".\"]\nscript = ExtResource(\"1_view\")\nViewGuid = {NewGuid(prefab + "|View")}\n");
       // The names of Unity's QuantumEntityViewBindBehaviour have the same values.
-      scene.Append($"BindBehaviour = {own.Single(d => d.ScriptType == "Quantum.QuantumEntityView").Body.Text("BindBehaviour")}\n\n");
+      scene.Node("View", "Node", ".", $"script = {viewScript}\nViewGuid = {NewGuid(prefab + "|View")}\n"
+        + $"BindBehaviour = {own.Single(d => d.ScriptType == "Quantum.QuantumEntityView").Body.Text("BindBehaviour")}\n");
     }
-    scene.Append("[node name=\"Prototype\" type=\"Node\" parent=\".\"]\nscript = ExtResource(\"2_prototype\")\nComponents = SubResource(\"Components\")\n");
-    scene.Append($"PrototypeGuid = {(PrototypeGuids.TryGetValue(name, out var guid) ? guid : NewGuid(prefab + "|EntityPrototype"))}\n");
-    scene.Append(Physics(project, prefab, prototype, gameObject));
+    scene.Node("Prototype", "Node", ".", $"script = {prototypeScript}\nComponents = {components}\n"
+      + $"PrototypeGuid = {(PrototypeGuids.TryGetValue(name, out var guid) ? guid : NewGuid(prefab + "|EntityPrototype"))}\n"
+      + Physics(project, prefab, prototype, gameObject));
+    if (prefab.StartsWith("Examples/", StringComparison.Ordinal)) {
+      VfxScene.Append(project, prefab, scene, resources);
+    }
     return scene.ToString();
   }
 

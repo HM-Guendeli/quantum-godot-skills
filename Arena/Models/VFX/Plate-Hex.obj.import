@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dn8cqhkv5fr7o"
+path="res://.godot/imported/Plate-Hex.obj-f3bca02390c0aa882ada9ddf662546ab.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Plate-Hex.obj-f3bca02390c0aa882ada9ddf662546ab.mesh"]
+
+source_file="res://Arena/Models/VFX/Plate-Hex.obj"
+dest_files=["res://.godot/imported/Plate-Hex.obj-f3bca02390c0aa882ada9ddf662546ab.mesh", "res://.godot/imported/Plate-Hex.obj-f3bca02390c0aa882ada9ddf662546ab.mesh"]
+
+[params]
+
+generate_tangents=false
+generate_lods=false
+generate_shadow_mesh=false
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=true

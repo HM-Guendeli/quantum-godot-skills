@@ -16,6 +16,9 @@ if (folders.Length is 0 or > 2 || !Directory.Exists(folders[0])) {
 const string Target = "res://Arena/";
 const string LevelPath = "Scenes/Arena.unity";
 const string LevelMap = "Scenes/Arena/ArenaMap.asset";
+const string AimIndicator = "Prefabs/UI/AimIndicator.prefab";
+const string ParticlePack = "3rdParty/Kenney-ParticlePack";
+const string LitShader = "933532a4fcc9baf4fa0491de14d08ed7";   // Universal Render Pipeline/Lit
 const string LevelMapMesh = "Scenes/Arena/ArenaMap_mesh.asset";
 var projectFolder = Path.GetFullPath(folders.Length > 1 ? folders[1] : "../..");
 if (!File.Exists(Path.Combine(projectFolder, "project.godot"))) {
@@ -97,6 +100,9 @@ void ConvertReadMe(string path) {
   Write(ReadMePath(path), text.ToString(), "ReadMe");
 }
 
+bool IsEffect(string path) => path.EndsWith(".prefab", StringComparison.Ordinal)
+  && (path == AimIndicator || (path.StartsWith("Examples/", StringComparison.Ordinal) && Path.GetFileName(path).Contains("-VFX", StringComparison.Ordinal)));
+
 void Try(string path, Action convert) {
   try {
     convert();
@@ -142,7 +148,14 @@ void ConvertLitMaterial(string path) {
   var saved = project.Documents(path).Single(d => d.TypeName == "Material").Body.Map("m_SavedProperties");
   YamlMap Entry(string list, string name) => saved.List(list).Cast<YamlMap>().Single(e => e.Has(name));
   float Number(string name) => float.Parse(Entry("m_Floats", name).Text(name), System.Globalization.CultureInfo.InvariantCulture);
-  var texture = project.PathOf(Entry("m_TexEnvs", "_BaseMap").Map("_BaseMap").Map("m_Texture"));
+  var map = Entry("m_TexEnvs", "_BaseMap").Map("_BaseMap").Map("m_Texture");
+  if (UnityProject.IsNull(map)) {
+    var color = Entry("m_Colors", "_BaseColor").Map("_BaseColor");
+    Write(project.GodotPath(path), $"[gd_resource type=\"StandardMaterial3D\" format=3]\n\n[resource]\nalbedo_color = Color({string.Join(", ", new[] { "r", "g", "b", "a" }.Select(c => UnityCurve.Text(UnityCurve.Number(color, c))))})\n"
+      + $"metallic = {SceneText.Number(Number("_Metallic"))}\nroughness = {SceneText.Number(1 - Number("_Smoothness"))}\n", "lit material", overwrite: false);
+    return;
+  }
+  var texture = project.PathOf(map);
   Copy(texture, "texture");
   Write(project.GodotPath(path), $"[gd_resource type=\"StandardMaterial3D\" format=3]\n\n[ext_resource type=\"Texture2D\" path=\"{GodotFile(texture)}\" id=\"1_texture\"]\n\n"
     + $"[resource]\nalbedo_texture = ExtResource(\"1_texture\")\nmetallic = {SceneText.Number(Number("_Metallic"))}\nroughness = {SceneText.Number(1 - Number("_Smoothness"))}\n", "lit material", overwrite: false);
@@ -159,6 +172,50 @@ Try(LevelPath, () => {
   Write(project.GodotPath(LevelPath), level.Convert(), "level", overwrite: false);
 });
 
+// The effects: their scenes, then what the scenes use.
+var resources = new VfxResources();
+
+void CopyVfxTexture(string path) {
+  if (!converted.Add(path)) {
+    return;
+  }
+  var target = project.GodotPath(path);
+  var file = Path.Combine(projectFolder, target["res://".Length..]);
+  if (!File.Exists(file)) {
+    Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+    File.WriteAllBytes(file, File.ReadAllBytes(Path.Combine(project.Root, path)));
+    counts["effect texture"] = counts.GetValueOrDefault("effect texture") + 1;
+  }
+  // Godot completes the file on import.
+  Write(target + ".import", "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\n\n[deps]\n\n"
+    + $"source_file=\"{target}\"\n\n[params]\n\ncompress/mode=2\nmipmaps/generate=true\ndetect_3d/compress_to=0\n", "texture import settings", overwrite: false);
+}
+
+void ConvertVfxResources() {
+  foreach (var path in resources.Materials) {
+    Try(path, () => {
+      var shader = project.Documents(path).Single(d => d.TypeName == "Material").Body.Map("m_Shader");
+      if (shader.Text("guid") == LitShader) {
+        ConvertLitMaterial(path);
+      } else {
+        Write(project.GodotPath(path), VfxMaterial.Convert(project, projectFolder, path, project.PathOf(shader), CopyVfxTexture), "effect material", overwrite: false);
+      }
+    });
+  }
+  foreach (var path in resources.Meshes) {
+    Try(path, () => {
+      Write(project.GodotPath(path), VfxMesh.Convert(project.Documents(path).Single(d => d.TypeName == "Mesh").Body), "effect mesh", overwrite: false);
+      Write(project.GodotPath(path) + ".import", VfxMesh.ImportSettings(project.GodotPath(path)), "mesh import settings", overwrite: false);
+    });
+  }
+  foreach (var (path, loops) in resources.Clips) {
+    Try(path, () => Write(project.GodotPath(path), UnityCurve.Clip(project.Documents(path).Single().Body, loops), "effect clip", overwrite: false));
+  }
+  if (Directory.Exists(Path.Combine(projectFolder, project.GodotPath(ParticlePack)["res://".Length..]))) {
+    Copy(ParticlePack + "/License.txt", "license");
+  }
+}
+
 var map = new StringBuilder("# Unity GUID\tfile in the Unity sample\tits place in this project (planned until converted)\n");
 foreach (var (guid, path) in project.Files) {
   map.Append(guid).Append('\t').Append(path).Append('\t').Append(project.GodotPath(path)).Append('\n');
@@ -167,9 +224,14 @@ foreach (var (guid, path) in project.Files) {
   } else if (path.EndsWith(".qprototype", StringComparison.Ordinal)) {
     var prefab = path.Replace("EntityPrototype.qprototype", ".prefab");
     // A scene gets its visuals by hand, so an existing one is kept unless --force is given.
-    Try(path, () => Write(project.GodotPath(prefab), EntityScene.Convert(project, prefab), "entity prototype scene", overwrite: false));
+    Try(path, () => Write(project.GodotPath(prefab), EntityScene.Convert(project, prefab, resources), "entity prototype scene", overwrite: false));
+  } else if (IsEffect(path)) {
+    Try(path, () => Write(project.GodotPath(path), VfxScene.Convert(project, path, resources), "effect scene", overwrite: false));
   }
 }
+// The players' and dummies' scenes, which use it, were made by hand.
+resources.Materials.Add("Materials/VFX/VFX-Overlay-Hit.mat");
+ConvertVfxResources();
 File.WriteAllText(Path.Combine(projectFolder, "tools/unity2godot/guid-map.tsv"), map.ToString());
 
 foreach (var (kind, count) in counts) {

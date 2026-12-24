@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/Ring.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/additive = true
+shader_parameter/base_color = Vector4(1.274561, 1.14235, 0.308802, 1)
+shader_parameter/edge_color = Vector4(1.128964, 0.751199, 0.018975, 1)
+shader_parameter/feather = 0.055
+shader_parameter/fill = 0.0
+shader_parameter/radius = 0.9
+shader_parameter/sector_angle = 360.0
+shader_parameter/sector_feather = 16.0
+shader_parameter/sector_rotation = 0.0
+shader_parameter/soft_fade_distance = 0.06
+shader_parameter/soft_fade_on = true
+shader_parameter/thickness = 0.14

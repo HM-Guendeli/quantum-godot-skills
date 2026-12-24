@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
+[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.03-Guard/Materials/VFX-Guard-Shield.tres" id="2_VFX-Guard-Shield"]
+[ext_resource type="Mesh" path="res://Arena/Models/VFX/Dome.obj" id="3_Dome"]
+[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.03-Guard/Materials/VFX-Guard-Ring.tres" id="4_VFX-Guard-Ring"]
+[ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="5_Quad-XZ"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGround.cs" id="6_VfxGround"]
+[ext_resource type="Animation" path="res://Arena/Examples/01-Basics/01.03-Guard/Guard-VFX-Activated.tres" id="7_Guard-VFX-Activated"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="8_VfxAnimation"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="9_VfxStopOnDespawn"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1"]
+_data = {
+&"Guard-VFX-Activated": ExtResource("7_Guard-VFX-Activated")
+}
+
+[node name="Guard-VFX-Activated" type="Node3D"]
+script = ExtResource("1_SkillViewObjectNode")
+
+[node name="Dome" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.1, 0, 0, 0, 0.5, 0, 0.02, 0)
+material_override = ExtResource("2_VFX-Guard-Shield")
+cast_shadow = 0
+mesh = ExtResource("3_Dome")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(8.7, 0, 0, 0, 1, 0, 0, 0, 8.7, 0, 0.02, 0)
+material_override = ExtResource("4_VFX-Guard-Ring")
+cast_shadow = 0
+mesh = ExtResource("5_Quad-XZ")
+
+[node name="Ground" type="Node" parent="Ring"]
+script = ExtResource("6_VfxGround")
+Height = 0.02
+SearchAbove = 0.5
+MaxDistance = 6
+Follow = true
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries/ = SubResource("AnimationLibrary_1")
+script = ExtResource("8_VfxAnimation")
+Clip = &"Guard-VFX-Activated"
+
+[node name="StopOnDespawn" type="Node" parent="."]
+script = ExtResource("9_VfxStopOnDespawn")
