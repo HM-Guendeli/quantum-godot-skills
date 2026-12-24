@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Arena/Scripts/View/Player/ViewContext.cs" id="1_context"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerInput.cs" id="2_input"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerAiming.cs" id="3_aiming"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerCamera.cs" id="4_camera"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/AimIndicator.tscn" id="5_indicator"]
+
+[node name="ArenaPlayer" type="Node" node_paths=PackedStringArray("PlayerInput", "PlayerAiming", "PlayerCamera")]
+script = ExtResource("1_context")
+PlayerInput = NodePath("Input")
+PlayerAiming = NodePath("Aiming")
+PlayerCamera = NodePath("Camera")
+
+[node name="Input" type="Node" parent="." node_paths=PackedStringArray("Context")]
+script = ExtResource("2_input")
+Context = NodePath("..")
+
+[node name="Aiming" type="Node" parent="." node_paths=PackedStringArray("Context")]
+script = ExtResource("3_aiming")
+Context = NodePath("..")
+IndicatorScene = ExtResource("5_indicator")
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("Context")]
+transform = Transform3D(-1, 0, 0, 0, 0.866025, 0.5, 0, 0.5, -0.866025, 0, 7, -12)
+current = true
+fov = 45.0
+near = 0.3
+far = 1000.0
+script = ExtResource("4_camera")
+Context = NodePath("..")

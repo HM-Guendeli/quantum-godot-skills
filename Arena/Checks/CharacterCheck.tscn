@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Arena/Checks/CharacterCheck.cs" id="1_check"]
+[ext_resource type="PackedScene" path="res://Arena/Scenes/CharacterTest.tscn" id="2_level"]
+
+[node name="CharacterCheck" type="Node"]
+script = ExtResource("1_check")
+
+[node name="Level" parent="." instance=ExtResource("2_level")]

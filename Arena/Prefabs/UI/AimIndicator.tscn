@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://Arena/Prefabs/UI/AimIndicator.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="Material_ring"]
+shader = ExtResource("1_shader")
+
+[sub_resource type="PlaneMesh" id="Mesh_ring"]
+material = SubResource("Material_ring")
+
+[node name="AimIndicator" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("Mesh_ring")

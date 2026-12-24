@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumMap.cs" id="1_map"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/QuantumSessionStarter.cs" id="2_starter"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/EntityViewManager.cs" id="3_views"]
+[ext_resource type="Resource" path="res://QuantumUser/Resources/QuantumServerSettings.tres" id="4_server"]
+[ext_resource type="Resource" path="res://Arena/Settings/ArenaSessionConfig.tres" id="5_config"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/ArenaPlayer.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/Entities/Dummy.tscn" id="7_dummy"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/Entities/SpawnPoint.tscn" id="8_spawn"]
+[ext_resource type="PackedScene" path="res://Common/GameMenu.tscn" id="9_menu"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.45, 0.6, 0.78, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.8, 0.92, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.45, 0.47, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Material_wall"]
+albedo_color = Color(0.3, 0.33, 0.4, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Material_box"]
+albedo_color = Color(0.55, 0.42, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="Shape_Ground"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="Mesh_Ground"]
+material = SubResource("Material_ground")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="Shape_WallNorth"]
+size = Vector3(40, 4, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_WallNorth"]
+material = SubResource("Material_wall")
+size = Vector3(40, 4, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_WallSouth"]
+size = Vector3(40, 4, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_WallSouth"]
+material = SubResource("Material_wall")
+size = Vector3(40, 4, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_WallWest"]
+size = Vector3(1, 4, 42)
+
+[sub_resource type="BoxMesh" id="Mesh_WallWest"]
+material = SubResource("Material_wall")
+size = Vector3(1, 4, 42)
+
+[sub_resource type="BoxShape3D" id="Shape_WallEast"]
+size = Vector3(1, 4, 42)
+
+[sub_resource type="BoxMesh" id="Mesh_WallEast"]
+material = SubResource("Material_wall")
+size = Vector3(1, 4, 42)
+
+[sub_resource type="BoxShape3D" id="Shape_Step"]
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_Step"]
+material = SubResource("Material_box")
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_Block"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_Block"]
+material = SubResource("Material_box")
+size = Vector3(3, 3, 3)
+
+[node name="CharacterTest" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, 0.612372, -0.612372, 0, 8, 0)
+light_color = Color(1, 0.95686275, 0.8392157, 1)
+shadow_enabled = true
+
+[node name="Map" type="Node" parent="."]
+script = ExtResource("1_map")
+MapGuid = 388214605917342071
+MeshDataGuid = 512907736418250933
+
+[node name="Statics" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Statics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Statics/Ground"]
+shape = SubResource("Shape_Ground")
+
+[node name="Mesh" type="MeshInstance3D" parent="Statics/Ground"]
+mesh = SubResource("Mesh_Ground")
+
+[node name="WallNorth" type="StaticBody3D" parent="Statics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 20.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Statics/WallNorth"]
+shape = SubResource("Shape_WallNorth")
+
+[node name="Mesh" type="MeshInstance3D" parent="Statics/WallNorth"]
+mesh = SubResource("Mesh_WallNorth")
+
+[node name="WallSouth" type="StaticBody3D" parent="Statics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -20.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Statics/WallSouth"]
+shape = SubResource("Shape_WallSouth")
+
+[node name="Mesh" type="MeshInstance3D" parent="Statics/WallSouth"]
+mesh = SubResource("Mesh_WallSouth")
+
+[node name="WallWest" type="StaticBody3D" parent="Statics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 2, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Statics/WallWest"]
+shape = SubResource("Shape_WallWest")
+
+[node name="Mesh" type="MeshInstance3D" parent="Statics/WallWest"]
+mesh = SubResource("Mesh_WallWest")
+
+[node name="WallEast" type="StaticBody3D" parent="Statics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 2, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Statics/WallEast"]
+shape = SubResource("Shape_WallEast")
+
+[node name="Mesh" type="MeshInstance3D" parent="Statics/WallEast"]
+mesh = SubResource("Mesh_WallEast")
+
+[node name="Step" type="StaticBody3D" parent="Statics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.5, 4)
+
+[node name="Shape" type="CollisionShape3D" parent="Statics/Step"]
+shape = SubResource("Shape_Step")
+
+[node name="Mesh" type="MeshInstance3D" parent="Statics/Step"]
+mesh = SubResource("Mesh_Step")
+
+[node name="Block" type="StaticBody3D" parent="Statics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 2)
+
+[node name="Shape" type="CollisionShape3D" parent="Statics/Block"]
+shape = SubResource("Shape_Block")
+
+[node name="Mesh" type="MeshInstance3D" parent="Statics/Block"]
+mesh = SubResource("Mesh_Block")
+
+[node name="MapEntities" type="Node3D" parent="."]
+
+[node name="SpawnPoint" parent="MapEntities" instance=ExtResource("8_spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -8)
+
+[node name="SpawnPoint2" parent="MapEntities" instance=ExtResource("8_spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.05, -3)
+
+[node name="Dummy" parent="MapEntities" instance=ExtResource("7_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="Dummy2" parent="MapEntities" instance=ExtResource("7_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 3)
+
+[node name="SessionStarter" type="Node" parent="." node_paths=PackedStringArray("Map")]
+script = ExtResource("2_starter")
+Map = NodePath("../Map")
+ServerSettings = ExtResource("4_server")
+SessionConfig = ExtResource("5_config")
+RuntimeConfig/SimulationConfig = 307880031874497647
+RuntimeConfig/SystemsConfig = 514732290004600427
+RuntimeConfig/DefaultPlayerAvatar = 1420444199255397864
+Players/count = 2
+Players/0/PlayerAvatar = 1420444199255397864
+Players/0/PlayerNickname = ""
+Players/1/PlayerAvatar = 1315509130818126017
+Players/1/PlayerNickname = ""
+
+[node name="Views" type="Node" parent="."]
+script = ExtResource("3_views")
+
+[node name="ArenaPlayer" parent="." instance=ExtResource("6_player")]
+
+[node name="GameMenu" parent="." node_paths=PackedStringArray("Starter") instance=ExtResource("9_menu")]
+GameModeIdentifier = "ArenaCharacterTest"
+Starter = NodePath("../SessionStarter")

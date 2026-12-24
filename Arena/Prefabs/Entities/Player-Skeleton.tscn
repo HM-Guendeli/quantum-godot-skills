@@ -1,8 +1,22 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_view"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerView.cs" id="1_view"]
 [ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
 [ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+[ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillsView.cs" id="4_skills"]
+[ext_resource type="Script" path="res://addons/quantum_skills/Runtime/AurasView.cs" id="5_auras"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerAnimator.cs" id="6_animator"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerLights.cs" id="7_lights"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Skeletons/Models/Skeleton_Mage.fbx" id="8_model"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Skeletons/Models/Skeleton_Staff.fbx" id="9_staff"]
+[ext_resource type="AnimationNodeBlendTree" path="res://Arena/Animations/PlayerAnimations.tres" id="10_tree"]
+[ext_resource type="AnimationLibrary" path="res://Arena/3rdParty/KayKit-Character-Animations/Rig_Medium_MovementBasic.fbx" id="11_MovementBasic"]
+[ext_resource type="AnimationLibrary" path="res://Arena/3rdParty/KayKit-Character-Animations/Rig_Medium_MovementAdvanced.fbx" id="12_MovementAdvanced"]
+[ext_resource type="AnimationLibrary" path="res://Arena/3rdParty/KayKit-Character-Animations/Rig_Medium_General.fbx" id="13_General"]
+[ext_resource type="AnimationLibrary" path="res://Arena/3rdParty/KayKit-Character-Animations/Rig_Medium_CombatRanged.fbx" id="14_CombatRanged"]
+[ext_resource type="AnimationLibrary" path="res://Arena/3rdParty/KayKit-Character-Animations/Rig_Medium_CombatMelee.fbx" id="15_CombatMelee"]
+[ext_resource type="AnimationLibrary" path="res://Arena/3rdParty/KayKit-Character-Animations/Rig_Medium_Simulation.fbx" id="16_Simulation"]
+[ext_resource type="AnimationLibrary" path="res://Arena/3rdParty/KayKit-Character-Animations/Rig_Medium_Tools.fbx" id="17_Tools"]
 
 [sub_resource type="Resource" id="Components"]
 script = ExtResource("3_components")
@@ -35,10 +49,13 @@ Components/4/Auras = PackedInt64Array()
 
 [node name="Player-Skeleton" type="Node3D"]
 
-[node name="View" type="Node" parent="."]
+[node name="View" type="Node" parent="." node_paths=PackedStringArray("Skills", "Auras", "Model")]
 script = ExtResource("1_view")
 ViewGuid = 516764928668220893
 BindBehaviour = 0
+Skills = NodePath("../Skills")
+Auras = NodePath("../Auras")
+Model = NodePath("../Model")
 
 [node name="Prototype" type="Node" parent="."]
 script = ExtResource("2_prototype")
@@ -100,3 +117,65 @@ PhysicsBody3D/ParametricInertiaShape/IsPersistent = true
 PhysicsBody3D/ParametricInertiaShape/CompoundShapes/count = 0
 PhysicsBody3D/ParametricInertiaShape/IsScaledBySourceCollider = false
 PhysicsCallbacks3D/CallbackFlags/Value = 1152
+
+[node name="Skills" type="Node" parent="."]
+script = ExtResource("4_skills")
+
+[node name="Auras" type="Node" parent="."]
+script = ExtResource("5_auras")
+
+[node name="Animator" type="Node" parent="." node_paths=PackedStringArray("Tree", "Player", "Skills")]
+script = ExtResource("6_animator")
+Tree = NodePath("../AnimationTree")
+Player = NodePath("../AnimationPlayer")
+Skills = NodePath("../Skills")
+
+[node name="Lights" type="Node" parent="." node_paths=PackedStringArray("Key", "Tint", "Model")]
+script = ExtResource("7_lights")
+Key = NodePath("../KeyLight")
+Tint = NodePath("../TintLight")
+Model = NodePath("../Model")
+LightLayer = 4
+
+[node name="Model" parent="." instance=ExtResource("8_model")]
+
+[node name="HandRight" type="BoneAttachment3D" parent="Model/Rig_Medium/Skeleton3D"]
+bone_name = "handslot.r"
+bone_idx = 13
+
+[node name="Staff" parent="Model/Rig_Medium/Skeleton3D/HandRight" instance=ExtResource("9_staff")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Model")
+libraries/MovementBasic = ExtResource("11_MovementBasic")
+libraries/MovementAdvanced = ExtResource("12_MovementAdvanced")
+libraries/General = ExtResource("13_General")
+libraries/CombatRanged = ExtResource("14_CombatRanged")
+libraries/CombatMelee = ExtResource("15_CombatMelee")
+libraries/Simulation = ExtResource("16_Simulation")
+libraries/Tools = ExtResource("17_Tools")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Model")
+tree_root = ExtResource("10_tree")
+anim_player = NodePath("../AnimationPlayer")
+active = false
+
+[node name="KeyLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 1.8)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 0.5
+light_cull_mask = 4
+omni_range = 4.5
+
+[node name="TintLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.1, -1.6)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.0
+light_cull_mask = 4
+omni_range = 4.5
+
+[node name="AimTarget" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[editable path="Model"]
