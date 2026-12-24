@@ -21,6 +21,7 @@ namespace Starter {
     public static readonly IReadOnlyDictionary<string, string> Games = new Dictionary<string, string>(StringComparer.Ordinal) {
       [DefaultGame] = "res://Platformer/Platformer.tscn",
       ["tpc"] = "res://ThirdPersonCharacter/ThirdPersonCharacter.tscn",
+      ["arena"] = "res://Arena/Scenes/Arena.tscn",
     };
 
     /// <summary>The node of a level's game menu, a child of the level's root.</summary>

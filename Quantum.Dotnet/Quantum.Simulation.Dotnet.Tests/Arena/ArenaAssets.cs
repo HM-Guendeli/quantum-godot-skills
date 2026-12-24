@@ -30,14 +30,15 @@ namespace Quantum.SkillsAddon.Tests {
 
     static string ThisFile([CallerFilePath] string path = "") => path;
 
-    /// <summary>New objects of every asset of the Arena: the converted configs and the prototypes baked from its scenes.</summary>
+    /// <summary>New objects of every asset of the Arena: the converted configs and the prototypes and the level's map baked from its scenes.</summary>
     public static AssetObject[] LoadAll() {
-      var prototypeGuid = new Regex(@"^PrototypeGuid = (\d+)", RegexOptions.Multiline);
+      var bakedGuid = new Regex(@"^(?:PrototypeGuid|MapGuid|MeshDataGuid) = (\d+)", RegexOptions.Multiline);
       var arena = Path.Combine(ProjectFolder, "Arena");
       var files = Directory.EnumerateFiles(arena, "*.tres", SearchOption.AllDirectories)
         .Where(f => File.ReadAllText(f).Contains("script_class=\"QuantumAsset\"", StringComparison.Ordinal))
         .Concat(Directory.EnumerateFiles(arena, "*.tscn", SearchOption.AllDirectories)
-          .Select(f => prototypeGuid.Match(File.ReadAllText(f))).Where(m => m.Success)
+          .Where(f => Path.GetFileName(f) != "CharacterTest.tscn")   // a second map
+          .SelectMany(f => bakedGuid.Matches(File.ReadAllText(f)))
           .Select(m => Path.Combine(ProjectFolder, $"QuantumUser/Baked/{long.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture):X16}.tres")));
       return files.OrderBy(f => f, StringComparer.Ordinal).Select(Load).ToArray();
     }

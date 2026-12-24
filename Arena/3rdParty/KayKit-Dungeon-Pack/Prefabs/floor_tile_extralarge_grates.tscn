@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Models/floor_tile_extralarge_grates.fbx" id="1_floor_tile_extralarge_grates"]
+
+
+[node name="floor_tile_extralarge_grates" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_floor_tile_extralarge_grates")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

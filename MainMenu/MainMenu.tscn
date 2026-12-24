@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://Common/Graphics/QuantumStarterOverlay.png" id="6_overlay"]
 [ext_resource type="PackedScene" path="res://MainMenu/MenuButton.tscn" id="7_card"]
 [ext_resource type="Texture2D" path="res://Common/Graphics/PlatformerThumbnail.png" id="8_platformer"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/ArenaThumbnail.png" id="11_arena"]
 [ext_resource type="Script" path="res://Common/UIButton.cs" id="9_button"]
 [ext_resource type="Texture2D" path="res://Common/Graphics/ExitButton.png" id="10_exit"]
 
@@ -64,9 +65,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -357.0
+offset_left = -547.0
 offset_top = -32.0
-offset_right = -23.0
+offset_right = -213.0
 offset_bottom = 285.1706
 
 [node name="Platformer" parent="Canvas" instance=ExtResource("7_card")]
@@ -75,9 +76,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 23.0
+offset_left = -167.0
 offset_top = -32.0
-offset_right = 357.0
+offset_right = 167.0
 offset_bottom = 285.1706
 NormalColor = Color(0.4331374, 0.04705883, 0.7490196, 1)
 HighlightedColor = Color(0.5290198, 0.10196076, 0.8784314, 1)
@@ -88,6 +89,26 @@ texture = ExtResource("8_platformer")
 
 [node name="Text" parent="Canvas/Platformer"]
 text = "PLATFORMER"
+
+[node name="Arena" parent="Canvas" instance=ExtResource("7_card")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 213.0
+offset_top = -32.0
+offset_right = 547.0
+offset_bottom = 285.1706
+NormalColor = Color(0.75, 0.35, 0.05, 1)
+HighlightedColor = Color(0.88, 0.44, 0.1, 1)
+PressedColor = Color(0.62, 0.29, 0.03, 1)
+
+[node name="Image" parent="Canvas/Arena/Background"]
+texture = ExtResource("11_arena")
+
+[node name="Text" parent="Canvas/Arena"]
+text = "SKILLS ARENA"
 
 [node name="ExitButton" type="Button" parent="Canvas" node_paths=PackedStringArray("Target")]
 layout_mode = 0
@@ -109,6 +130,8 @@ expand_mode = 1
 
 [connection signal="pressed" from="Canvas/ThirdPersonCharacter" to="." method="Open" binds= ["tpc"]]
 [connection signal="pressed" from="Canvas/Platformer" to="." method="Open" binds= ["platformer"]]
+[connection signal="pressed" from="Canvas/Arena" to="." method="Open" binds= ["arena"]]
 [connection signal="pressed" from="Canvas/ExitButton" to="." method="Quit"]
 
 [editable path="Canvas/Platformer"]
+[editable path="Canvas/Arena"]

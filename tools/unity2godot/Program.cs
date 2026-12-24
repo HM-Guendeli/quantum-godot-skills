@@ -6,13 +6,17 @@ using Unity2Godot;
 // dotnet run -- <Unity sample folder> [<Godot project folder>] [--force]
 // See README.md. The exit code is 0 when everything was converted.
 
-var force = args.Contains("--force");
+// --force overwrites every existing scene, --force=<text> those whose path contains the text.
+var force = args.Where(a => a == "--force" || a.StartsWith("--force=", StringComparison.Ordinal)).Select(a => a.Length > 8 ? a[8..] : "").ToList();
 var folders = args.Where(a => !a.StartsWith("--", StringComparison.Ordinal)).ToArray();
 if (folders.Length is 0 or > 2 || !Directory.Exists(folders[0])) {
-  Console.Error.WriteLine("usage: dotnet run -- <com.photonengine.quantum-skills>/Samples~/Arena [<Godot project folder>] [--force]");
+  Console.Error.WriteLine("usage: dotnet run -- <com.photonengine.quantum-skills>/Samples~/Arena [<Godot project folder>] [--force[=<text>]]");
   return 2;
 }
 const string Target = "res://Arena/";
+const string LevelPath = "Scenes/Arena.unity";
+const string LevelMap = "Scenes/Arena/ArenaMap.asset";
+const string LevelMapMesh = "Scenes/Arena/ArenaMap_mesh.asset";
 var projectFolder = Path.GetFullPath(folders.Length > 1 ? folders[1] : "../..");
 if (!File.Exists(Path.Combine(projectFolder, "project.godot"))) {
   Console.Error.WriteLine($"{projectFolder} has no project.godot");
@@ -24,11 +28,12 @@ var project = new UnityProject(Path.GetFullPath(folders[0]), Target);
 var counts = new SortedDictionary<string, int>(StringComparer.Ordinal);
 var errors = 0;
 var kept = 0;
+var converted = new HashSet<string>(StringComparer.Ordinal);
 
 void Write(string resPath, string text, string kind, bool overwrite = true) {
   var path = Path.Combine(projectFolder, resPath["res://".Length..]);
   counts[kind] = counts.GetValueOrDefault(kind) + 1;
-  if (!overwrite && !force && File.Exists(path)) {
+  if (!overwrite && !force.Any(f => resPath.Contains(f, StringComparison.Ordinal)) && File.Exists(path)) {
     ++kept;
     return;
   }
@@ -55,6 +60,9 @@ void ConvertAsset(string path) {
   var type = script.Length > 0 ? PropertyWriter.FindType(script) : null;
   if (!isSessionConfig && (type == null || !typeof(AssetObject).IsAssignableFrom(type))) {
     return;   // meshes, render pipeline settings, the font
+  }
+  if (path is LevelMap or LevelMapMesh) {
+    return;   // the level bakes them itself
   }
   var body = project.Documents(path).Single().Body;
   var writer = new PropertyWriter(project, path, body);
@@ -98,6 +106,59 @@ void Try(string path, Action convert) {
   }
 }
 
+// The model of a prefab, imported by Godot: the FBX with its material and the material's texture.
+void CopyModel(string model) {
+  var meta = File.ReadAllText(Path.Combine(project.Root, model + ".meta"));
+  var materials = new List<string>();
+  foreach (Match match in Regex.Matches(meta, @"type: UnityEngine:Material\s+assembly: \S+\s+name: (.*)\s+second: \{fileID: \d+, guid: (\w+)")) {
+    var material = project.PathOf(new YamlMap { ["guid"] = match.Groups[2].Value });
+    ConvertLitMaterial(material);
+    var path = project.GodotPath(material);
+    materials.Add($"\"{match.Groups[1].Value}\": {{\"use_external/enabled\": true, \"use_external/path\": \"{path}\"}}");
+  }
+  Copy(model, "model");
+  // fbx/importer 0 is Godot's own (ufbx). Godot completes the file on import.
+  Write(project.GodotPath(model) + ".import", "[remap]\n\nimporter=\"scene\"\ntype=\"PackedScene\"\n\n[deps]\n\n"
+    + $"source_file=\"{project.GodotPath(model)}\"\n\n[params]\n\nanimation/import=false\n_subresources={{\"materials\": {{{string.Join(", ", materials)}}}}}\n"
+    + "fbx/importer=0\nfbx/allow_geometry_helper_nodes=false\nfbx/embedded_image_handling=0\nfbx/naming_version=2\n", "model import settings", overwrite: false);
+}
+
+void Copy(string path, string kind) {
+  var target = Path.Combine(projectFolder, GodotFile(path)["res://".Length..]);
+  Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+  if (!File.Exists(target)) {
+    File.WriteAllBytes(target, File.ReadAllBytes(Path.Combine(project.Root, path)));
+    counts[kind] = counts.GetValueOrDefault(kind) + 1;
+  }
+}
+
+// The FBX files name their textures in a lower case folder.
+string GodotFile(string path) => project.GodotPath(path).Replace("/Textures/", "/textures/");
+
+void ConvertLitMaterial(string path) {
+  if (!converted.Add(path)) {
+    return;
+  }
+  var saved = project.Documents(path).Single(d => d.TypeName == "Material").Body.Map("m_SavedProperties");
+  YamlMap Entry(string list, string name) => saved.List(list).Cast<YamlMap>().Single(e => e.Has(name));
+  float Number(string name) => float.Parse(Entry("m_Floats", name).Text(name), System.Globalization.CultureInfo.InvariantCulture);
+  var texture = project.PathOf(Entry("m_TexEnvs", "_BaseMap").Map("_BaseMap").Map("m_Texture"));
+  Copy(texture, "texture");
+  Write(project.GodotPath(path), $"[gd_resource type=\"StandardMaterial3D\" format=3]\n\n[ext_resource type=\"Texture2D\" path=\"{GodotFile(texture)}\" id=\"1_texture\"]\n\n"
+    + $"[resource]\nalbedo_texture = ExtResource(\"1_texture\")\nmetallic = {SceneText.Number(Number("_Metallic"))}\nroughness = {SceneText.Number(1 - Number("_Smoothness"))}\n", "lit material", overwrite: false);
+}
+
+Try(LevelPath, () => {
+  var level = new LevelScene(project, LevelPath, LevelMap);
+  foreach (var prefab in level.ModelPrefabs) {
+    CopyModel(level.ModelOf(prefab));
+    var license = Path.Combine(prefab.Split('/')[0], prefab.Split('/')[1], "License.txt");
+    Copy(license, "license");
+    Write(project.GodotPath(prefab), level.ConvertPrefab(prefab), "model scene", overwrite: false);
+  }
+  Write(project.GodotPath(LevelPath), level.Convert(), "level", overwrite: false);
+});
+
 var map = new StringBuilder("# Unity GUID\tfile in the Unity sample\tits place in this project (planned until converted)\n");
 foreach (var (guid, path) in project.Files) {
   map.Append(guid).Append('\t').Append(path).Append('\t').Append(project.GodotPath(path)).Append('\n');
@@ -115,7 +176,7 @@ foreach (var (kind, count) in counts) {
   Console.WriteLine($"{count,4}  {kind}");
 }
 if (kept > 0) {
-  Console.WriteLine($"{kept} existing scenes kept (--force overwrites them)");
+  Console.WriteLine($"{kept} existing scenes and import settings kept (--force overwrites them)");
 }
 Console.WriteLine(errors == 0 ? "done" : $"{errors} errors");
 return errors == 0 ? 0 : 1;

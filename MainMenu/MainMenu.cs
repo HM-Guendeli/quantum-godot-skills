@@ -19,7 +19,7 @@ namespace Starter {
   /// Main thread.
   /// </summary>
   public partial class MainMenu : Node {
-    /// <summary>The command line argument that picks the game: <c>--demo=platformer</c> or <c>--demo=tpc</c>.</summary>
+    /// <summary>The command line argument that picks the game: <c>--demo=platformer</c>, <c>--demo=tpc</c> or <c>--demo=arena</c>.</summary>
     public const string GameArgument = "--demo";
 
     /// <summary>Quits the game; hidden on the web.</summary>

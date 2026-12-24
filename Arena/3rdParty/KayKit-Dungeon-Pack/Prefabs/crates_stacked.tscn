@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Models/crates_stacked.fbx" id="1_crates_stacked"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(2.089172, 2.142288, 2.24939)
+
+[node name="crates_stacked" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_crates_stacked")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04541, 1.071136, -0.032547)
+shape = SubResource("BoxShape3D_1")

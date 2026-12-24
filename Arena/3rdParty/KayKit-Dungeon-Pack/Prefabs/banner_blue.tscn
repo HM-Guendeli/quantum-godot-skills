@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Models/banner_blue.fbx" id="1_banner_blue"]
+
+
+[node name="banner_blue" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_banner_blue")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

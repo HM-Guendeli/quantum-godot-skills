@@ -1,0 +1,715 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Arena/Materials/Sky.tres" id="1_Sky"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumMap.cs" id="2_QuantumMap"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/floor_tile_extralarge_grates.tscn" id="3_floor_tile_extralarge_grates"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/floor_tile_large.tscn" id="4_floor_tile_large"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/floor_tile_large_rocks.tscn" id="5_floor_tile_large_rocks"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/floor_tile_big_grate.tscn" id="6_floor_tile_big_grate"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/wall.tscn" id="7_wall"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/wall_cracked.tscn" id="8_wall_cracked"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/wall_window_closed.tscn" id="9_wall_window_closed"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/wall_broken.tscn" id="10_wall_broken"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/wall_gated.tscn" id="11_wall_gated"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/wall_scaffold.tscn" id="12_wall_scaffold"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/wall_arched.tscn" id="13_wall_arched"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/pillar.tscn" id="14_pillar"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/crates_stacked.tscn" id="15_crates_stacked"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/barrel_large.tscn" id="16_barrel_large"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/box_large.tscn" id="17_box_large"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/keg.tscn" id="18_keg"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/rubble_half.tscn" id="19_rubble_half"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/torch_mounted.tscn" id="20_torch_mounted"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/banner_blue.tscn" id="21_banner_blue"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/banner_red.tscn" id="22_banner_red"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/banner_patternA_white.tscn" id="23_banner_patternA_white"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/chest.tscn" id="24_chest"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/sword_shield.tscn" id="25_sword_shield"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/barrel_small.tscn" id="26_barrel_small"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/box_small.tscn" id="27_box_small"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/coin_stack_small.tscn" id="28_coin_stack_small"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/table_medium.tscn" id="29_table_medium"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/stool.tscn" id="30_stool"]
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Prefabs/rubble_large.tscn" id="31_rubble_large"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/Entities/SpawnPoint.tscn" id="32_SpawnPoint"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/Entities/Dummy.tscn" id="33_Dummy"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="34_QuantumComponentList"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/05-Zones/05.04-LavaVent/LavaVent.tscn" id="35_LavaVent"]
+[ext_resource type="PackedScene" path="res://Arena/Examples/05-Zones/05.01-HealingFont/HealingFont.tscn" id="36_HealingFont"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/QuantumSessionStarter.cs" id="37_QuantumSessionStarter"]
+[ext_resource type="Resource" path="res://QuantumUser/Resources/QuantumServerSettings.tres" id="38_QuantumServerSettings"]
+[ext_resource type="Resource" path="res://Arena/Settings/ArenaSessionConfig.tres" id="39_ArenaSessionConfig"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/EntityViewManager.cs" id="40_EntityViewManager"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/ArenaPlayer.tscn" id="41_ArenaPlayer"]
+[ext_resource type="PackedScene" path="res://Common/GameMenu.tscn" id="42_GameMenu"]
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = ExtResource("1_Sky")
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 2
+ambient_light_color = Color(0.668, 0.781, 0.946, 1)
+reflected_light_source = 2
+glow_enabled = true
+glow_intensity = 0.6
+glow_blend_mode = 0
+glow_hdr_threshold = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(34, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(34, 20, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(34, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(34, 20, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(1, 4, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(1, 20, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(1, 4, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(1, 20, 34)
+
+[sub_resource type="Resource" id="Resource_12"]
+script = ExtResource("34_QuantumComponentList")
+Components/count = 3
+Components/0/__type = "Quantum.Prototypes.AttributesPrototype"
+Components/0/MaxHealth = 655360000
+Components/0/MaxEnergy = 100
+Components/0/EnergyRegeneration = 0
+Components/0/OutOfCombatDelay = 0
+Components/0/OutOfCombatRegenerationMultiplier = 0
+Components/0/DamageBonus = 0
+Components/0/DamageReduction = 0
+Components/1/__type = "Quantum.Prototypes.AutoRespawnPrototype"
+Components/1/Delay = 262144
+Components/2/__type = "Quantum.Prototypes.AurasPrototype"
+Components/2/_empty_prototype_dummy_field_ = 0
+Components/2/Auras = PackedInt64Array()
+
+[node name="Arena" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.383022, 0.321394, 0, 0.642788, 0.766045, -0.5, 0.663414, -0.55667, 0, 3, 0)
+light_color = Color(1, 0.95686275, 0.8392157, 1)
+light_energy = 1.0
+shadow_enabled = true
+directional_shadow_max_distance = 50.0
+
+[node name="Map" type="Node" parent="."]
+script = ExtResource("2_QuantumMap")
+MapGuid = 324494450157147669
+MeshDataGuid = 347537003990387517
+
+[node name="Dungeon" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.449997, 0)
+shape = SubResource("BoxShape3D_3")
+
+[node name="Floor" type="Node3D" parent="Dungeon"]
+
+[node name="Floor-Center" parent="Dungeon/Floor" instance=ExtResource("3_floor_tile_extralarge_grates")]
+
+[node name="Floor-Tile--14--14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -14)
+
+[node name="Floor-Rocks--14--10" parent="Dungeon/Floor" instance=ExtResource("5_floor_tile_large_rocks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -10)
+
+[node name="Floor-Tile--14--6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -6)
+
+[node name="Floor-Tile--14--2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -2)
+
+[node name="Floor-Grate--14-2" parent="Dungeon/Floor" instance=ExtResource("6_floor_tile_big_grate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 2)
+
+[node name="Floor-Tile--14-6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 6)
+
+[node name="Floor-Tile--14-10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 10)
+
+[node name="Floor-Rocks--14-14" parent="Dungeon/Floor" instance=ExtResource("5_floor_tile_large_rocks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 14)
+
+[node name="Floor-Tile--10--14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -14)
+
+[node name="Floor-Tile--10--10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -10)
+
+[node name="Floor-Tile--10--6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -6)
+
+[node name="Floor-Tile--10--2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -2)
+
+[node name="Floor-Tile--10-2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 2)
+
+[node name="Floor-Tile--10-6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 6)
+
+[node name="Floor-Grate--10-10" parent="Dungeon/Floor" instance=ExtResource("6_floor_tile_big_grate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 10)
+
+[node name="Floor-Tile--10-14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 14)
+
+[node name="Floor-Rocks--6--14" parent="Dungeon/Floor" instance=ExtResource("5_floor_tile_large_rocks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -14)
+
+[node name="Floor-Tile--6--10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -10)
+
+[node name="Floor-Tile--6--6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+
+[node name="Floor-Tile--6--2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="Floor-Tile--6-2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
+
+[node name="Floor-Tile--6-6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+
+[node name="Floor-Tile--6-10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 10)
+
+[node name="Floor-Tile--6-14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 14)
+
+[node name="Floor-Tile--2--14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -14)
+
+[node name="Floor-Tile--2--10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -10)
+
+[node name="Floor-Tile--2--6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
+
+[node name="Floor-Tile--2-6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 6)
+
+[node name="Floor-Tile--2-10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 10)
+
+[node name="Floor-Tile--2-14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 14)
+
+[node name="Floor-Tile-2--14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -14)
+
+[node name="Floor-Tile-2--10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -10)
+
+[node name="Floor-Tile-2--6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6)
+
+[node name="Floor-Tile-2-6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 6)
+
+[node name="Floor-Tile-2-10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 10)
+
+[node name="Floor-Tile-2-14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 14)
+
+[node name="Floor-Tile-6--14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -14)
+
+[node name="Floor-Tile-6--10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -10)
+
+[node name="Floor-Tile-6--6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+
+[node name="Floor-Tile-6--2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="Floor-Tile-6-2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
+
+[node name="Floor-Tile-6-6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
+
+[node name="Floor-Tile-6-10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 10)
+
+[node name="Floor-Grate-6-14" parent="Dungeon/Floor" instance=ExtResource("6_floor_tile_big_grate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 14)
+
+[node name="Floor-Tile-10--14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -14)
+
+[node name="Floor-Grate-10--10" parent="Dungeon/Floor" instance=ExtResource("6_floor_tile_big_grate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
+
+[node name="Floor-Tile-10--6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -6)
+
+[node name="Floor-Tile-10--2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -2)
+
+[node name="Floor-Tile-10-2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 2)
+
+[node name="Floor-Tile-10-6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 6)
+
+[node name="Floor-Tile-10-10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 10)
+
+[node name="Floor-Rocks-10-14" parent="Dungeon/Floor" instance=ExtResource("5_floor_tile_large_rocks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 14)
+
+[node name="Floor-Rocks-14--14" parent="Dungeon/Floor" instance=ExtResource("5_floor_tile_large_rocks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -14)
+
+[node name="Floor-Tile-14--10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -10)
+
+[node name="Floor-Tile-14--6" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -6)
+
+[node name="Floor-Tile-14--2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -2)
+
+[node name="Floor-Tile-14-2" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 2)
+
+[node name="Floor-Rocks-14-6" parent="Dungeon/Floor" instance=ExtResource("5_floor_tile_large_rocks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 6)
+
+[node name="Floor-Tile-14-10" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 10)
+
+[node name="Floor-Tile-14-14" parent="Dungeon/Floor" instance=ExtResource("4_floor_tile_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 14)
+
+[node name="Walls" type="Node3D" parent="Dungeon"]
+
+[node name="Wall-S--14" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -16)
+
+[node name="Wall-S--10" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -16)
+
+[node name="Wall-S--6" parent="Dungeon/Walls" instance=ExtResource("8_wall_cracked")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -16)
+
+[node name="Wall-S--2" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -16)
+
+[node name="Wall-S-2" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -16)
+
+[node name="Wall-S-6" parent="Dungeon/Walls" instance=ExtResource("9_wall_window_closed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -16)
+
+[node name="Wall-S-10" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -16)
+
+[node name="Wall-S-14" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -16)
+
+[node name="Wall-N--14" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -14, 0, 16)
+
+[node name="Wall-N--10" parent="Dungeon/Walls" instance=ExtResource("10_wall_broken")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10, 0, 16)
+
+[node name="Wall-N--6" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6, 0, 16)
+
+[node name="Wall-N--2" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, 16)
+
+[node name="Wall-N-2" parent="Dungeon/Walls" instance=ExtResource("11_wall_gated")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 16)
+
+[node name="Wall-N-6" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 16)
+
+[node name="Wall-N-10" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10, 0, 16)
+
+[node name="Wall-N-14" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14, 0, 16)
+
+[node name="Wall-W--14" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, -14)
+
+[node name="Wall-W--10" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, -10)
+
+[node name="Wall-W--6" parent="Dungeon/Walls" instance=ExtResource("9_wall_window_closed")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, -6)
+
+[node name="Wall-W--2" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, -2)
+
+[node name="Wall-W-2" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, 2)
+
+[node name="Wall-W-6" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, 6)
+
+[node name="Wall-W-10" parent="Dungeon/Walls" instance=ExtResource("8_wall_cracked")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, 10)
+
+[node name="Wall-W-14" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -16, 0, 14)
+
+[node name="Wall-E--14" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, -14)
+
+[node name="Wall-E--10" parent="Dungeon/Walls" instance=ExtResource("12_wall_scaffold")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, -10)
+
+[node name="Wall-E--6" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, -6)
+
+[node name="Wall-E--2" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, -2)
+
+[node name="Wall-E-2" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, 2)
+
+[node name="Wall-E-6" parent="Dungeon/Walls" instance=ExtResource("13_wall_arched")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, 6)
+
+[node name="Wall-E-10" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, 10)
+
+[node name="Wall-E-14" parent="Dungeon/Walls" instance=ExtResource("7_wall")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16, 0, 14)
+
+[node name="Wall-Pillar-WS" parent="Dungeon/Walls" instance=ExtResource("14_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -16)
+
+[node name="Wall-Pillar-WN" parent="Dungeon/Walls" instance=ExtResource("14_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 16)
+
+[node name="Wall-Pillar-ES" parent="Dungeon/Walls" instance=ExtResource("14_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -16)
+
+[node name="Wall-Pillar-EN" parent="Dungeon/Walls" instance=ExtResource("14_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
+
+[node name="Colliders" type="Node3D" parent="Dungeon"]
+
+[node name="Collider-South" type="StaticBody3D" parent="Dungeon/Colliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon/Colliders/Collider-South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_4")
+
+[node name="Blocker" type="StaticBody3D" parent="Dungeon/Colliders/Collider-South"]
+collision_layer = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon/Colliders/Collider-South/Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+shape = SubResource("BoxShape3D_5")
+
+[node name="Collider-North" type="StaticBody3D" parent="Dungeon/Colliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon/Colliders/Collider-North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_6")
+
+[node name="Blocker" type="StaticBody3D" parent="Dungeon/Colliders/Collider-North"]
+collision_layer = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon/Colliders/Collider-North/Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+shape = SubResource("BoxShape3D_7")
+
+[node name="Collider-West" type="StaticBody3D" parent="Dungeon/Colliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon/Colliders/Collider-West"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_8")
+
+[node name="Blocker" type="StaticBody3D" parent="Dungeon/Colliders/Collider-West"]
+collision_layer = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon/Colliders/Collider-West/Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+shape = SubResource("BoxShape3D_9")
+
+[node name="Collider-East" type="StaticBody3D" parent="Dungeon/Colliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon/Colliders/Collider-East"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_10")
+
+[node name="Blocker" type="StaticBody3D" parent="Dungeon/Colliders/Collider-East"]
+collision_layer = 4
+
+[node name="Shape" type="CollisionShape3D" parent="Dungeon/Colliders/Collider-East/Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+shape = SubResource("BoxShape3D_11")
+
+[node name="Props" type="Node3D" parent="Dungeon"]
+
+[node name="Cover-Crates-NW" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 12)
+
+[node name="crates_stacked" parent="Dungeon/Props/Cover-Crates-NW" instance=ExtResource("15_crates_stacked")]
+
+[node name="Cover-Barrel-NW" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 9)
+
+[node name="barrel_large" parent="Dungeon/Props/Cover-Barrel-NW" instance=ExtResource("16_barrel_large")]
+
+[node name="Cover-Box-NE" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 8.5)
+
+[node name="box_large" parent="Dungeon/Props/Cover-Box-NE" instance=ExtResource("17_box_large")]
+transform = Transform3D(0.906307, 0, 0.422619, 0, 1, 0, -0.422619, 0, 0.906307, 0, 0, 0)
+
+[node name="Cover-Crates-SE" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -8)
+
+[node name="crates_stacked" parent="Dungeon/Props/Cover-Crates-SE" instance=ExtResource("15_crates_stacked")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 0, 0, 0)
+
+[node name="Cover-Barrel-SW" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -11)
+
+[node name="barrel_large" parent="Dungeon/Props/Cover-Barrel-SW" instance=ExtResource("16_barrel_large")]
+
+[node name="Cover-Box-SW" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -12.5)
+
+[node name="box_large" parent="Dungeon/Props/Cover-Box-SW" instance=ExtResource("17_box_large")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 0, 0, 0)
+
+[node name="Cover-Keg-N" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 12.5)
+
+[node name="keg" parent="Dungeon/Props/Cover-Keg-N" instance=ExtResource("18_keg")]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 0, 0, 0)
+
+[node name="Cover-Rubble-SE" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -14)
+
+[node name="rubble_half" parent="Dungeon/Props/Cover-Rubble-SE" instance=ExtResource("19_rubble_half")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="Cover-Barrel-N" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.5)
+
+[node name="barrel_large" parent="Dungeon/Props/Cover-Barrel-N" instance=ExtResource("16_barrel_large")]
+
+[node name="Cover-Box-S" type="Node3D" parent="Dungeon/Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -12)
+
+[node name="box_large" parent="Dungeon/Props/Cover-Box-S" instance=ExtResource("17_box_large")]
+transform = Transform3D(0.819152, 0, 0.573577, 0, 1, 0, -0.573577, 0, 0.819152, 0, 0, 0)
+
+[node name="Torch-S--12" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.45, 2.3, -15.45)
+
+[node name="Torch-S--4" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 2.3, -15.45)
+
+[node name="Torch-S-4" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 2.3, -15.45)
+
+[node name="Torch-S-12" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.45, 2.3, -15.45)
+
+[node name="Torch-N--12" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11.45, 2.3, 15.45)
+
+[node name="Torch-N--4" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.45, 2.3, 15.45)
+
+[node name="Torch-N-4" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.45, 2.3, 15.45)
+
+[node name="Torch-N-12" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.45, 2.3, 15.45)
+
+[node name="Torch-W--8" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.45, 2.3, -7.45)
+
+[node name="Torch-W-0" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.45, 2.3, 0)
+
+[node name="Torch-W-8" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.45, 2.3, 7.45)
+
+[node name="Torch-E--8" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.45, 2.3, -7.45)
+
+[node name="Torch-E-0" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.45, 2.3, 0)
+
+[node name="Torch-E-8" parent="Dungeon/Props" instance=ExtResource("20_torch_mounted")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.45, 2.3, 7.45)
+
+[node name="Banner-S--8" parent="Dungeon/Props" instance=ExtResource("21_banner_blue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.6, -15.45)
+
+[node name="Banner-S-8" parent="Dungeon/Props" instance=ExtResource("21_banner_blue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0.6, -15.45)
+
+[node name="Banner-N--8" parent="Dungeon/Props" instance=ExtResource("22_banner_red")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.45, 0.6, 15.45)
+
+[node name="Banner-N-8" parent="Dungeon/Props" instance=ExtResource("22_banner_red")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.45, 0.6, 15.45)
+
+[node name="Banner-W-4" parent="Dungeon/Props" instance=ExtResource("23_banner_patternA_white")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.45, 0.6, 3.45)
+
+[node name="Banner-E--4" parent="Dungeon/Props" instance=ExtResource("23_banner_patternA_white")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.45, 0.6, -3.45)
+
+[node name="Chest" parent="Dungeon/Props" instance=ExtResource("24_chest")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -14.5, 0, 12.5)
+
+[node name="SwordShield-W" parent="Dungeon/Props" instance=ExtResource("25_sword_shield")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.4, 2.4, -4)
+
+[node name="SwordShield-E" parent="Dungeon/Props" instance=ExtResource("25_sword_shield")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.4, 2.4, 4)
+
+[node name="Barrel-Small-A" parent="Dungeon/Props" instance=ExtResource("26_barrel_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, 6.5)
+
+[node name="Barrel-Small-B" parent="Dungeon/Props" instance=ExtResource("26_barrel_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -12)
+
+[node name="Box-Small-A" parent="Dungeon/Props" instance=ExtResource("27_box_small")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -11, 0, 13.5)
+
+[node name="Box-Small-B" parent="Dungeon/Props" instance=ExtResource("27_box_small")]
+transform = Transform3D(0.906307, 0, -0.422619, 0, 1, 0, 0.422619, 0, 0.906307, 11.5, 0, 11)
+
+[node name="Coins" parent="Dungeon/Props" instance=ExtResource("28_coin_stack_small")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0, 11.5)
+
+[node name="Table" parent="Dungeon/Props" instance=ExtResource("29_table_medium")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 11.5)
+
+[node name="Stool" parent="Dungeon/Props" instance=ExtResource("30_stool")]
+transform = Transform3D(0.766045, 0, 0.642787, 0, 1, 0, -0.642787, 0, 0.766045, 12.5, 0, 13.5)
+
+[node name="Rubble-W" parent="Dungeon/Props" instance=ExtResource("31_rubble_large")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -14.5)
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="SpawnPoint-1" parent="SpawnPoints" instance=ExtResource("32_SpawnPoint")]
+transform = Transform3D(0.99988, 0, -0.015501, 0, 1, 0, 0.015501, 0, 0.99988, -0.3, 0.05, -8.21)
+
+[node name="SpawnPoint-2" parent="SpawnPoints" instance=ExtResource("32_SpawnPoint")]
+transform = Transform3D(0.37865, 0, 0.92554, 0, 1, 0, -0.92554, 0, 0.37865, -10.14, 0.05, -1.9)
+
+[node name="SpawnPoint-3" parent="SpawnPoints" instance=ExtResource("32_SpawnPoint")]
+transform = Transform3D(0.839072, 0, -0.544021, 0, 1, 0, 0.544021, 0, 0.839072, 5.440208, 0.05, -8.390717)
+
+[node name="SpawnPoint-4" parent="SpawnPoints" instance=ExtResource("32_SpawnPoint")]
+transform = Transform3D(0.567013, 0, -0.823709, 0, 1, 0, 0.823709, 0, 0.567013, 9.76, 0.05, -4.93)
+
+[node name="Entities" type="Node3D" parent="."]
+
+[node name="Dummy (1)" parent="Entities" instance=ExtResource("33_Dummy")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 8)
+
+[node name="Prototype" parent="Entities/Dummy (1)"]
+Components = SubResource("Resource_12")
+
+[node name="Dummy (2)" parent="Entities" instance=ExtResource("33_Dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+
+[node name="Dummy (3)" parent="Entities" instance=ExtResource("33_Dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
+
+[node name="LavaVent (1)" parent="Entities" instance=ExtResource("35_LavaVent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 2)
+
+[node name="LavaVent (2)" parent="Entities" instance=ExtResource("35_LavaVent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 10)
+
+[node name="LavaVent (3)" parent="Entities" instance=ExtResource("35_LavaVent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 14)
+
+[node name="LavaVent (4)" parent="Entities" instance=ExtResource("35_LavaVent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
+
+[node name="HealingFont (1)" parent="Entities" instance=ExtResource("36_HealingFont")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="SessionStarter" type="Node" parent="." node_paths=PackedStringArray("Map")]
+script = ExtResource("37_QuantumSessionStarter")
+Map = NodePath("../Map")
+ServerSettings = ExtResource("38_QuantumServerSettings")
+SessionConfig = ExtResource("39_ArenaSessionConfig")
+RuntimeConfig/SimulationConfig = 307880031874497647
+RuntimeConfig/SystemsConfig = 514732290004600427
+RuntimeConfig/DefaultPlayerAvatar = 1420444199255397864
+Players/count = 1
+Players/0/PlayerAvatar = 1420444199255397864
+Players/0/PlayerNickname = ""
+
+[node name="Views" type="Node" parent="."]
+script = ExtResource("40_EntityViewManager")
+
+[node name="ArenaPlayer" parent="." instance=ExtResource("41_ArenaPlayer")]
+
+[node name="GameMenu" parent="." node_paths=PackedStringArray("Starter") instance=ExtResource("42_GameMenu")]
+GameModeIdentifier = "SkillsArena"
+Starter = NodePath("../SessionStarter")
+
+[node name="SampleName" parent="GameMenu/Canvas/Panel/Header"]
+text = "SKILLS ARENA"
+
+[node name="Header" parent="GameMenu/Canvas/Panel"]
+self_modulate = Color(0.75, 0.35, 0.05, 1)
+
+[node name="Overlay" parent="GameMenu/Canvas/Panel/Logo"]
+self_modulate = Color(1, 0.7, 0.4, 1)
+
+[node name="PlayOnline" parent="GameMenu/Canvas/Panel/Start"]
+NormalColor = Color(0.75, 0.35, 0.05, 1)
+HighlightedColor = Color(0.88, 0.44, 0.1, 1)
+PressedColor = Color(0.62, 0.29, 0.03, 1)
+
+[node name="PlayOffline" parent="GameMenu/Canvas/Panel/Start"]
+NormalColor = Color(0.75, 0.35, 0.05, 1)
+HighlightedColor = Color(0.88, 0.44, 0.1, 1)
+PressedColor = Color(0.62, 0.29, 0.03, 1)
+
+[editable path="Entities/Dummy (1)"]
+
+[editable path="GameMenu"]

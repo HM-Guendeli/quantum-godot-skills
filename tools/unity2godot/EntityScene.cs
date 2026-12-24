@@ -41,16 +41,6 @@ static class EntityScene {
     }
 
     var view = own.Any(d => d.ScriptType == "Quantum.QuantumEntityView");
-    var writer = new PropertyWriter(project, prefab, new YamlMap());
-    var components = own.Where(d => d.ScriptType.StartsWith("Quantum.QPrototype", StringComparison.Ordinal))
-      .Select(d => (Type: PropertyWriter.FindType($"Quantum.Prototypes.{d.ScriptType["Quantum.QPrototype".Length..]}Prototype")
-        ?? throw new InvalidDataException($"{prefab}: unknown component {d.ScriptType}"), Data: d.Body.Map("Prototype") ?? new YamlMap()))
-      .ToList();
-    writer.Line("Components/count", components.Count.ToString());
-    for (var i = 0; i < components.Count; ++i) {
-      writer.Component(components[i].Type, components[i].Data, $"Components/{i}");
-    }
-
     var scene = new StringBuilder();
     scene.Append("[gd_scene format=3]\n\n");
     if (view) {
@@ -58,7 +48,7 @@ static class EntityScene {
     }
     scene.Append("[ext_resource type=\"Script\" path=\"res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs\" id=\"2_prototype\"]\n");
     scene.Append("[ext_resource type=\"Script\" path=\"res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs\" id=\"3_components\"]\n\n");
-    scene.Append("[sub_resource type=\"Resource\" id=\"Components\"]\nscript = ExtResource(\"3_components\")\n").Append(writer.Text).Append('\n');
+    scene.Append("[sub_resource type=\"Resource\" id=\"Components\"]\nscript = ExtResource(\"3_components\")\n").Append(Components(project, prefab, documents)).Append('\n');
     scene.Append($"[node name=\"{name}\" type=\"Node3D\"]\n\n");
     if (view) {
       scene.Append($"[node name=\"View\" type=\"Node\" parent=\".\"]\nscript = ExtResource(\"1_view\")\nViewGuid = {NewGuid(prefab + "|View")}\n");
@@ -69,6 +59,22 @@ static class EntityScene {
     scene.Append($"PrototypeGuid = {(PrototypeGuids.TryGetValue(name, out var guid) ? guid : NewGuid(prefab + "|EntityPrototype"))}\n");
     scene.Append(Physics(project, prefab, prototype, gameObject));
     return scene.ToString();
+  }
+
+  /// <summary>The properties of a <c>QuantumComponentList</c> with the components of the prefab's entity.</summary>
+  public static string Components(UnityProject project, string prefab, List<UnityDocument> documents) {
+    var writer = new PropertyWriter(project, prefab, new YamlMap());
+    var gameObjectId = documents.Single(d => d.ScriptType == "Quantum.QuantumEntityPrototype").Body.Map("m_GameObject").Text("fileID");
+    var components = documents.Where(d => !d.Stripped && d.Body.Map("m_GameObject")?.Text("fileID") == gameObjectId)
+      .Where(d => d.ScriptType.StartsWith("Quantum.QPrototype", StringComparison.Ordinal))
+      .Select(d => (Type: PropertyWriter.FindType($"Quantum.Prototypes.{d.ScriptType["Quantum.QPrototype".Length..]}Prototype")
+        ?? throw new InvalidDataException($"{prefab}: unknown component {d.ScriptType}"), Data: d.Body.Map("Prototype") ?? new YamlMap()))
+      .ToList();
+    writer.Line("Components/count", components.Count.ToString());
+    for (var i = 0; i < components.Count; ++i) {
+      writer.Component(components[i].Type, components[i].Data, $"Components/{i}");
+    }
+    return writer.Text;
   }
 
   /// <summary>The physics settings, which Unity's <c>QuantumEntityPrototype</c> turns into component prototypes itself.</summary>

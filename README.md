@@ -45,7 +45,7 @@ arguments after `--` do the same from the main scene (in the editor: Debug, Cust
 
 | Argument | Effect |
 |---|---|
-| `--demo=platformer`, `--demo=tpc` | Skips the main menu and opens that game. |
+| `--demo=platformer`, `--demo=tpc`, `--demo=arena` | Skips the main menu and opens that game. |
 | `--quantum-online`, `--quantum-room=<name>`, `--quantum-client-id=<id>`, `--quantum-local-players=<n>` | The addon's session arguments (the guide's `testing-online.md`). Any of them also skips the main menu, with the Platformer when `--demo` is not given. |
 
 For example, `godot --path . -- --demo=tpc --quantum-online` plays the Third Person Character online; two instances

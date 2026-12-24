@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/Skybox.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/zenith_color = Color(0.1221388, 0.42326775, 0.77582234, 1)
+shader_parameter/horizon_color = Color(1, 0.87962234, 0.701102, 1)
+shader_parameter/ground_color = Color(0.10224175, 0.09084173, 0.08021983, 1)
+shader_parameter/horizon_height = 0.0
+shader_parameter/horizon_softness = 0.62
+shader_parameter/ground_softness = 0.035
+shader_parameter/sun_color = Color(1, 0.8962694, 0.64447975, 1)
+shader_parameter/sun_size = 0.045
+shader_parameter/sun_halo = 0.3
+shader_parameter/halo_strength = 0.4
+shader_parameter/cloud_color = Color(1, 1, 1, 1)
+shader_parameter/cloud_strength = 0.3
+shader_parameter/cloud_scale = 3.0
+shader_parameter/cloud_height = 0.55

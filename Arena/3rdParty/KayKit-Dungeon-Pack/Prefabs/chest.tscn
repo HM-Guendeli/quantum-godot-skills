@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Models/chest.fbx" id="1_chest"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.599991, 0.599991, 1.245789)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(1.699997, 0.964996, 1.445801)
+
+[node name="chest" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_chest")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.299988, 0.022888)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Shape_chest_lid" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, -0.000004, 0, 1, 0, 0.000004, 0, 1, 0.000012, 0.817474, 0.0229)
+shape = SubResource("BoxShape3D_2")
