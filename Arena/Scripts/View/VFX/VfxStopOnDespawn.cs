@@ -9,7 +9,7 @@ using Godot;
 /// </summary>
 [GlobalClass]
 public partial class VfxStopOnDespawn : VfxBehaviour {
-  IVfxParticles[] _systems;
+  VfxGpuParticles[] _systems;
   float _time;
   float _duration;
 
@@ -23,7 +23,7 @@ public partial class VfxStopOnDespawn : VfxBehaviour {
       return;
     }
     _time += deltaTime;
-    foreach (var system in _systems.Where(s => IsInstanceValid((Node)s))) {
+    foreach (var system in _systems.Where(IsInstanceValid)) {
       system.Fade = Mathf.Clamp(1 - _time / _duration, 0, 1);
     }
   }
@@ -32,7 +32,7 @@ public partial class VfxStopOnDespawn : VfxBehaviour {
     if (delay <= 0) {
       return;
     }
-    _systems = Find<IVfxParticles>(Target).ToArray();
+    _systems = Find<VfxGpuParticles>(Target).ToArray();
     _time = 0;
     _duration = delay;
     foreach (var system in _systems) {

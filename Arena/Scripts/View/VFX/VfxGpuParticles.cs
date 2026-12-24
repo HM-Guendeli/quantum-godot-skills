@@ -9,13 +9,14 @@ using Godot;
 /// trail of these particles: it gets the same seed, so it computes the same movement. Main thread.
 /// </summary>
 [GlobalClass]
-public partial class VfxGpuParticles : GpuParticles3D, IVfxParticles {
+public partial class VfxGpuParticles : GpuParticles3D {
   // The shader emits only at 1, and multiplies the alpha by it.
   const float Stopped = 0.9999f;
 
   float _releaseTime = -1;
   bool _isStarted;
 
+  /// <summary>Multiplies the alpha of all particles. Below 1 none are emitted.</summary>
   public float Fade {
     get => AmountRatio;
     set => AmountRatio = value;
@@ -58,6 +59,7 @@ public partial class VfxGpuParticles : GpuParticles3D, IVfxParticles {
     }
   }
 
+  /// <summary>Emits no more particles. The living ones go on.</summary>
   public void StopEmitting() {
     AmountRatio = Stopped;
     if (!OneShot) {
@@ -65,6 +67,10 @@ public partial class VfxGpuParticles : GpuParticles3D, IVfxParticles {
     }
   }
 
+  /// <summary>
+  /// Moves the system to another parent, where it lets its particles die and frees itself after
+  /// <paramref name="time"/> seconds: the trail of a projectile that is gone.
+  /// </summary>
   public void Release(Node parent, float time) {
     if (IsTrail) {
       StopEmitting();

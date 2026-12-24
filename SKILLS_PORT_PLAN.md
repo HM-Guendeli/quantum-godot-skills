@@ -392,9 +392,13 @@ M3's replay checksum test early proves the simulation port before you spend time
 - **Open:** the comparison with Unity, side by side. The effects were checked against Unity's values, not its picture.
 - Converted: 49 effect scenes and the aim indicator, 211 materials, 35 clips, 14 meshes and their textures.
   The nine shaders are in `Arena/Shaders/VFX/`, the view scripts in `Arena/Scripts/View/VFX/`.
-- **Particles are not `GPUParticles3D`** (as section 4.4 planned): `VfxParticles` computes Unity's particle system in C# and
-  draws it with a `MultiMesh`, so Unity's numbers are used as they are. Noise, drag and the limit of a particle's size on
-  the screen approximate Unity's formulas, which are not public.
+- **Particles are `GPUParticles3D`** (`VfxGpuParticles`), but with a process shader of their own instead of the
+  `ParticleProcessMaterial` of section 4.4: `Arena/Shaders/VFX/ParticleProcess.gdshader` computes Unity's particle system,
+  so Unity's numbers are used as they are, as shader parameters. `GpuParticle.gdshader` turns and stretches the billboards;
+  a trail is a child `GPUParticles3D` with `GpuParticleTrail.gdshader`. Noise, drag and the limit of a particle's size on
+  the screen approximate Unity's formulas, which are not public. The first version computed the particles in C#
+  (`VfxParticles`, deleted). `Particle.gdshader` is for meshes that are not particles.
+- Six trail-only systems (Piercing Bolt 2, Chakram 2, Venom Dart, Ember) were left out: they drew nothing.
 - HDR colors are linear `Vector4` shader parameters, because a `Color` track or `source_color` would change them. A clip can
   only animate a parameter that its material sets, so the converter writes the shaders' defaults too.
 - `moveWithTransform` in Unity's files: 0 is local, 1 is world.
