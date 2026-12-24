@@ -18,7 +18,7 @@ namespace Quantum.Addons.Skills
         private static IDisposable _subscription;
 
         /// <summary>
-        /// Returns the scene, or null if the path is empty or not a scene. The error is logged once per path and game.
+        /// Returns the scene, or null if the path is empty or not a scene. The error, or the warning for a missing file, is logged once per path and game.
         /// </summary>
         /// <param name="path">Path of the scene, "uid://" or "res://".</param>
         /// <param name="config">Config that names the scene, for the error.</param>
@@ -36,7 +36,12 @@ namespace Quantum.Addons.Skills
             {
                 Log.Error($"{config.GetType().Name} \"{config.Path}\" has a view object without a scene.");
             }
-            else if (ResourceLoader.Exists(path))
+            else if (ResourceLoader.Exists(path) == false)
+            {
+                // Only the object is missing, the skill works.
+                Log.Warn($"{config.GetType().Name} \"{config.Path}\" has a view object with the scene \"{path}\", which does not exist.");
+            }
+            else
             {
                 Resource resource = ResourceLoader.Load(path, cacheMode: ResourceLoader.CacheMode.Ignore);
                 scene = resource as PackedScene;
@@ -44,12 +49,8 @@ namespace Quantum.Addons.Skills
                 if (scene == null)
                 {
                     resource?.Dispose();
+                    Log.Error($"{config.GetType().Name} \"{config.Path}\" has a view object with the scene \"{path}\", which does not load as a {nameof(PackedScene)}.");
                 }
-            }
-
-            if (scene == null && string.IsNullOrEmpty(path) == false)
-            {
-                Log.Error($"{config.GetType().Name} \"{config.Path}\" has a view object with the scene \"{path}\", which does not load as a {nameof(PackedScene)}.");
             }
 
             _scenes.Add(key, scene);

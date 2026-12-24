@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Quantum.Simulation.Dotnet.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+343b312108ddac0caa81d3434649598961bb75cf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+318ebf949a5c0826de4978d2976842b87ba59754")]
 [assembly: System.Reflection.AssemblyProductAttribute("Quantum.Simulation.Dotnet.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Quantum.Simulation.Dotnet.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
