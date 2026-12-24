@@ -12,7 +12,7 @@ using Godot;
 /// Unity's numbers, as the level does (<c>SKILLS_PORT_PLAN.md</c>, M5 notes). Main thread; it runs after everything else that moves in a frame.
 /// </summary>
 [GlobalClass]
-public partial class VfxParticles : Node3D {
+public partial class VfxParticles : Node3D, IVfxParticles {
   public enum EShape { Sphere, Hemisphere, Cone, Box, Circle }
 
   public enum ERender {

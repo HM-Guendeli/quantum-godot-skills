@@ -1,0 +1,507 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="2_VfxParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Wisp.tres" id="3_VFX-BattleTrance-Wisp"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Trail.tres" id="4_VFX-BattleTrance-Trail"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Glow.tres" id="5_VFX-BattleTrance-Glow"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Smoke.tres" id="6_VFX-BattleTrance-Smoke"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Streak.tres" id="7_VFX-BattleTrance-Streak"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Poison-Solid.tres" id="8_VFX-BattleTrance-Poison-Solid"]
+[ext_resource type="Mesh" path="res://Arena/Models/VFX/Cone.obj" id="9_Cone"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="10_VfxDestroyAfter"]
+[ext_resource type="Animation" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/BattleTrance-VFX-Activated.tres" id="11_BattleTrance-VFX-Activated"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="12_VfxAnimation"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="13_VfxStopOnDespawn"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 0.149996, 0.700008, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_2"]
+_limits = [0.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.09), -0.09, -0.09, 0, 0, Vector2(1, 0), -0.09, -0.09, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_3"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_4"]
+offsets = PackedFloat32Array(0, 0.149996, 0.700008, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_5"]
+offsets = PackedFloat32Array(0, 0.250004, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_6"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_7"]
+offsets = PackedFloat32Array(0, 0.149996, 0.700008, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_8"]
+_limits = [0.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.09), -0.09, -0.09, 0, 0, Vector2(1, 0), -0.09, -0.09, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_9"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_10"]
+offsets = PackedFloat32Array(0, 0.149996, 0.700008, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_11"]
+offsets = PackedFloat32Array(0, 0.250004, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_12"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_13"]
+offsets = PackedFloat32Array(0, 0.149996, 0.700008, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_14"]
+_limits = [0.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.09), -0.09, -0.09, 0, 0, Vector2(1, 0), -0.09, -0.09, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_15"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_16"]
+offsets = PackedFloat32Array(0, 0.149996, 0.700008, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_17"]
+offsets = PackedFloat32Array(0, 0.250004, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_18"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_19"]
+_data = {
+&"BattleTrance-VFX-Activated": ExtResource("11_BattleTrance-VFX-Activated")
+}
+
+[node name="BattleTrance-VFX-Activated" type="Node3D"]
+transform = Transform3D(1.036039, 0, 0, 0, 1.036039, 0, 0, 0, 1.036039, 0, 0, 0)
+script = ExtResource("1_SkillViewObjectNode")
+
+[node name="Wisps" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 0.3
+Lifetime = Vector2(2.4, 2.8)
+Size = Vector2(0.4, 0.6)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(9)
+Shape = 4
+ShapeRadius = 1.15
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+OrbitalY = 1.6
+SpinMin = Vector3(0, 0, -1.047198)
+SpinMax = Vector3(0, 0, 1.047198)
+NoiseStrength = 0.35
+NoiseFrequency = 0.6
+NoiseScroll = 0.6
+ColorOverLifetime = SubResource("Gradient_1")
+Material = ExtResource("3_VFX-BattleTrance-Wisp")
+TrailMaterial = ExtResource("4_VFX-BattleTrance-Trail")
+TrailLifetime = 0.7
+TrailMinDistance = 0.06
+TrailWidth = SubResource("Curve_2")
+TrailColor = SubResource("Gradient_3")
+
+[node name="Eyes" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 0.3
+Lifetime = Vector2(2.4, 2.8)
+Size = Vector2(0.25, 0.35)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(9)
+Shape = 4
+ShapeRadius = 1.15
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+OrbitalY = 1.6
+NoiseStrength = 0.35
+NoiseFrequency = 0.6
+NoiseScroll = 0.6
+ColorOverLifetime = SubResource("Gradient_4")
+Material = ExtResource("5_VFX-BattleTrance-Glow")
+
+[node name="Fog" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 2.6
+Gravity = -0.01
+Lifetime = Vector2(1.5, 2.2)
+Speed = Vector2(0.1, 0.3)
+Size = Vector2(0.9, 1.4)
+Rotation2D = Vector2(0, 6.283185)
+RateOverTime = 6
+Shape = 4
+ShapeRadius = 1.3
+ShapeThickness = 0.3
+ShapeRotation = Vector3(-90, 0, 0)
+SpinMin = Vector3(0, 0, -0.261799)
+SpinMax = Vector3(0, 0, 0.261799)
+ColorOverLifetime = SubResource("Gradient_5")
+Material = ExtResource("6_VFX-BattleTrance-Smoke")
+
+[node name="Ribbons" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 2.4
+Lifetime = Vector2(1, 1.5)
+Size = Vector2(0.15, 0.25)
+RateOverTime = 18
+Shape = 4
+ShapeRadius = 1.1
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+VelocityMin = Vector3(0, 0.8, 0)
+VelocityMax = Vector3(0, 1.5, 0)
+OrbitalY = 3
+Radial = 0.1
+ColorOverLifetime = SubResource("Gradient_6")
+Render = 1
+LengthScale = 2
+VelocityScale = 0.1
+Material = ExtResource("7_VFX-BattleTrance-Streak")
+
+[node name="Deco-Spike-0" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 1.448889, 0, 0.388229)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 0.388229, 0, 1.448889)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -1.06066, 0, 1.06066)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -1.448889, 0, -0.388229)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -0.388228, 0, -1.448889)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 1.06066, 0, -1.06066)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Echo-1" type="Node3D" parent="."]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
+
+[node name="Wisps" type="Node3D" parent="Echo-1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 0.3
+StartDelay = 0.35
+Lifetime = Vector2(2.4, 2.8)
+Size = Vector2(0.4, 0.6)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(9)
+Shape = 4
+ShapeRadius = 1.15
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+OrbitalY = 1.6
+SpinMin = Vector3(0, 0, -1.047198)
+SpinMax = Vector3(0, 0, 1.047198)
+NoiseStrength = 0.35
+NoiseFrequency = 0.6
+NoiseScroll = 0.6
+ColorOverLifetime = SubResource("Gradient_7")
+Material = ExtResource("3_VFX-BattleTrance-Wisp")
+TrailMaterial = ExtResource("4_VFX-BattleTrance-Trail")
+TrailLifetime = 0.7
+TrailMinDistance = 0.06
+TrailWidth = SubResource("Curve_8")
+TrailColor = SubResource("Gradient_9")
+
+[node name="Eyes" type="Node3D" parent="Echo-1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 0.3
+StartDelay = 0.35
+Lifetime = Vector2(2.4, 2.8)
+Size = Vector2(0.25, 0.35)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(9)
+Shape = 4
+ShapeRadius = 1.15
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+OrbitalY = 1.6
+NoiseStrength = 0.35
+NoiseFrequency = 0.6
+NoiseScroll = 0.6
+ColorOverLifetime = SubResource("Gradient_10")
+Material = ExtResource("5_VFX-BattleTrance-Glow")
+
+[node name="Fog" type="Node3D" parent="Echo-1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 2.6
+StartDelay = 0.35
+Gravity = -0.01
+Lifetime = Vector2(1.5, 2.2)
+Speed = Vector2(0.1, 0.3)
+Size = Vector2(0.9, 1.4)
+Rotation2D = Vector2(0, 6.283185)
+RateOverTime = 6
+Shape = 4
+ShapeRadius = 1.3
+ShapeThickness = 0.3
+ShapeRotation = Vector3(-90, 0, 0)
+SpinMin = Vector3(0, 0, -0.261799)
+SpinMax = Vector3(0, 0, 0.261799)
+ColorOverLifetime = SubResource("Gradient_11")
+Material = ExtResource("6_VFX-BattleTrance-Smoke")
+
+[node name="Ribbons" type="Node3D" parent="Echo-1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 2.4
+StartDelay = 0.35
+Lifetime = Vector2(1, 1.5)
+Size = Vector2(0.15, 0.25)
+RateOverTime = 18
+Shape = 4
+ShapeRadius = 1.1
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+VelocityMin = Vector3(0, 0.8, 0)
+VelocityMax = Vector3(0, 1.5, 0)
+OrbitalY = 3
+Radial = 0.1
+ColorOverLifetime = SubResource("Gradient_12")
+Render = 1
+LengthScale = 2
+VelocityScale = 0.1
+Material = ExtResource("7_VFX-BattleTrance-Streak")
+
+[node name="Deco-Spike-0" type="MeshInstance3D" parent="Echo-1"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 1.448889, 0, 0.388229)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-1" type="MeshInstance3D" parent="Echo-1"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 0.388229, 0, 1.448889)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-2" type="MeshInstance3D" parent="Echo-1"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -1.06066, 0, 1.06066)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-3" type="MeshInstance3D" parent="Echo-1"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -1.448889, 0, -0.388229)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-4" type="MeshInstance3D" parent="Echo-1"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -0.388228, 0, -1.448889)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-5" type="MeshInstance3D" parent="Echo-1"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 1.06066, 0, -1.06066)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Echo-2" type="Node3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+
+[node name="Wisps" type="Node3D" parent="Echo-2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 0.3
+StartDelay = 0.7
+Lifetime = Vector2(2.4, 2.8)
+Size = Vector2(0.4, 0.6)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(9)
+Shape = 4
+ShapeRadius = 1.15
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+OrbitalY = 1.6
+SpinMin = Vector3(0, 0, -1.047198)
+SpinMax = Vector3(0, 0, 1.047198)
+NoiseStrength = 0.35
+NoiseFrequency = 0.6
+NoiseScroll = 0.6
+ColorOverLifetime = SubResource("Gradient_13")
+Material = ExtResource("3_VFX-BattleTrance-Wisp")
+TrailMaterial = ExtResource("4_VFX-BattleTrance-Trail")
+TrailLifetime = 0.7
+TrailMinDistance = 0.06
+TrailWidth = SubResource("Curve_14")
+TrailColor = SubResource("Gradient_15")
+
+[node name="Eyes" type="Node3D" parent="Echo-2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 0.3
+StartDelay = 0.7
+Lifetime = Vector2(2.4, 2.8)
+Size = Vector2(0.25, 0.35)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(9)
+Shape = 4
+ShapeRadius = 1.15
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+OrbitalY = 1.6
+NoiseStrength = 0.35
+NoiseFrequency = 0.6
+NoiseScroll = 0.6
+ColorOverLifetime = SubResource("Gradient_16")
+Material = ExtResource("5_VFX-BattleTrance-Glow")
+
+[node name="Fog" type="Node3D" parent="Echo-2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 2.6
+StartDelay = 0.7
+Gravity = -0.01
+Lifetime = Vector2(1.5, 2.2)
+Speed = Vector2(0.1, 0.3)
+Size = Vector2(0.9, 1.4)
+Rotation2D = Vector2(0, 6.283185)
+RateOverTime = 6
+Shape = 4
+ShapeRadius = 1.3
+ShapeThickness = 0.3
+ShapeRotation = Vector3(-90, 0, 0)
+SpinMin = Vector3(0, 0, -0.261799)
+SpinMax = Vector3(0, 0, 0.261799)
+ColorOverLifetime = SubResource("Gradient_17")
+Material = ExtResource("6_VFX-BattleTrance-Smoke")
+
+[node name="Ribbons" type="Node3D" parent="Echo-2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+script = ExtResource("2_VfxParticles")
+Duration = 2.4
+StartDelay = 0.7
+Lifetime = Vector2(1, 1.5)
+Size = Vector2(0.15, 0.25)
+RateOverTime = 18
+Shape = 4
+ShapeRadius = 1.1
+ShapeThickness = 0.1
+ShapeRotation = Vector3(-90, 0, 0)
+VelocityMin = Vector3(0, 0.8, 0)
+VelocityMax = Vector3(0, 1.5, 0)
+OrbitalY = 3
+Radial = 0.1
+ColorOverLifetime = SubResource("Gradient_18")
+Render = 1
+LengthScale = 2
+VelocityScale = 0.1
+Material = ExtResource("7_VFX-BattleTrance-Streak")
+
+[node name="Deco-Spike-0" type="MeshInstance3D" parent="Echo-2"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 1.448889, 0, 0.388229)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-1" type="MeshInstance3D" parent="Echo-2"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 0.388229, 0, 1.448889)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-2" type="MeshInstance3D" parent="Echo-2"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -1.06066, 0, 1.06066)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-3" type="MeshInstance3D" parent="Echo-2"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -1.448889, 0, -0.388229)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-4" type="MeshInstance3D" parent="Echo-2"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, -0.388228, 0, -1.448889)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="Deco-Spike-5" type="MeshInstance3D" parent="Echo-2"]
+visible = false
+transform = Transform3D(0.22, 0, 0, 0, 0, 0.01, 0, -0.22, 0, 1.06066, 0, -1.06066)
+material_override = ExtResource("8_VFX-BattleTrance-Poison-Solid")
+cast_shadow = 0
+mesh = ExtResource("9_Cone")
+
+[node name="DestroyAfter" type="Node" parent="."]
+script = ExtResource("10_VfxDestroyAfter")
+Time = 3.4
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries/ = SubResource("AnimationLibrary_19")
+script = ExtResource("12_VfxAnimation")
+Clip = &"BattleTrance-VFX-Activated"
+
+[node name="StopOnDespawn" type="Node" parent="."]
+script = ExtResource("13_VfxStopOnDespawn")
