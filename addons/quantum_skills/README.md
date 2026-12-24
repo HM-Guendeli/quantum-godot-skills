@@ -2,7 +2,22 @@
 
 The view side of the Quantum Skills addon 3.1.0, ported from Unity. The simulation side is in
 `QuantumUser/Simulation/Skills/`. Namespace `Quantum.Addons.Skills`. The nodes are global classes and work without
-enabling the plugin.
+enabling the plugin; the inspector needs it.
+
+## Inspector
+
+Enable the plugin (Project Settings → Plugins) to edit skill, aura, zone and projectile assets as in Unity:
+
+- Conditions and actions fold under a description of what they do, with symbols and a warning for empty required fields.
+  One is open at a time.
+- The type of a module is a menu of names; "Apply Effect" has a submenu with the effects. Undo restores the old module.
+- "Enable Ticking", "Enable Charges" and "Enable Groups" show and hide their fields; fields without effect are read-only
+  or hidden; aura overrides have a checkbox.
+- `?` next to a value opens its description. Hover it for a tooltip.
+- In 3D, an entity with a `SkillProjectile` prototype shows its hit radius.
+
+It follows the attributes on the fields (`InspectorTooltip`, `EnableIf`, `VisibleIf`, `Required`, `Submenu`,
+`SkillModuleName`, ...), so your own modules get the same rows.
 
 ## Use
 

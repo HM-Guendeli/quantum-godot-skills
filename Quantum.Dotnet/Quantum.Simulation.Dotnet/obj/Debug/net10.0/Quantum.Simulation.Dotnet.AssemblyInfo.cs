@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyCopyrightAttribute("Copyright (c) Exit Games GmbH 2024")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+467ab6ac3d24148008737adfdca015195301e143")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a409083538f1f6e59ea44417de0317f3807b9e0")]
 [assembly: System.Reflection.AssemblyProductAttribute("Quantum Simulation Dotnet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Quantum.Simulation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

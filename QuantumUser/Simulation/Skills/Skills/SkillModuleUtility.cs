@@ -10,6 +10,11 @@ namespace Quantum.Addons.Skills
     /// </summary>
     public unsafe static partial class SkillModuleUtility
     {
+#if !QUANTUM_UNITY
+        // Quantum Godot: the Godot editor plugin sets this, so descriptions show asset names. Null in games: the guid is shown.
+        public static Func<AssetGuid, string> AssetNameProvider;
+#endif
+
         /// <summary>
         /// Returns the display name of a module type.
         /// Uses the name from <see cref="SkillModuleNameAttribute"/>, otherwise the type name split into words without the <c>Action</c>, <c>Condition</c>, <c>Effect</c> or <c>Target</c> suffix.
@@ -82,6 +87,10 @@ namespace Quantum.Addons.Skills
             if (QuantumUnityDB.TryGetGlobalAssetEditorInstance(new AssetRef(asset), out AssetObject assetObject))
                 return assetObject.name;
 #endif
+#if !QUANTUM_UNITY
+            if (TryGetAssetName(asset, out string providedName))
+                return providedName;
+#endif
             return asset.ToString();
         }
 
@@ -105,7 +114,12 @@ namespace Quantum.Addons.Skills
                 return true;
             }
 #endif
+#if !QUANTUM_UNITY
+            assetName = AssetNameProvider?.Invoke(asset);
+            return string.IsNullOrEmpty(assetName) == false;
+#else
             return false;
+#endif
         }
 
         /// <summary>

@@ -11,6 +11,16 @@
     <None Include="$(QuantumUserDir)Simulation/**/*.qtn" LinkBase="QuantumUser/Simulation" />
   </ItemGroup>
 
+  <!-- Quantum Skills, the sample AssetObject.Loaded: a virtual Loaded() method for skill modules. Off, as in Unity, where
+       it is imported on demand; set the property to true to use it. A module with an empty nested module then fails to
+       load. -->
+  <PropertyGroup>
+    <QuantumSkillsLoaded Condition="'$(QuantumSkillsLoaded)' == ''">false</QuantumSkillsLoaded>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(QuantumSkillsLoaded)' != 'true'">
+    <Compile Remove="$(QuantumUserDir)Simulation/SkillsLoaded/**/*.cs" />
+  </ItemGroup>
+
   <!-- Quantum Skills: its activation API (Skills.ActivateSkill, Auras.AddAura, ...) is internal, called by game systems
        of this assembly; the simulation tests call it too. -->
   <ItemGroup>

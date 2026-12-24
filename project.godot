@@ -24,4 +24,4 @@ project/assembly_name="QuantumStarter"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/quantum/plugin.cfg")
+enabled=PackedStringArray("res://addons/quantum/plugin.cfg", "res://addons/quantum_skills/plugin.cfg")

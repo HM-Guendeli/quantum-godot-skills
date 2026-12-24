@@ -18,6 +18,11 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
+  <!-- Quantum Skills: tests the sample AssetObject.Loaded with "dotnet run -p:QuantumSkillsLoaded=true" -->
+  <PropertyGroup Condition="'$(QuantumSkillsLoaded)' == 'true'">
+    <DefineConstants>$(DefineConstants);QUANTUM_SKILLS_LOADED</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <Compile Include="../../addons/quantum/Sdk/Tests/**/*.cs" />
   </ItemGroup>
