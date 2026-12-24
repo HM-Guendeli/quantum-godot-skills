@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 523085851421156545
+TriggerAnimation = "Ranged_Magic_Shoot"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/02-Skills/02.04-Blink/Blink-Icon.png"
+DisplayName = "Blink"
+Tooltip = "Teleports you 5m in the direction you are aiming."
+ActivationTime = 0
+Duration = 0
+Cooldown = 655360
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.Addons.Skills.TeleportEffect"
+Actions/0/Effect/Destination/__type = "Quantum.AimPositionTarget"
+Actions/0/Effect/Destination/Distance = 327680
+Actions/0/Effect/Destination/CheckCollisions = true
+Actions/0/Effect/SetRotation = false
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+ViewObjects/count = 2
+ViewObjects/0/Scene = "res://Arena/Examples/02-Skills/02.04-Blink/Blink-VFX-Triggered.tscn"
+ViewObjects/0/SpawnEvent = 1
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = false
+ViewObjects/1/Scene = "res://Arena/Examples/02-Skills/02.04-Blink/Blink-VFX-Activated.tscn"
+ViewObjects/1/SpawnEvent = 2
+ViewObjects/1/SpawnFrame = 0
+ViewObjects/1/CancelTime = 0.3
+ViewObjects/1/AutoDespawn = false
+ViewObjects/1/DestroyDelay = 0.0
+ViewObjects/1/AttachToOwner = true

@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_view"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+
+[sub_resource type="Resource" id="Components"]
+script = ExtResource("3_components")
+Components/count = 2
+Components/0/__type = "Quantum.Prototypes.SkillZonePrototype"
+Components/0/_empty_prototype_dummy_field_ = 0
+Components/0/Config = 533403919977623822
+Components/0/LayerMask/BitMask = -1
+Components/0/QueryOptions = 6
+Components/0/QueryInterval = 0
+Components/1/__type = "Quantum.Prototypes.AutoDespawnPrototype"
+Components/1/Time = 393216
+
+[node name="CinderTrail" type="Node3D"]
+
+[node name="View" type="Node" parent="."]
+script = ExtResource("1_view")
+ViewGuid = 159237981383163280
+BindBehaviour = 0
+
+[node name="Prototype" type="Node" parent="."]
+script = ExtResource("2_prototype")
+Components = SubResource("Components")
+PrototypeGuid = 1288129983136917792
+PhysicsCollider3D/ShapeConfig/ShapeType = 1
+PhysicsCollider3D/ShapeConfig/SphereRadius = 196608
+PhysicsCollider3D/ShapeConfig/CapsuleRadius = 32768
+PhysicsCollider3D/ShapeConfig/CapsuleHeight = 131072
+PhysicsCollider3D/ShapeConfig/CapsuleDirection = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/X = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/Y = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/BoxExtents/X = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Y = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Z = 32768
+PhysicsCollider3D/ShapeConfig/RotationOffset/X = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Y = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/UserTag = 0
+PhysicsCollider3D/ShapeConfig/IsPersistent = true
+PhysicsCollider3D/ShapeConfig/CompoundShapes/count = 0
+PhysicsCollider3D/ShapeConfig/IsScaledBySourceCollider = false
+PhysicsCollider3D/Layer = 0
+PhysicsCollider3D/IsTrigger = true
+PhysicsCollider3D/PhysicsMaterial = 0

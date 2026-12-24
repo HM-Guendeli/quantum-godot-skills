@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_view"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+
+[sub_resource type="Resource" id="Components"]
+script = ExtResource("3_components")
+Components/count = 3
+Components/0/__type = "Quantum.Prototypes.AttributesPrototype"
+Components/0/MaxHealth = 65536000
+Components/0/MaxEnergy = 100
+Components/0/EnergyRegeneration = 0
+Components/0/OutOfCombatDelay = 0
+Components/0/OutOfCombatRegenerationMultiplier = 0
+Components/0/DamageBonus = 0
+Components/0/DamageReduction = 0
+Components/1/__type = "Quantum.Prototypes.AutoRespawnPrototype"
+Components/1/Delay = 262144
+Components/2/__type = "Quantum.Prototypes.AurasPrototype"
+Components/2/_empty_prototype_dummy_field_ = 0
+Components/2/Auras = PackedInt64Array()
+
+[node name="Dummy" type="Node3D"]
+
+[node name="View" type="Node" parent="."]
+script = ExtResource("1_view")
+ViewGuid = 1120587247012196480
+BindBehaviour = 0
+
+[node name="Prototype" type="Node" parent="."]
+script = ExtResource("2_prototype")
+Components = SubResource("Components")
+PrototypeGuid = 956997661851774794
+PhysicsCollider3D/ShapeConfig/ShapeType = 32
+PhysicsCollider3D/ShapeConfig/SphereRadius = 0
+PhysicsCollider3D/ShapeConfig/CapsuleRadius = 36045
+PhysicsCollider3D/ShapeConfig/CapsuleHeight = 144179
+PhysicsCollider3D/ShapeConfig/CapsuleDirection = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/X = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/Y = 72090
+PhysicsCollider3D/ShapeConfig/PositionOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/BoxExtents/X = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Y = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Z = 32768
+PhysicsCollider3D/ShapeConfig/RotationOffset/X = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Y = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/UserTag = 0
+PhysicsCollider3D/ShapeConfig/IsPersistent = true
+PhysicsCollider3D/ShapeConfig/CompoundShapes/count = 0
+PhysicsCollider3D/ShapeConfig/IsScaledBySourceCollider = false
+PhysicsCollider3D/Layer = 0
+PhysicsCollider3D/IsTrigger = false
+PhysicsCollider3D/PhysicsMaterial = 0
+PhysicsCallbacks3D/CallbackFlags/Value = 128

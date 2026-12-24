@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.AuraConfig"
+Guid = 531333183781215659
+Icon = "res://Arena/Examples/03-Auras/03.06-Contagion/Contagion-Aura-Icon.png"
+IsDebuff = true
+DisplayName = "Contagion"
+Tooltip = "Every 2s: 45 damage, and a Blight stack on every other enemy within 2.5m (45 damage per second per stack for 6s, up to 3)."
+Duration = 393216
+DurationPolicy = 2
+DurationExtension = 65536
+MaxDuration = 0
+StackPolicy = 1
+MaxStacks = 1
+TickInterval = 131072
+InitialTickOffset = 0
+OnActivateEffects/count = 0
+OnDeactivateEffects/count = 0
+OnRefreshEffects/count = 0
+OnTickEffects/count = 2
+OnTickEffects/0/__type = "Quantum.DamageEffect"
+OnTickEffects/0/Amount = 2949120
+OnTickEffects/0/IgnoreOwner = false
+OnTickEffects/1/__type = "Quantum.SpreadAuraEffect"
+OnTickEffects/1/Target/__type = "Quantum.EnemiesInCircleTarget"
+OnTickEffects/1/Target/Radius = 163840
+OnTickEffects/1/Target/Offset/X = 0
+OnTickEffects/1/Target/Offset/Y = 0
+OnTickEffects/1/Target/Offset/Z = 0
+OnTickEffects/1/Target/LayerMask/BitMask = -1
+OnTickEffects/1/Target/QueryOptions = 14
+OnTickEffects/1/Target/MaxTargets = 0
+OnTickEffects/1/Target/IgnoreSelf = false
+OnTickEffects/1/Effects/count = 1
+OnTickEffects/1/Effects/0/__type = "Quantum.Addons.Skills.AddAuraEffect"
+OnTickEffects/1/Effects/0/Config = 497863468815714922
+OnTickEffects/1/Effects/0/InstigatorPolicy = 4
+OnTickEffects/1/Effects/0/AuraOverrides/OverrideDuration = false
+OnTickEffects/1/Effects/0/AuraOverrides/Duration = 0
+OnTickEffects/1/Effects/0/AuraOverrides/OverrideTickInterval = false
+OnTickEffects/1/Effects/0/AuraOverrides/TickInterval = 0
+OnTickEffects/1/Effects/0/AuraOverrides/OverrideInitialTickOffset = false
+OnTickEffects/1/Effects/0/AuraOverrides/InitialTickOffset = 0
+OnTickEffects/1/Effects/0/AuraOverrides/OverrideStacks = false
+OnTickEffects/1/Effects/0/AuraOverrides/Stacks = 0
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.06-Contagion/Contagion-VFX-Aura.tscn"
+ViewObjects/0/SpawnEvent = 1
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = true
+ViewObjects/0/DestroyDelay = 2.5
+ViewObjects/0/AttachToOwner = true

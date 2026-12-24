@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 358656250854435834
+TriggerAnimation = "Ranged_Magic_Spellcasting"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/03-Auras/03.03-Blight/Blight-Icon.png"
+DisplayName = "Blight"
+Tooltip = "Poisons the nearest enemy within 5m for 6s, dealing 45 damage every second. Your Blights on the same target stack, up to 3. 1s cast."
+ActivationTime = 65536
+Duration = 0
+Cooldown = 983040
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.Addons.Skills.AddAuraEffect"
+Actions/0/Effect/Config = 497863468815714922
+Actions/0/Effect/InstigatorPolicy = 2
+Actions/0/Effect/AuraOverrides/OverrideDuration = false
+Actions/0/Effect/AuraOverrides/Duration = 0
+Actions/0/Effect/AuraOverrides/OverrideTickInterval = false
+Actions/0/Effect/AuraOverrides/TickInterval = 0
+Actions/0/Effect/AuraOverrides/OverrideInitialTickOffset = false
+Actions/0/Effect/AuraOverrides/InitialTickOffset = 0
+Actions/0/Effect/AuraOverrides/OverrideStacks = false
+Actions/0/Effect/AuraOverrides/Stacks = 0
+Actions/0/Target/__type = "Quantum.ClosestEnemyTarget"
+Actions/0/Target/Radius = 327680
+Actions/0/Target/LayerMask/BitMask = -1
+Actions/0/Target/QueryOptions = 14
+Actions/0/Target/IgnoreSelf = true
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.03-Blight/Blight-VFX-Activated.tscn"
+ViewObjects/0/SpawnEvent = 2
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = true

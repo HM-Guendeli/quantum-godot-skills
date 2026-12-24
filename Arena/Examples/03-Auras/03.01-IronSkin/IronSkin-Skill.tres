@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 490988450799657943
+TriggerAnimation = "Melee_Block"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/03-Auras/03.01-IronSkin/IronSkin-Icon.png"
+DisplayName = "Iron Skin"
+Tooltip = "You take 30% less damage for 8s."
+ActivationTime = 0
+Duration = 0
+Cooldown = 2621440
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 0
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.Addons.Skills.AddAuraEffect"
+Actions/0/Effect/Config = 275939726037564390
+Actions/0/Effect/InstigatorPolicy = 2
+Actions/0/Effect/AuraOverrides/OverrideDuration = false
+Actions/0/Effect/AuraOverrides/Duration = 0
+Actions/0/Effect/AuraOverrides/OverrideTickInterval = false
+Actions/0/Effect/AuraOverrides/TickInterval = 0
+Actions/0/Effect/AuraOverrides/OverrideInitialTickOffset = false
+Actions/0/Effect/AuraOverrides/InitialTickOffset = 0
+Actions/0/Effect/AuraOverrides/OverrideStacks = false
+Actions/0/Effect/AuraOverrides/Stacks = 0
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+ViewObjects/count = 0

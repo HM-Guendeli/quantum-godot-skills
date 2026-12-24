@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.AuraConfig"
+Guid = 368341121644570452
+Icon = "res://Arena/Examples/03-Auras/03.05-Empower/Empower-Aura-Icon.png"
+IsDebuff = false
+DisplayName = "Empower"
+Tooltip = "Execute is available."
+Duration = 983040
+DurationPolicy = 2
+DurationExtension = 65536
+MaxDuration = 0
+StackPolicy = 1
+MaxStacks = 1
+TickInterval = -65536
+InitialTickOffset = 0
+OnActivateEffects/count = 1
+OnActivateEffects/0/__type = "Quantum.Addons.Skills.AddSkillEffect"
+OnActivateEffects/0/Config = 353730350920014087
+OnDeactivateEffects/count = 1
+OnDeactivateEffects/0/__type = "Quantum.Addons.Skills.RemoveSkillEffect"
+OnDeactivateEffects/0/Config = 353730350920014087
+OnRefreshEffects/count = 0
+OnTickEffects/count = 0
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.05-Empower/Empower-VFX-Aura.tscn"
+ViewObjects/0/SpawnEvent = 1
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = true
+ViewObjects/0/DestroyDelay = 2.0
+ViewObjects/0/AttachToOwner = true

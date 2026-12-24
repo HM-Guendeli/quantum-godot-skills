@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.SystemsConfig"
+Guid = 514732290004600427
+Entries/count = 13
+Entries/0/SystemType/AssemblyQualifiedName = "Quantum.Core.CullingSystem2D, Quantum.Simulation"
+Entries/0/SystemName = ""
+Entries/0/StartDisabled = false
+Entries/0/Children/count = 0
+Entries/1/SystemType/AssemblyQualifiedName = "Quantum.Core.CullingSystem3D, Quantum.Simulation"
+Entries/1/SystemName = ""
+Entries/1/StartDisabled = false
+Entries/1/Children/count = 0
+Entries/2/SystemType/AssemblyQualifiedName = "Quantum.Core.PhysicsSystem2D, Quantum.Simulation"
+Entries/2/SystemName = ""
+Entries/2/StartDisabled = false
+Entries/2/Children/count = 0
+Entries/3/SystemType/AssemblyQualifiedName = "Quantum.Core.PhysicsSystem3D, Quantum.Simulation"
+Entries/3/SystemName = ""
+Entries/3/StartDisabled = false
+Entries/3/Children/count = 0
+Entries/4/SystemType/AssemblyQualifiedName = "Quantum.Core.NavigationSystem, Quantum.Simulation"
+Entries/4/SystemName = ""
+Entries/4/StartDisabled = false
+Entries/4/Children/count = 0
+Entries/5/SystemType/AssemblyQualifiedName = "Quantum.Core.EntityPrototypeSystem, Quantum.Simulation"
+Entries/5/SystemName = ""
+Entries/5/StartDisabled = false
+Entries/5/Children/count = 0
+Entries/6/SystemType/AssemblyQualifiedName = "Quantum.Core.PlayerConnectedSystem, Quantum.Simulation"
+Entries/6/SystemName = ""
+Entries/6/StartDisabled = false
+Entries/6/Children/count = 0
+Entries/7/SystemType/AssemblyQualifiedName = "Quantum.Addons.Skills.SkillSystem, Quantum.Simulation"
+Entries/7/SystemName = ""
+Entries/7/StartDisabled = false
+Entries/7/Children/count = 0
+Entries/8/SystemType/AssemblyQualifiedName = "Quantum.Addons.Skills.AuraSystem, Quantum.Simulation"
+Entries/8/SystemName = ""
+Entries/8/StartDisabled = false
+Entries/8/Children/count = 0
+Entries/9/SystemType/AssemblyQualifiedName = "SkillsArena.SpawnSystem, Quantum.Simulation"
+Entries/9/SystemName = ""
+Entries/9/StartDisabled = false
+Entries/9/Children/count = 0
+Entries/10/SystemType/AssemblyQualifiedName = "SkillsArena.AttributesSystem, Quantum.Simulation"
+Entries/10/SystemName = ""
+Entries/10/StartDisabled = false
+Entries/10/Children/count = 0
+Entries/11/SystemType/AssemblyQualifiedName = "SkillsArena.PlayerSystem, Quantum.Simulation"
+Entries/11/SystemName = ""
+Entries/11/StartDisabled = false
+Entries/11/Children/count = 0
+Entries/12/SystemType/AssemblyQualifiedName = "SkillsArena.MovementSystem, Quantum.Simulation"
+Entries/12/SystemName = ""
+Entries/12/StartDisabled = false
+Entries/12/Children/count = 0

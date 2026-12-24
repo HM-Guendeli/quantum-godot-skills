@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 323137932909844926
+TriggerAnimation = "Ranged_Magic_Spellcasting"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/03-Auras/03.04-Cleanse/Cleanse-Icon.png"
+DisplayName = "Cleanse"
+Tooltip = "Removes Blight and Contagion from you. Only usable while you are poisoned by Blight."
+ActivationTime = 0
+Duration = 0
+Cooldown = 196608
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 0
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 1
+Conditions/0/__type = "Quantum.Addons.Skills.HasAuraCondition"
+Conditions/0/RequiredOnTrigger = true
+Conditions/0/RequiredOnActivate = false
+Conditions/0/RequiredWhileActivating = false
+Conditions/0/RequiredWhileActive = false
+Conditions/0/Config = 497863468815714922
+Conditions/0/InstigatorPolicy = 0
+Actions/count = 2
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.Addons.Skills.RemoveAuraEffect"
+Actions/0/Effect/Config = 497863468815714922
+Actions/0/Effect/InstigatorPolicy = 0
+Actions/0/Effect/RemoveAll = true
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/1/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/1/Phase = 2
+Actions/1/Effect/__type = "Quantum.Addons.Skills.RemoveAuraEffect"
+Actions/1/Effect/Config = 531333183781215659
+Actions/1/Effect/InstigatorPolicy = 0
+Actions/1/Effect/RemoveAll = true
+Actions/1/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+ViewObjects/count = 2
+ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.04-Cleanse/Cleanse-VFX-Activated.tscn"
+ViewObjects/0/SpawnEvent = 2
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = true
+ViewObjects/1/Scene = "res://Arena/Examples/03-Auras/03.04-Cleanse/Cleanse-VFX-Failed.tscn"
+ViewObjects/1/SpawnEvent = 64
+ViewObjects/1/SpawnFrame = 0
+ViewObjects/1/CancelTime = 0.3
+ViewObjects/1/AutoDespawn = false
+ViewObjects/1/DestroyDelay = 0.0
+ViewObjects/1/AttachToOwner = true

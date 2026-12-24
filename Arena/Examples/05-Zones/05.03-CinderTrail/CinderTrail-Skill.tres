@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 404801691447999430
+TriggerAnimation = "Ranged_Magic_Spellcasting"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/05-Zones/05.03-CinderTrail/CinderTrail-Icon.png"
+DisplayName = "Cinder Trail"
+Tooltip = "Leaves a 3m patch of burning ground under you for 6s. Anyone inside except you takes 35 damage every 0.5s."
+ActivationTime = 0
+Duration = 0
+Cooldown = 786432
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.SpawnEntityAction"
+Actions/0/Prototype = 1288129983136917792
+Actions/0/Locations/__type = "Quantum.Addons.Skills.GroundRaycastTarget"
+Actions/0/Locations/Height = 32768
+Actions/0/Locations/Distance = 655360
+Actions/0/Locations/LayerMask/BitMask = -1
+Actions/0/Locations/QueryOptions = 1
+Actions/0/AutoDestroy = false
+Actions/0/InstigatorPolicy = 3
+Actions/0/OnSpawnEffects/count = 0
+ViewObjects/count = 0

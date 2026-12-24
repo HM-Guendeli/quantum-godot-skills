@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillProjectileConfig"
+Guid = 279673442323920456
+OnHitEffects/count = 2
+OnHitEffects/0/__type = "Quantum.DamageEffect"
+OnHitEffects/0/Amount = 5898240
+OnHitEffects/0/IgnoreOwner = false
+OnHitEffects/1/__type = "Quantum.Addons.Skills.AddAuraEffect"
+OnHitEffects/1/Config = 497863468815714922
+OnHitEffects/1/InstigatorPolicy = 4
+OnHitEffects/1/AuraOverrides/OverrideDuration = false
+OnHitEffects/1/AuraOverrides/Duration = 0
+OnHitEffects/1/AuraOverrides/OverrideTickInterval = false
+OnHitEffects/1/AuraOverrides/TickInterval = 0
+OnHitEffects/1/AuraOverrides/OverrideInitialTickOffset = true
+OnHitEffects/1/AuraOverrides/InitialTickOffset = 65536
+OnHitEffects/1/AuraOverrides/OverrideStacks = false
+OnHitEffects/1/AuraOverrides/Stacks = 0
+Target/__type = ""

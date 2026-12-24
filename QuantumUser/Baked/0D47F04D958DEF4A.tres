@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3 uid="uid://djvmycue4cpou"]
+
+[ext_resource type="Script" uid="uid://40sxkr3dm7yh" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_hjwkl"]
+
+[resource]
+script = ExtResource("1_hjwkl")
+AssetType = "Quantum.EntityPrototype"
+Guid = 956997661851774794
+Container/Components/count = 7
+Container/Components/0/__type = "Quantum.Prototypes.Transform3DPrototype"
+Container/Components/0/Position/X = 0
+Container/Components/0/Position/Y = 0
+Container/Components/0/Position/Z = 0
+Container/Components/0/Rotation/X = 0
+Container/Components/0/Rotation/Y = 0
+Container/Components/0/Rotation/Z = 0
+Container/Components/1/__type = "Quantum.Prototypes.PhysicsCollider3DPrototype"
+Container/Components/1/ShapeConfig/ShapeType = 32
+Container/Components/1/ShapeConfig/SphereRadius = 0
+Container/Components/1/ShapeConfig/CapsuleRadius = 36045
+Container/Components/1/ShapeConfig/CapsuleHeight = 144179
+Container/Components/1/ShapeConfig/CapsuleDirection = 0
+Container/Components/1/ShapeConfig/PositionOffset/X = 0
+Container/Components/1/ShapeConfig/PositionOffset/Y = 72090
+Container/Components/1/ShapeConfig/PositionOffset/Z = 0
+Container/Components/1/ShapeConfig/BoxExtents/X = 32768
+Container/Components/1/ShapeConfig/BoxExtents/Y = 32768
+Container/Components/1/ShapeConfig/BoxExtents/Z = 32768
+Container/Components/1/ShapeConfig/RotationOffset/X = 0
+Container/Components/1/ShapeConfig/RotationOffset/Y = 0
+Container/Components/1/ShapeConfig/RotationOffset/Z = 0
+Container/Components/1/ShapeConfig/UserTag = 0
+Container/Components/1/ShapeConfig/IsPersistent = true
+Container/Components/1/ShapeConfig/CompoundShapes/count = 0
+Container/Components/1/ShapeConfig/IsScaledBySourceCollider = false
+Container/Components/1/Layer = 0
+Container/Components/1/IsTrigger = false
+Container/Components/1/PhysicsMaterial = 0
+Container/Components/2/__type = "Quantum.Prototypes.PhysicsCallbacks3DPrototype"
+Container/Components/2/CallbackFlags/Value = 128
+Container/Components/3/__type = "Quantum.Prototypes.ViewPrototype"
+Container/Components/3/Current = 1120587247012196480
+Container/Components/4/__type = "Quantum.Prototypes.AttributesPrototype"
+Container/Components/4/MaxHealth = 65536000
+Container/Components/4/MaxEnergy = 100
+Container/Components/4/EnergyRegeneration = 0
+Container/Components/4/OutOfCombatDelay = 0
+Container/Components/4/OutOfCombatRegenerationMultiplier = 0
+Container/Components/4/DamageBonus = 0
+Container/Components/4/DamageReduction = 0
+Container/Components/5/__type = "Quantum.Prototypes.AurasPrototype"
+Container/Components/5/_empty_prototype_dummy_field_ = 0
+Container/Components/5/Auras = PackedInt64Array()
+Container/Components/6/__type = "Quantum.Prototypes.AutoRespawnPrototype"
+Container/Components/6/Delay = 262144
+Nested/count = 0

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillZoneConfig"
+Guid = 299559283695695621
+TickInterval = 65536
+InitialTickOffset = 0
+OnEnterEffects/count = 1
+OnEnterEffects/0/__type = "Quantum.Addons.Skills.AddAuraEffect"
+OnEnterEffects/0/Config = 409829859479193539
+OnEnterEffects/0/InstigatorPolicy = 1
+OnEnterEffects/0/AuraOverrides/OverrideDuration = false
+OnEnterEffects/0/AuraOverrides/Duration = 0
+OnEnterEffects/0/AuraOverrides/OverrideTickInterval = false
+OnEnterEffects/0/AuraOverrides/TickInterval = 0
+OnEnterEffects/0/AuraOverrides/OverrideInitialTickOffset = false
+OnEnterEffects/0/AuraOverrides/InitialTickOffset = 0
+OnEnterEffects/0/AuraOverrides/OverrideStacks = false
+OnEnterEffects/0/AuraOverrides/Stacks = 0
+OnExitEffects/count = 1
+OnExitEffects/0/__type = "Quantum.Addons.Skills.RemoveAuraEffect"
+OnExitEffects/0/Config = 409829859479193539
+OnExitEffects/0/InstigatorPolicy = 1
+OnExitEffects/0/RemoveAll = true
+OnTickEffects/count = 1
+OnTickEffects/0/__type = "Quantum.HealEffect"
+OnTickEffects/0/Amount = 9830400

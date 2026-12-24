@@ -1,0 +1,30 @@
+# unity2godot
+
+Converts the Quantum assets of the Unity Skills sample (`com.photonengine.quantum-skills`, `Samples~/Arena`) to this
+project. Run it in this folder:
+
+```
+dotnet run -- <com.photonengine.quantum-skills>/Samples~/Arena [<Godot project folder>] [--force]
+```
+
+Then build the game and bake: `godot --headless --editor --path . -- --quantum-bake`. The exit code is 0 when everything
+was converted. Files go to `res://Arena/`, in the same folders as in Unity.
+
+| Unity | Godot |
+|---|---|
+| Quantum assets (`.asset`) | `.tres` with the **same GUID** |
+| `ArenaSessionConfig` | a `QuantumSessionConfig` `.tres` |
+| entity prefabs (`.qprototype` + `.prefab`) | entity prototype scenes without visuals; the GUID is the one Unity's assets refer to |
+| `*-ReadMe.asset` | `.md` |
+| every `.meta` | a line in `guid-map.tsv`: GUID, Unity path, and the path the converted file has or will have |
+
+- **`.tres` and `.md` files are overwritten**, so a rerun discards changes made to them in Godot. Existing `.tscn` files
+  are kept, because their visuals are added by hand; `--force` overwrites those too.
+- Values are written by C# type, by reflection on the simulation assembly. An unknown YAML field, a wrong value type, a
+  `[SerializeReference]` object used twice (the codec stores by value) or an unresolved reference is an error.
+- `ViewObjects` entries become a scene path plus the settings of the prefab's `SkillViewObject` / `AuraViewObject`.
+  Icons become paths, animation clips become clip names.
+- `EntityScene.PrototypeGuids` lists the prototype GUIDs, which Unity derives on import and stores only where they are used.
+
+Checks: `Arena/Checks/ArenaAssetsCheck.tscn` (Godot loads every value as written) and the `ArenaTests` in
+`Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Arena/` (the simulation runs on the converted files).

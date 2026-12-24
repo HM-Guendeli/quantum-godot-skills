@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 374961616390475862
+TriggerAnimation = "Ranged_Magic_Spellcasting"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/04-Projectiles/04.01-Fireball/Fireball-Icon.png"
+DisplayName = "Fireball"
+Tooltip = "Launches a fireball that explodes on the first thing it hits, dealing 250 damage to every enemy within 2m. Stand still for the 1.5s cast."
+ActivationTime = 98304
+Duration = 0
+Cooldown = 327680
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 1
+Conditions/0/__type = "Quantum.IsStationaryCondition"
+Conditions/0/RequiredOnTrigger = true
+Conditions/0/RequiredOnActivate = false
+Conditions/0/RequiredWhileActivating = true
+Conditions/0/RequiredWhileActive = false
+Conditions/0/MaxSpeed = 6554
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.SpawnEntityAction"
+Actions/0/Prototype = 1467580088651198893
+Actions/0/Locations/__type = "Quantum.Addons.Skills.TransformTarget"
+Actions/0/Locations/Position/X = 0
+Actions/0/Locations/Position/Y = 72090
+Actions/0/Locations/Position/Z = 32768
+Actions/0/Locations/Rotation/X = 0
+Actions/0/Locations/Rotation/Y = 0
+Actions/0/Locations/Rotation/Z = 0
+Actions/0/Locations/Space = 1
+Actions/0/AutoDestroy = false
+Actions/0/InstigatorPolicy = 3
+Actions/0/OnSpawnEffects/count = 0
+ViewObjects/count = 0

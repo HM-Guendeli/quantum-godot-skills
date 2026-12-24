@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 334961932542424572
+TriggerAnimation = "Dodge_Forward"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/02-Skills/02.03-Dash/Dash-Icon.png"
+DisplayName = "Dash"
+Tooltip = "Doubles your movement speed for 1s. Doesn't wait for the global cooldown."
+ActivationTime = 0
+Duration = 65536
+Cooldown = 524288
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 0
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = false
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 3
+Actions/0/__type = "Quantum.Addons.Skills.SetGlobalCooldownAction"
+Actions/0/Phase = 2
+Actions/0/Default = false
+Actions/0/Cooldown = 13107
+Actions/0/KeepHigher = true
+Actions/1/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/1/Phase = 2
+Actions/1/Effect/__type = "Quantum.ModifySpeedEffect"
+Actions/1/Effect/SpeedChange = 393216
+Actions/1/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/2/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/2/Phase = 4
+Actions/2/Effect/__type = "Quantum.ModifySpeedEffect"
+Actions/2/Effect/SpeedChange = -393216
+Actions/2/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/02-Skills/02.03-Dash/Dash-VFX-Activated.tscn"
+ViewObjects/0/SpawnEvent = 2
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = true

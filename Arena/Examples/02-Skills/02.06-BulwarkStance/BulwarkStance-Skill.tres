@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 307256776074061462
+TriggerAnimation = "Ranged_Magic_Raise"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/02-Skills/02.06-BulwarkStance/BulwarkStance-Icon.png"
+DisplayName = "Bulwark Stance"
+Tooltip = "Stance. You take 12% less damage but deal 10% less."
+ActivationTime = 0
+Duration = -65536
+Cooldown = 65536
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 2
+GroupTakeover = true
+AutoActivate = false
+UseGlobalCooldown = false
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 2
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.ModifyCombatEffect"
+Actions/0/Effect/DamageBonus = -6554
+Actions/0/Effect/DamageReduction = 7864
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/1/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/1/Phase = 4
+Actions/1/Effect/__type = "Quantum.ModifyCombatEffect"
+Actions/1/Effect/DamageBonus = 6554
+Actions/1/Effect/DamageReduction = -7864
+Actions/1/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/02-Skills/02.06-BulwarkStance/BulwarkStance-VFX-Activated.tscn"
+ViewObjects/0/SpawnEvent = 2
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = true

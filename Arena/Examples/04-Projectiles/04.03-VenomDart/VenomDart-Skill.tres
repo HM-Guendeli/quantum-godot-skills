@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 358442919181441693
+TriggerAnimation = "Ranged_Magic_Shoot"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/04-Projectiles/04.03-VenomDart/VenomDart-Icon.png"
+DisplayName = "Venom Dart"
+Tooltip = "Fires a dart that deals 90 damage and poisons the target with Blight (45 damage per second for 6s)."
+ActivationTime = 0
+Duration = 0
+Cooldown = 524288
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.SpawnEntityAction"
+Actions/0/Prototype = 1445693084932155505
+Actions/0/Locations/__type = "Quantum.Addons.Skills.TransformTarget"
+Actions/0/Locations/Position/X = 0
+Actions/0/Locations/Position/Y = 72090
+Actions/0/Locations/Position/Z = 32768
+Actions/0/Locations/Rotation/X = 0
+Actions/0/Locations/Rotation/Y = 0
+Actions/0/Locations/Rotation/Z = 0
+Actions/0/Locations/Space = 1
+Actions/0/AutoDestroy = false
+Actions/0/InstigatorPolicy = 3
+Actions/0/OnSpawnEffects/count = 0
+ViewObjects/count = 0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillProjectileConfig"
+Guid = 353116321609682096
+OnHitEffects/count = 1
+OnHitEffects/0/__type = "Quantum.DamageEffect"
+OnHitEffects/0/Amount = 11796480
+OnHitEffects/0/IgnoreOwner = false
+Target/__type = ""

@@ -1,0 +1,6 @@
+[ExcludeFromPrototype]
+component SiphonData
+{
+    [ExcludeFromPrototype] EntityRef Target;
+    [ExcludeFromPrototype] FP        Drained;
+}

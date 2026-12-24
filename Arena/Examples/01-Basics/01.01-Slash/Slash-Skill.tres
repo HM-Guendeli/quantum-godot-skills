@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 296756952065787388
+TriggerAnimation = "Melee_1H_Attack_Slice_Horizontal"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/01-Basics/01.01-Slash/Slash-Icon.png"
+DisplayName = "Slash"
+Tooltip = "Deals 70 damage to every enemy in a 120° cone up to 3m in front of you."
+ActivationTime = 0
+Duration = 0
+Cooldown = 65536
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.DamageEffect"
+Actions/0/Effect/Amount = 4587520
+Actions/0/Effect/IgnoreOwner = false
+Actions/0/Target/__type = "Quantum.EnemiesInConeTarget"
+Actions/0/Target/Distance = 196608
+Actions/0/Target/Angle = 7864320
+Actions/0/Target/Offset/X = 0
+Actions/0/Target/Offset/Y = 0
+Actions/0/Target/Offset/Z = 0
+Actions/0/Target/LayerMask/BitMask = -1
+Actions/0/Target/QueryOptions = 14
+Actions/0/Target/MaxTargets = 0
+Actions/0/Target/IgnoreSelf = true
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/01-Basics/01.01-Slash/Slash-VFX-Activated.tscn"
+ViewObjects/0/SpawnEvent = 2
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = true

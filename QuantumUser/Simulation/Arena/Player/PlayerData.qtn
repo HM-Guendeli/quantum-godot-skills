@@ -1,0 +1,9 @@
+[ExcludeFromPrototype]
+component PlayerData
+{
+    [HideInInspector] PlayerRef Player;
+    [HideInInspector] SkillRef  LastInputSkill;
+    [HideInInspector] SkillRef  QueuedSkill;
+    [HideInInspector] FPVector3 QueuedSkillAim;
+    [HideInInspector] FP        QueuedSkillTime;
+}

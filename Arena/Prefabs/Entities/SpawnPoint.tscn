@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+
+[sub_resource type="Resource" id="Components"]
+script = ExtResource("3_components")
+Components/count = 1
+Components/0/__type = "Quantum.Prototypes.SpawnPointPrototype"
+Components/0/_empty_prototype_dummy_field_ = 0
+
+[node name="SpawnPoint" type="Node3D"]
+
+[node name="Prototype" type="Node" parent="."]
+script = ExtResource("2_prototype")
+Components = SubResource("Components")
+PrototypeGuid = 92606145362151186

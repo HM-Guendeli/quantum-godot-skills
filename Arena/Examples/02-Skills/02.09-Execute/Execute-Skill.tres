@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 353730350920014087
+TriggerAnimation = "Melee_1H_Attack_Jump_Chop"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/02-Skills/02.09-Execute/Execute-Icon.png"
+DisplayName = "Execute"
+Tooltip = "Deals 575 damage to the nearest enemy within 3m. Costs 120 energy. Only available while Empowered."
+ActivationTime = 0
+Duration = 0
+Cooldown = 458752
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 1
+Conditions/0/__type = "Quantum.HasEnergyCondition"
+Conditions/0/RequiredOnTrigger = true
+Conditions/0/RequiredOnActivate = false
+Conditions/0/RequiredWhileActivating = false
+Conditions/0/RequiredWhileActive = false
+Conditions/0/Amount = 120
+Actions/count = 2
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.ModifyEnergyEffect"
+Actions/0/Effect/Amount = -120
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/1/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/1/Phase = 2
+Actions/1/Effect/__type = "Quantum.DamageEffect"
+Actions/1/Effect/Amount = 37683200
+Actions/1/Effect/IgnoreOwner = false
+Actions/1/Target/__type = "Quantum.ClosestEnemyTarget"
+Actions/1/Target/Radius = 196608
+Actions/1/Target/LayerMask/BitMask = -1
+Actions/1/Target/QueryOptions = 14
+Actions/1/Target/IgnoreSelf = true
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/02-Skills/02.09-Execute/Execute-VFX-Activated.tscn"
+ViewObjects/0/SpawnEvent = 2
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = true

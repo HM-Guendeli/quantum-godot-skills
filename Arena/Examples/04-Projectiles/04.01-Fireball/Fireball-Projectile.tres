@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillProjectileConfig"
+Guid = 280456068087942645
+OnHitEffects/count = 1
+OnHitEffects/0/__type = "Quantum.DamageEffect"
+OnHitEffects/0/Amount = 16384000
+OnHitEffects/0/IgnoreOwner = false
+Target/__type = "Quantum.EnemiesInCircleTarget"
+Target/Radius = 131072
+Target/Offset/X = 0
+Target/Offset/Y = 0
+Target/Offset/Z = 0
+Target/LayerMask/BitMask = -1
+Target/QueryOptions = 14
+Target/MaxTargets = 0
+Target/IgnoreSelf = true

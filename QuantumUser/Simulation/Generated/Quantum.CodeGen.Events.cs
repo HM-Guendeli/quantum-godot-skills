@@ -50,6 +50,113 @@ namespace Quantum {
   using RuntimeInitializeOnLoadMethodAttribute = UnityEngine.RuntimeInitializeOnLoadMethodAttribute;
   #endif //;
   
+  public unsafe partial class EventHeal : EventBase {
+    public EntityRef Entity;
+    public SourceRef Source;
+    public EntityRef Owner;
+    public FP Amount;
+    public FP Applied;
+    protected EventHeal(Int32 id, EventFlags flags) : 
+        base(id, flags) {
+    }
+    public EventHeal() : 
+        base(ID, EventFlags.Server|EventFlags.Client) {
+    }
+    public new QuantumGame Game {
+      get {
+        return (QuantumGame)base.Game;
+      }
+      set {
+        base.Game = value;
+      }
+    }
+    public new static Int32 ID {
+      get {
+        return Statics.EventRegistry.IdEventHeal;
+      }
+    }
+    public override Int32 GetHashCode() {
+      unchecked {
+        var hash = 982988667;
+        hash = hash * 31 + Entity.GetHashCode();
+        hash = hash * 31 + Source.GetHashCode();
+        hash = hash * 31 + Owner.GetHashCode();
+        hash = hash * 31 + Amount.GetHashCode();
+        hash = hash * 31 + Applied.GetHashCode();
+        return hash;
+      }
+    }
+  }
+  public unsafe partial class EventDamage : EventBase {
+    public EntityRef Entity;
+    public SourceRef Source;
+    public EntityRef Owner;
+    public FP Amount;
+    public FP Applied;
+    protected EventDamage(Int32 id, EventFlags flags) : 
+        base(id, flags) {
+    }
+    public EventDamage() : 
+        base(ID, EventFlags.Server|EventFlags.Client) {
+    }
+    public new QuantumGame Game {
+      get {
+        return (QuantumGame)base.Game;
+      }
+      set {
+        base.Game = value;
+      }
+    }
+    public new static Int32 ID {
+      get {
+        return Statics.EventRegistry.IdEventDamage;
+      }
+    }
+    public override Int32 GetHashCode() {
+      unchecked {
+        var hash = 771216480;
+        hash = hash * 31 + Entity.GetHashCode();
+        hash = hash * 31 + Source.GetHashCode();
+        hash = hash * 31 + Owner.GetHashCode();
+        hash = hash * 31 + Amount.GetHashCode();
+        hash = hash * 31 + Applied.GetHashCode();
+        return hash;
+      }
+    }
+  }
+  public unsafe partial class EventDeath : EventBase {
+    public EntityRef Entity;
+    public SourceRef Source;
+    public EntityRef Owner;
+    protected EventDeath(Int32 id, EventFlags flags) : 
+        base(id, flags) {
+    }
+    public EventDeath() : 
+        base(ID, EventFlags.Server|EventFlags.Client) {
+    }
+    public new QuantumGame Game {
+      get {
+        return (QuantumGame)base.Game;
+      }
+      set {
+        base.Game = value;
+      }
+    }
+    public new static Int32 ID {
+      get {
+        return Statics.EventRegistry.IdEventDeath;
+      }
+    }
+    public override Int32 GetHashCode() {
+      unchecked {
+        var hash = 295648237;
+        hash = hash * 31 + Entity.GetHashCode();
+        hash = hash * 31 + Source.GetHashCode();
+        hash = hash * 31 + Owner.GetHashCode();
+        return hash;
+      }
+    }
+  }
   public unsafe partial class EventAuraEvent : EventBase {
     public AuraRef Aura;
     public AuraConfig Config;
@@ -487,6 +594,34 @@ namespace Quantum {
   }
   public unsafe partial class Frame {
     public unsafe partial struct FrameEvents {
+      public EventHeal Heal(EntityRef Entity, SourceRef Source, EntityRef Owner, FP Amount, FP Applied) {
+        var ev = _f.Context.AcquireEvent<EventHeal>(EventHeal.ID);
+        ev.Entity = Entity;
+        ev.Source = Source;
+        ev.Owner = Owner;
+        ev.Amount = Amount;
+        ev.Applied = Applied;
+        _f.AddEvent(ev);
+        return ev;
+      }
+      public EventDamage Damage(EntityRef Entity, SourceRef Source, EntityRef Owner, FP Amount, FP Applied) {
+        var ev = _f.Context.AcquireEvent<EventDamage>(EventDamage.ID);
+        ev.Entity = Entity;
+        ev.Source = Source;
+        ev.Owner = Owner;
+        ev.Amount = Amount;
+        ev.Applied = Applied;
+        _f.AddEvent(ev);
+        return ev;
+      }
+      public EventDeath Death(EntityRef Entity, SourceRef Source, EntityRef Owner) {
+        var ev = _f.Context.AcquireEvent<EventDeath>(EventDeath.ID);
+        ev.Entity = Entity;
+        ev.Source = Source;
+        ev.Owner = Owner;
+        _f.AddEvent(ev);
+        return ev;
+      }
       public EventAuraEvent AuraEvent(AuraRef Aura, AuraConfig Config) {
         var ev = _f.Context.AcquireEvent<EventAuraEvent>(EventAuraEvent.ID);
         ev.Aura = Aura;
@@ -615,6 +750,9 @@ namespace Quantum {
   }
   unsafe partial class Statics {
     unsafe partial class EventRegistryGen {
+      public Int32 IdEventHeal;
+      public Int32 IdEventDamage;
+      public Int32 IdEventDeath;
       public Int32 IdEventAuraEvent;
       public Int32 IdEventAuraAdded;
       public Int32 IdEventAuraRemoved;
@@ -638,6 +776,9 @@ namespace Quantum {
     unsafe partial record EventRegistrations {
       internal EventRegistryGen CoreRegistrations = RegisterCore(registry);
       private static EventRegistryGen RegisterCore(EventRegistryGen registry) {
+        registry.Register<EventHeal>(id => registry.IdEventHeal = id);
+        registry.Register<EventDamage>(id => registry.IdEventDamage = id);
+        registry.Register<EventDeath>(id => registry.IdEventDeath = id);
         registry.Register<EventAuraEvent>(id => registry.IdEventAuraEvent = id);
         registry.Register<EventAuraAdded>(id => registry.IdEventAuraAdded = id);
         registry.Register<EventAuraRemoved>(id => registry.IdEventAuraRemoved = id);

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 474143175600694224
+TriggerAnimation = "Ranged_Magic_Spellcasting"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/PiercingBolt-Icon.png"
+DisplayName = "Piercing Bolt"
+Tooltip = "Fires a fast bolt that passes through enemies, dealing 180 damage to each one it hits. 1s cast."
+ActivationTime = 65536
+Duration = 0
+Cooldown = 655360
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.SpawnEntityAction"
+Actions/0/Prototype = 1386593816002387683
+Actions/0/Locations/__type = "Quantum.Addons.Skills.TransformTarget"
+Actions/0/Locations/Position/X = 0
+Actions/0/Locations/Position/Y = 72090
+Actions/0/Locations/Position/Z = 32768
+Actions/0/Locations/Rotation/X = 0
+Actions/0/Locations/Rotation/Y = 0
+Actions/0/Locations/Rotation/Z = 0
+Actions/0/Locations/Space = 1
+Actions/0/AutoDestroy = false
+Actions/0/InstigatorPolicy = 3
+Actions/0/OnSpawnEffects/count = 0
+ViewObjects/count = 0

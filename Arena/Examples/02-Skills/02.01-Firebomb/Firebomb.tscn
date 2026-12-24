@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+
+[sub_resource type="Resource" id="Components"]
+script = ExtResource("3_components")
+Components/count = 2
+Components/0/__type = "Quantum.Prototypes.SkillsPrototype"
+Components/0/_empty_prototype_dummy_field_ = 0
+Components/0/Skills = PackedInt64Array(291098201062960513)
+Components/1/__type = "Quantum.Prototypes.AutoDespawnPrototype"
+Components/1/Time = 32768
+
+[node name="Firebomb" type="Node3D"]
+
+[node name="Prototype" type="Node" parent="."]
+script = ExtResource("2_prototype")
+Components = SubResource("Components")
+PrototypeGuid = 1402902967351401229

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 349006783504663485
+TriggerAnimation = "Ranged_Magic_Spellcasting"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/02-Skills/02.01-Firebomb/Firebomb-Icon.png"
+DisplayName = "Firebomb"
+Tooltip = "Deals 200 damage to every enemy within 3m and knocks them back."
+ActivationTime = 0
+Duration = 0
+Cooldown = 32768
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 3
+InitialCharges = 1
+RechargeTime = 655360
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.SpawnEntityAction"
+Actions/0/Prototype = 1402902967351401229
+Actions/0/Locations/__type = ""
+Actions/0/AutoDestroy = false
+Actions/0/InstigatorPolicy = 3
+Actions/0/OnSpawnEffects/count = 0
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/02-Skills/02.01-Firebomb/Firebomb-VFX-Activated.tscn"
+ViewObjects/0/SpawnEvent = 2
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = false

@@ -1,0 +1,6 @@
+// This attribute keeps the QPrototype scripts in the sample, which preserves the script GUIDs in its prefabs and scenes.
+// It is only needed because the sample is distributed as part of a UPM package.
+[CodeGen(NotMainUnityWrapper)]
+component SpawnPoint
+{
+}

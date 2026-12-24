@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillZoneConfig"
+Guid = 533403919977623822
+TickInterval = 32768
+InitialTickOffset = 0
+OnEnterEffects/count = 0
+OnExitEffects/count = 0
+OnTickEffects/count = 1
+OnTickEffects/0/__type = "Quantum.DamageEffect"
+OnTickEffects/0/Amount = 2293760
+OnTickEffects/0/IgnoreOwner = true

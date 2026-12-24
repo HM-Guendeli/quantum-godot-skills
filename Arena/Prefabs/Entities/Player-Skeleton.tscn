@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_view"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="3_components"]
+
+[sub_resource type="Resource" id="Components"]
+script = ExtResource("3_components")
+Components/count = 5
+Components/0/__type = "Quantum.Prototypes.AttributesPrototype"
+Components/0/MaxHealth = 327680000
+Components/0/MaxEnergy = 1000
+Components/0/EnergyRegeneration = 327680
+Components/0/OutOfCombatDelay = 327680
+Components/0/OutOfCombatRegenerationMultiplier = 655360
+Components/0/DamageBonus = 0
+Components/0/DamageReduction = 0
+Components/1/__type = "Quantum.Prototypes.AutoRespawnPrototype"
+Components/1/Delay = 524288
+Components/2/__type = "Quantum.Prototypes.ArenaMovementPrototype"
+Components/2/BaseSpeed = 393216
+Components/2/Acceleration = 5242880
+Components/2/Deceleration = 2621440
+Components/2/RotationSpeed = 70778880
+Components/2/JumpImpulse = 655360
+Components/2/UpGravityScale = 163840
+Components/2/DownGravityScale = 262144
+Components/2/RotateTowardsMovement/Value = 0
+Components/3/__type = "Quantum.Prototypes.SkillsPrototype"
+Components/3/_empty_prototype_dummy_field_ = 0
+Components/3/Skills = PackedInt64Array(307256776074061462, 301024621978110295, 296756952065787388, 374961616390475862, 349006783504663485, 270967449211766668, 515283072628966548, 363494220463298052)
+Components/4/__type = "Quantum.Prototypes.AurasPrototype"
+Components/4/_empty_prototype_dummy_field_ = 0
+Components/4/Auras = PackedInt64Array()
+
+[node name="Player-Skeleton" type="Node3D"]
+
+[node name="View" type="Node" parent="."]
+script = ExtResource("1_view")
+ViewGuid = 516764928668220893
+BindBehaviour = 0
+
+[node name="Prototype" type="Node" parent="."]
+script = ExtResource("2_prototype")
+Components = SubResource("Components")
+PrototypeGuid = 1315509130818126017
+PhysicsCollider3D/ShapeConfig/ShapeType = 32
+PhysicsCollider3D/ShapeConfig/SphereRadius = 0
+PhysicsCollider3D/ShapeConfig/CapsuleRadius = 36045
+PhysicsCollider3D/ShapeConfig/CapsuleHeight = 144179
+PhysicsCollider3D/ShapeConfig/CapsuleDirection = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/X = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/Y = 72090
+PhysicsCollider3D/ShapeConfig/PositionOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/BoxExtents/X = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Y = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Z = 32768
+PhysicsCollider3D/ShapeConfig/RotationOffset/X = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Y = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/UserTag = 0
+PhysicsCollider3D/ShapeConfig/IsPersistent = true
+PhysicsCollider3D/ShapeConfig/CompoundShapes/count = 0
+PhysicsCollider3D/ShapeConfig/IsScaledBySourceCollider = false
+PhysicsCollider3D/Layer = 0
+PhysicsCollider3D/IsTrigger = false
+PhysicsCollider3D/PhysicsMaterial = 0
+PhysicsBody3D/Config/Value = 58
+PhysicsBody3D/Mass = 65536
+PhysicsBody3D/Drag = 32768
+PhysicsBody3D/AngularDrag = 32768
+PhysicsBody3D/CenterOfMass/X = 0
+PhysicsBody3D/CenterOfMass/Y = 0
+PhysicsBody3D/CenterOfMass/Z = 0
+PhysicsBody3D/RotationFreeze/Value = 7
+PhysicsBody3D/GravityScale/_hasValue = 1
+PhysicsBody3D/GravityScale/_value = 65536
+PhysicsBody3D/InertiaScale/_hasValue = 0
+PhysicsBody3D/InertiaScale/_value = 65536
+PhysicsBody3D/InertiaMode = 0
+PhysicsBody3D/ExplicitInertiaTensor/X = 65536
+PhysicsBody3D/ExplicitInertiaTensor/Y = 65536
+PhysicsBody3D/ExplicitInertiaTensor/Z = 65536
+PhysicsBody3D/ParametricInertiaShape/ShapeType = 0
+PhysicsBody3D/ParametricInertiaShape/SphereRadius = 32768
+PhysicsBody3D/ParametricInertiaShape/CapsuleRadius = 32768
+PhysicsBody3D/ParametricInertiaShape/CapsuleHeight = 131072
+PhysicsBody3D/ParametricInertiaShape/CapsuleDirection = 0
+PhysicsBody3D/ParametricInertiaShape/PositionOffset/X = 0
+PhysicsBody3D/ParametricInertiaShape/PositionOffset/Y = 0
+PhysicsBody3D/ParametricInertiaShape/PositionOffset/Z = 0
+PhysicsBody3D/ParametricInertiaShape/BoxExtents/X = 32768
+PhysicsBody3D/ParametricInertiaShape/BoxExtents/Y = 32768
+PhysicsBody3D/ParametricInertiaShape/BoxExtents/Z = 32768
+PhysicsBody3D/ParametricInertiaShape/RotationOffset/X = 0
+PhysicsBody3D/ParametricInertiaShape/RotationOffset/Y = 0
+PhysicsBody3D/ParametricInertiaShape/RotationOffset/Z = 0
+PhysicsBody3D/ParametricInertiaShape/UserTag = 0
+PhysicsBody3D/ParametricInertiaShape/IsPersistent = true
+PhysicsBody3D/ParametricInertiaShape/CompoundShapes/count = 0
+PhysicsBody3D/ParametricInertiaShape/IsScaledBySourceCollider = false
+PhysicsCallbacks3D/CallbackFlags/Value = 1152

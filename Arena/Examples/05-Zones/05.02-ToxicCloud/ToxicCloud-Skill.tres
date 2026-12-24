@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 360201584563692188
+TriggerAnimation = "Ranged_Magic_Spellcasting"
+ActiveAnimation = ""
+AimRadius = 3.0
+Icon = "res://Arena/Examples/05-Zones/05.02-ToxicCloud/ToxicCloud-Icon.png"
+DisplayName = "Toxic Cloud"
+Tooltip = "Leaves a 3m poison cloud on a spot up to 12m away for 8s. Anyone inside takes 180 damage every second. Can't be cleansed. 1s cast. Costs 200 energy."
+ActivationTime = 65536
+Duration = 0
+Cooldown = 1310720
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 2
+Conditions/0/__type = "Quantum.AimRangeCondition"
+Conditions/0/RequiredOnTrigger = true
+Conditions/0/RequiredOnActivate = false
+Conditions/0/RequiredWhileActivating = false
+Conditions/0/RequiredWhileActive = false
+Conditions/0/Range = 786432
+Conditions/1/__type = "Quantum.HasEnergyCondition"
+Conditions/1/RequiredOnTrigger = true
+Conditions/1/RequiredOnActivate = false
+Conditions/1/RequiredWhileActivating = false
+Conditions/1/RequiredWhileActive = false
+Conditions/1/Amount = 200
+Actions/count = 2
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.ModifyEnergyEffect"
+Actions/0/Effect/Amount = -200
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/1/__type = "Quantum.Addons.Skills.SpawnEntityAction"
+Actions/1/Prototype = 1305226113932705603
+Actions/1/Locations/__type = "Quantum.AimLocationTarget"
+Actions/1/Locations/Offset/X = 0
+Actions/1/Locations/Offset/Y = 0
+Actions/1/Locations/Offset/Z = 0
+Actions/1/AutoDestroy = false
+Actions/1/InstigatorPolicy = 3
+Actions/1/OnSpawnEffects/count = 0
+ViewObjects/count = 0

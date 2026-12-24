@@ -5,4 +5,8 @@ input
     button    Sprint;
     button    Jump;
     button    Fire;
+
+    // Quantum Skills Arena (its own Input.qtn in Unity; a project has one input)
+    SkillRef  UseSkill;
+    button    Strafe;
 }

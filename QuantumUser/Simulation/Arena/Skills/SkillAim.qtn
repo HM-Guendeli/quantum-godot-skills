@@ -1,0 +1,5 @@
+[ExcludeFromPrototype]
+component SkillAim
+{
+    [ExcludeFromPrototype] FPVector3 Position;
+}

@@ -107,6 +107,7 @@ namespace Quantum {
     Sprint = 1 << 0,
     Jump = 1 << 1,
     Fire = 1 << 2,
+    Strafe = 1 << 3,
   }
   public static unsafe partial class FlagsExtensions {
     public static Boolean IsFlagSet(this InputButtons self, InputButtons flag) {
@@ -211,11 +212,11 @@ namespace Quantum {
   }
   [StructLayout(LayoutKind.Explicit)]
   public unsafe partial struct Input {
-    public const Int32 SIZE = 72;
+    public const Int32 SIZE = 96;
     public const Int32 ALIGNMENT = 8;
-    [FieldOffset(56)]
+    [FieldOffset(64)]
     public FPVector2 MoveDirection;
-    [FieldOffset(40)]
+    [FieldOffset(48)]
     public FPVector2 LookRotation;
     [FieldOffset(24)]
     public Button Sprint;
@@ -223,6 +224,10 @@ namespace Quantum {
     public Button Jump;
     [FieldOffset(0)]
     public Button Fire;
+    [FieldOffset(80)]
+    public SkillRef UseSkill;
+    [FieldOffset(36)]
+    public Button Strafe;
     public override readonly Int32 GetHashCode() {
       unchecked { 
         var hash = 19249;
@@ -231,6 +236,8 @@ namespace Quantum {
         hash = hash * 31 + Sprint.GetHashCode();
         hash = hash * 31 + Jump.GetHashCode();
         hash = hash * 31 + Fire.GetHashCode();
+        hash = hash * 31 + UseSkill.GetHashCode();
+        hash = hash * 31 + Strafe.GetHashCode();
         return hash;
       }
     }
@@ -239,8 +246,10 @@ namespace Quantum {
       Button.Serialize(&p->Fire, serializer);
       Button.Serialize(&p->Jump, serializer);
       Button.Serialize(&p->Sprint, serializer);
+      Button.Serialize(&p->Strafe, serializer);
       FPVector2.Serialize(&p->LookRotation, serializer);
       FPVector2.Serialize(&p->MoveDirection, serializer);
+      Quantum.SkillRef.Serialize(&p->UseSkill, serializer);
     }
     static partial void GetMaxCountCodeGen(ref int maxCount) {
       maxCount = 16;
@@ -250,6 +259,7 @@ namespace Quantum {
         case InputButtons.Sprint: return Sprint.IsDown;
         case InputButtons.Jump: return Jump.IsDown;
         case InputButtons.Fire: return Fire.IsDown;
+        case InputButtons.Strafe: return Strafe.IsDown;
         default: return false;
       }
     }
@@ -258,6 +268,7 @@ namespace Quantum {
         case InputButtons.Sprint: return Sprint.WasPressed;
         case InputButtons.Jump: return Jump.WasPressed;
         case InputButtons.Fire: return Fire.WasPressed;
+        case InputButtons.Strafe: return Strafe.WasPressed;
         default: return false;
       }
     }
@@ -852,7 +863,7 @@ namespace Quantum {
   }
   [StructLayout(LayoutKind.Explicit)]
   public unsafe partial struct _globals_ {
-    public const Int32 SIZE = 1856;
+    public const Int32 SIZE = 2240;
     public const Int32 ALIGNMENT = 8;
     [FieldOffset(0)]
     public Int32 PlayerConnectedCount;
@@ -882,14 +893,14 @@ namespace Quantum {
     public FP GameTimeScale;
     [FieldOffset(688)]
     [FramePrinter.FixedArrayAttribute(typeof(Input), 16)]
-    private fixed Byte _input_[1152];
-    [FieldOffset(1840)]
+    private fixed Byte _input_[1536];
+    [FieldOffset(2224)]
     public BitSet16 PlayerLastConnectionState;
-    [FieldOffset(1848)]
+    [FieldOffset(2232)]
     public BitSet16 PlayerAddedState;
     public readonly FixedArray<Input> input {
       get {
-        fixed (byte* p = _input_) { return new FixedArray<Input>(p, 72, 16); }
+        fixed (byte* p = _input_) { return new FixedArray<Input>(p, 96, 16); }
       }
     }
     public override readonly Int32 GetHashCode() {
@@ -1233,6 +1244,144 @@ namespace Quantum {
     }
   }
   [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct ArenaMovement : Quantum.IComponent {
+    public const Int32 SIZE = 96;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(16)]
+    public FP BaseSpeed;
+    [FieldOffset(8)]
+    public FP Acceleration;
+    [FieldOffset(24)]
+    public FP Deceleration;
+    [FieldOffset(64)]
+    public FP RotationSpeed;
+    [FieldOffset(48)]
+    public FP JumpImpulse;
+    [FieldOffset(72)]
+    public FP UpGravityScale;
+    [FieldOffset(32)]
+    public FP DownGravityScale;
+    [FieldOffset(4)]
+    public QBoolean RotateTowardsMovement;
+    [FieldOffset(56)]
+    [ExcludeFromPrototype()]
+    public FP MaxSpeed;
+    [FieldOffset(40)]
+    [ExcludeFromPrototype()]
+    public FP FacingYaw;
+    [FieldOffset(80)]
+    [ExcludeFromPrototype()]
+    public FPVector2 LookRotation;
+    [FieldOffset(0)]
+    [ExcludeFromPrototype()]
+    public QBoolean IsGrounded;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 5743;
+        hash = hash * 31 + BaseSpeed.GetHashCode();
+        hash = hash * 31 + Acceleration.GetHashCode();
+        hash = hash * 31 + Deceleration.GetHashCode();
+        hash = hash * 31 + RotationSpeed.GetHashCode();
+        hash = hash * 31 + JumpImpulse.GetHashCode();
+        hash = hash * 31 + UpGravityScale.GetHashCode();
+        hash = hash * 31 + DownGravityScale.GetHashCode();
+        hash = hash * 31 + RotateTowardsMovement.GetHashCode();
+        hash = hash * 31 + MaxSpeed.GetHashCode();
+        hash = hash * 31 + FacingYaw.GetHashCode();
+        hash = hash * 31 + LookRotation.GetHashCode();
+        hash = hash * 31 + IsGrounded.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (ArenaMovement*)ptr;
+      QBoolean.Serialize(&p->IsGrounded, serializer);
+      QBoolean.Serialize(&p->RotateTowardsMovement, serializer);
+      FP.Serialize(&p->Acceleration, serializer);
+      FP.Serialize(&p->BaseSpeed, serializer);
+      FP.Serialize(&p->Deceleration, serializer);
+      FP.Serialize(&p->DownGravityScale, serializer);
+      FP.Serialize(&p->FacingYaw, serializer);
+      FP.Serialize(&p->JumpImpulse, serializer);
+      FP.Serialize(&p->MaxSpeed, serializer);
+      FP.Serialize(&p->RotationSpeed, serializer);
+      FP.Serialize(&p->UpGravityScale, serializer);
+      FPVector2.Serialize(&p->LookRotation, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct Attributes : Quantum.IComponent {
+    public const Int32 SIZE = 96;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(64)]
+    public FP MaxHealth;
+    [FieldOffset(4)]
+    public Int32 MaxEnergy;
+    [FieldOffset(48)]
+    public FP EnergyRegeneration;
+    [FieldOffset(72)]
+    public FP OutOfCombatDelay;
+    [FieldOffset(80)]
+    public FP OutOfCombatRegenerationMultiplier;
+    [FieldOffset(32)]
+    public FP DamageBonus;
+    [FieldOffset(40)]
+    public FP DamageReduction;
+    [FieldOffset(16)]
+    [ExcludeFromPrototype()]
+    public EntityRef Entity;
+    [FieldOffset(24)]
+    [ExcludeFromPrototype()]
+    public FP CurrentHealth;
+    [FieldOffset(0)]
+    [ExcludeFromPrototype()]
+    public Int32 CurrentEnergy;
+    [FieldOffset(56)]
+    [ExcludeFromPrototype()]
+    public FP EnergyRegenerationTime;
+    [FieldOffset(88)]
+    [ExcludeFromPrototype()]
+    public FP OutOfCombatTime;
+    [FieldOffset(8)]
+    [ExcludeFromPrototype()]
+    public QBoolean IsInvincible;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 12043;
+        hash = hash * 31 + MaxHealth.GetHashCode();
+        hash = hash * 31 + MaxEnergy.GetHashCode();
+        hash = hash * 31 + EnergyRegeneration.GetHashCode();
+        hash = hash * 31 + OutOfCombatDelay.GetHashCode();
+        hash = hash * 31 + OutOfCombatRegenerationMultiplier.GetHashCode();
+        hash = hash * 31 + DamageBonus.GetHashCode();
+        hash = hash * 31 + DamageReduction.GetHashCode();
+        hash = hash * 31 + Entity.GetHashCode();
+        hash = hash * 31 + CurrentHealth.GetHashCode();
+        hash = hash * 31 + CurrentEnergy.GetHashCode();
+        hash = hash * 31 + EnergyRegenerationTime.GetHashCode();
+        hash = hash * 31 + OutOfCombatTime.GetHashCode();
+        hash = hash * 31 + IsInvincible.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (Attributes*)ptr;
+      serializer.Stream.Serialize(&p->CurrentEnergy);
+      serializer.Stream.Serialize(&p->MaxEnergy);
+      QBoolean.Serialize(&p->IsInvincible, serializer);
+      EntityRef.Serialize(&p->Entity, serializer);
+      FP.Serialize(&p->CurrentHealth, serializer);
+      FP.Serialize(&p->DamageBonus, serializer);
+      FP.Serialize(&p->DamageReduction, serializer);
+      FP.Serialize(&p->EnergyRegeneration, serializer);
+      FP.Serialize(&p->EnergyRegenerationTime, serializer);
+      FP.Serialize(&p->MaxHealth, serializer);
+      FP.Serialize(&p->OutOfCombatDelay, serializer);
+      FP.Serialize(&p->OutOfCombatRegenerationMultiplier, serializer);
+      FP.Serialize(&p->OutOfCombatTime, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
   public unsafe partial struct Auras : Quantum.IComponent {
     public const Int32 SIZE = 24;
     public const Int32 ALIGNMENT = 8;
@@ -1282,6 +1431,97 @@ namespace Quantum {
       QList.Serialize(&p->Active, serializer, Statics.SerializeAura);
       QList.Serialize(&p->Pending, serializer, Statics.SerializeAura);
       EntityRef.Serialize(&p->Entity, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct AutoDespawn : Quantum.IComponent {
+    public const Int32 SIZE = 8;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(0)]
+    public FP Time;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 10631;
+        hash = hash * 31 + Time.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (AutoDespawn*)ptr;
+      FP.Serialize(&p->Time, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct AutoRespawn : Quantum.IComponent {
+    public const Int32 SIZE = 16;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(0)]
+    public FP Delay;
+    [FieldOffset(8)]
+    [ExcludeFromPrototype()]
+    public FP ElapsedTime;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 6673;
+        hash = hash * 31 + Delay.GetHashCode();
+        hash = hash * 31 + ElapsedTime.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (AutoRespawn*)ptr;
+      FP.Serialize(&p->Delay, serializer);
+      FP.Serialize(&p->ElapsedTime, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct Ballistic : Quantum.IComponent {
+    public const Int32 SIZE = 24;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(0)]
+    [ExcludeFromPrototype()]
+    public FPVector3 Velocity;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 1747;
+        hash = hash * 31 + Velocity.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (Ballistic*)ptr;
+      FPVector3.Serialize(&p->Velocity, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct Boomerang : Quantum.IComponent {
+    public const Int32 SIZE = 32;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(24)]
+    public FP Speed;
+    [FieldOffset(16)]
+    public FP ReturnTime;
+    [FieldOffset(0)]
+    public FP CatchRadius;
+    [FieldOffset(8)]
+    [ExcludeFromPrototype()]
+    public FP ElapsedTime;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 16843;
+        hash = hash * 31 + Speed.GetHashCode();
+        hash = hash * 31 + ReturnTime.GetHashCode();
+        hash = hash * 31 + CatchRadius.GetHashCode();
+        hash = hash * 31 + ElapsedTime.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (Boomerang*)ptr;
+      FP.Serialize(&p->CatchRadius, serializer);
+      FP.Serialize(&p->ElapsedTime, serializer);
+      FP.Serialize(&p->ReturnTime, serializer);
+      FP.Serialize(&p->Speed, serializer);
     }
   }
   [StructLayout(LayoutKind.Explicit)]
@@ -1347,6 +1587,23 @@ namespace Quantum {
       var p = (Coin*)ptr;
       FP.Serialize(&p->RefreshTime, serializer);
       FrameTimer.Serialize(&p->RefreshTimer, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  [ExcludeFromPrototype()]
+  public unsafe partial struct Enraged : Quantum.IComponent {
+    public const Int32 SIZE = 4;
+    public const Int32 ALIGNMENT = 4;
+    [FieldOffset(0)]
+    private fixed Byte _alignment_padding_[4];
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 3301;
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (Enraged*)ptr;
     }
   }
   [StructLayout(LayoutKind.Explicit)]
@@ -1480,6 +1737,52 @@ namespace Quantum {
     }
   }
   [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct MoveForward : Quantum.IComponent {
+    public const Int32 SIZE = 8;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(0)]
+    public FP Speed;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 20507;
+        hash = hash * 31 + Speed.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (MoveForward*)ptr;
+      FP.Serialize(&p->Speed, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct MoveToTarget : Quantum.IComponent {
+    public const Int32 SIZE = 40;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(8)]
+    public FP Speed;
+    [FieldOffset(16)]
+    [ExcludeFromPrototype()]
+    public FPVector3 TargetPosition;
+    [FieldOffset(0)]
+    [ExcludeFromPrototype()]
+    public QBoolean HasTarget;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 15427;
+        hash = hash * 31 + Speed.GetHashCode();
+        hash = hash * 31 + TargetPosition.GetHashCode();
+        hash = hash * 31 + HasTarget.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (MoveToTarget*)ptr;
+      QBoolean.Serialize(&p->HasTarget, serializer);
+      FP.Serialize(&p->Speed, serializer);
+      FPVector3.Serialize(&p->TargetPosition, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
   public unsafe partial struct Movement : Quantum.IComponent {
     public const Int32 SIZE = 32;
     public const Int32 ALIGNMENT = 8;
@@ -1582,6 +1885,46 @@ namespace Quantum {
     }
   }
   [StructLayout(LayoutKind.Explicit)]
+  [ExcludeFromPrototype()]
+  public unsafe partial struct PlayerData : Quantum.IComponent {
+    public const Int32 SIZE = 72;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(0)]
+    [HideInInspector()]
+    public PlayerRef Player;
+    [FieldOffset(16)]
+    [HideInInspector()]
+    public SkillRef LastInputSkill;
+    [FieldOffset(32)]
+    [HideInInspector()]
+    public SkillRef QueuedSkill;
+    [FieldOffset(48)]
+    [HideInInspector()]
+    public FPVector3 QueuedSkillAim;
+    [FieldOffset(8)]
+    [HideInInspector()]
+    public FP QueuedSkillTime;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 10271;
+        hash = hash * 31 + Player.GetHashCode();
+        hash = hash * 31 + LastInputSkill.GetHashCode();
+        hash = hash * 31 + QueuedSkill.GetHashCode();
+        hash = hash * 31 + QueuedSkillAim.GetHashCode();
+        hash = hash * 31 + QueuedSkillTime.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (PlayerData*)ptr;
+      PlayerRef.Serialize(&p->Player, serializer);
+      FP.Serialize(&p->QueuedSkillTime, serializer);
+      Quantum.SkillRef.Serialize(&p->LastInputSkill, serializer);
+      Quantum.SkillRef.Serialize(&p->QueuedSkill, serializer);
+      FPVector3.Serialize(&p->QueuedSkillAim, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
   public unsafe partial struct PlayerLink : Quantum.IComponent {
     public const Int32 SIZE = 4;
     public const Int32 ALIGNMENT = 4;
@@ -1597,6 +1940,51 @@ namespace Quantum {
     public static void Serialize(void* ptr, FrameSerializer serializer) {
       var p = (PlayerLink*)ptr;
       PlayerRef.Serialize(&p->PlayerRef, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  [ExcludeFromPrototype()]
+  public unsafe partial struct SiphonData : Quantum.IComponent {
+    public const Int32 SIZE = 16;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(0)]
+    [ExcludeFromPrototype()]
+    public EntityRef Target;
+    [FieldOffset(8)]
+    [ExcludeFromPrototype()]
+    public FP Drained;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 12347;
+        hash = hash * 31 + Target.GetHashCode();
+        hash = hash * 31 + Drained.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (SiphonData*)ptr;
+      EntityRef.Serialize(&p->Target, serializer);
+      FP.Serialize(&p->Drained, serializer);
+    }
+  }
+  [StructLayout(LayoutKind.Explicit)]
+  [ExcludeFromPrototype()]
+  public unsafe partial struct SkillAim : Quantum.IComponent {
+    public const Int32 SIZE = 24;
+    public const Int32 ALIGNMENT = 8;
+    [FieldOffset(0)]
+    [ExcludeFromPrototype()]
+    public FPVector3 Position;
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 5737;
+        hash = hash * 31 + Position.GetHashCode();
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (SkillAim*)ptr;
+      FPVector3.Serialize(&p->Position, serializer);
     }
   }
   [StructLayout(LayoutKind.Explicit)]
@@ -1921,6 +2309,25 @@ namespace Quantum {
       Quantum.SourceRef.Serialize(&p->Source, serializer);
     }
   }
+  [StructLayout(LayoutKind.Explicit)]
+  public unsafe partial struct SpawnPoint : Quantum.IComponent {
+    public const Int32 SIZE = 4;
+    public const Int32 ALIGNMENT = 4;
+    [FieldOffset(0)]
+    private fixed Byte _alignment_padding_[4];
+    public override readonly Int32 GetHashCode() {
+      unchecked { 
+        var hash = 12269;
+        return hash;
+      }
+    }
+    public static void Serialize(void* ptr, FrameSerializer serializer) {
+      var p = (SpawnPoint*)ptr;
+    }
+  }
+  public unsafe partial interface ISignalDeath : ISignal {
+    void Death(Frame frame, EntityRef entity, SourceRef source, EntityRef owner);
+  }
   public unsafe partial interface ISignalAuraAdded : ISignal {
     void AuraAdded(Frame frame, AuraRef aura, AssetRef config, SourceRef instigator);
   }
@@ -1996,6 +2403,8 @@ namespace Quantum {
       i->Sprint = i->Sprint.Update(this.Number, input.Sprint);
       i->Jump = i->Jump.Update(this.Number, input.Jump);
       i->Fire = i->Fire.Update(this.Number, input.Fire);
+      i->UseSkill = input.UseSkill;
+      i->Strafe = i->Strafe.Update(this.Number, input.Strafe);
     }
     public Input* GetPlayerInput(PlayerRef player) {
       if ((int)player >= (int)_globals->input.Length) { throw new System.ArgumentOutOfRangeException("player"); }
@@ -2012,17 +2421,26 @@ namespace Quantum {
       Physics3D?.Init(_globals->PhysicsState3D.MapStaticCollidersState.TrackedMap);
     }
     unsafe partial record FrameSignals {
+      private ComponentSignals _componentSignals_ArenaMovement = CreateComponentSignals<Quantum.ArenaMovement>(frame);
+      private ComponentSignals _componentSignals_Attributes = CreateComponentSignals<Quantum.Attributes>(frame);
       private ComponentSignals _componentSignals_Auras = CreateComponentSignals<Quantum.Auras>(frame);
+      private ComponentSignals _componentSignals_AutoDespawn = CreateComponentSignals<Quantum.AutoDespawn>(frame);
+      private ComponentSignals _componentSignals_AutoRespawn = CreateComponentSignals<Quantum.AutoRespawn>(frame);
+      private ComponentSignals _componentSignals_Ballistic = CreateComponentSignals<Quantum.Ballistic>(frame);
+      private ComponentSignals _componentSignals_Boomerang = CreateComponentSignals<Quantum.Boomerang>(frame);
       private ComponentSignals _componentSignals_CachedTargets = CreateComponentSignals<Quantum.CachedTargets>(frame);
       private ComponentSignals _componentSignals_CharacterController2D = CreateComponentSignals<CharacterController2D>(frame);
       private ComponentSignals _componentSignals_CharacterController3D = CreateComponentSignals<CharacterController3D>(frame);
       private ComponentSignals _componentSignals_Coin = CreateComponentSignals<Quantum.Coin>(frame);
+      private ComponentSignals _componentSignals_Enraged = CreateComponentSignals<Quantum.Enraged>(frame);
       private ComponentSignals _componentSignals_EntityGroup = CreateComponentSignals<EntityGroup>(frame);
       private ComponentSignals _componentSignals_FallingPlatform = CreateComponentSignals<Quantum.FallingPlatform>(frame);
       private ComponentSignals _componentSignals_Flag = CreateComponentSignals<Quantum.Flag>(frame);
       private ComponentSignals _componentSignals_KCC = CreateComponentSignals<Quantum.KCC>(frame);
       private ComponentSignals _componentSignals_KCCProcessorLink = CreateComponentSignals<Quantum.KCCProcessorLink>(frame);
       private ComponentSignals _componentSignals_MapEntityLink = CreateComponentSignals<MapEntityLink>(frame);
+      private ComponentSignals _componentSignals_MoveForward = CreateComponentSignals<Quantum.MoveForward>(frame);
+      private ComponentSignals _componentSignals_MoveToTarget = CreateComponentSignals<Quantum.MoveToTarget>(frame);
       private ComponentSignals _componentSignals_Movement = CreateComponentSignals<Quantum.Movement>(frame);
       private ComponentSignals _componentSignals_NavMeshAvoidanceAgent = CreateComponentSignals<NavMeshAvoidanceAgent>(frame);
       private ComponentSignals _componentSignals_NavMeshAvoidanceObstacle = CreateComponentSignals<NavMeshAvoidanceObstacle>(frame);
@@ -2038,17 +2456,22 @@ namespace Quantum {
       private ComponentSignals _componentSignals_PhysicsJoints3D = CreateComponentSignals<PhysicsJoints3D>(frame);
       private ComponentSignals _componentSignals_PlatformerGameplay = CreateComponentSignals<Quantum.PlatformerGameplay>(frame);
       private ComponentSignals _componentSignals_PlatformerPlayer = CreateComponentSignals<Quantum.PlatformerPlayer>(frame);
+      private ComponentSignals _componentSignals_PlayerData = CreateComponentSignals<Quantum.PlayerData>(frame);
       private ComponentSignals _componentSignals_PlayerLink = CreateComponentSignals<Quantum.PlayerLink>(frame);
+      private ComponentSignals _componentSignals_SiphonData = CreateComponentSignals<Quantum.SiphonData>(frame);
+      private ComponentSignals _componentSignals_SkillAim = CreateComponentSignals<Quantum.SkillAim>(frame);
       private ComponentSignals _componentSignals_SkillEntity = CreateComponentSignals<Quantum.SkillEntity>(frame);
       private ComponentSignals _componentSignals_SkillEntityManager = CreateComponentSignals<Quantum.SkillEntityManager>(frame);
       private ComponentSignals _componentSignals_SkillProjectile = CreateComponentSignals<Quantum.SkillProjectile>(frame);
       private ComponentSignals _componentSignals_SkillZone = CreateComponentSignals<Quantum.SkillZone>(frame);
       private ComponentSignals _componentSignals_Skills = CreateComponentSignals<Quantum.Skills>(frame);
       private ComponentSignals _componentSignals_SourceLink = CreateComponentSignals<Quantum.SourceLink>(frame);
+      private ComponentSignals _componentSignals_SpawnPoint = CreateComponentSignals<Quantum.SpawnPoint>(frame);
       private ComponentSignals _componentSignals_Transform2D = CreateComponentSignals<Transform2D>(frame);
       private ComponentSignals _componentSignals_Transform2DVertical = CreateComponentSignals<Transform2DVertical>(frame);
       private ComponentSignals _componentSignals_Transform3D = CreateComponentSignals<Transform3D>(frame);
       private ComponentSignals _componentSignals_View = CreateComponentSignals<View>(frame);
+      private ISignalDeath[] _ISignalDeathSystems = CreateSignalArray<ISignalDeath>(frame);
       private ISignalAuraAdded[] _ISignalAuraAddedSystems = CreateSignalArray<ISignalAuraAdded>(frame);
       private ISignalAuraRemoved[] _ISignalAuraRemovedSystems = CreateSignalArray<ISignalAuraRemoved>(frame);
       private ISignalAuraRefreshed[] _ISignalAuraRefreshedSystems = CreateSignalArray<ISignalAuraRefreshed>(frame);
@@ -2061,6 +2484,15 @@ namespace Quantum {
       private ISignalSkillReplenished[] _ISignalSkillReplenishedSystems = CreateSignalArray<ISignalSkillReplenished>(frame);
       private ISignalSkillRefreshed[] _ISignalSkillRefreshedSystems = CreateSignalArray<ISignalSkillRefreshed>(frame);
       private ISignalSkillFailed[] _ISignalSkillFailedSystems = CreateSignalArray<ISignalSkillFailed>(frame);
+      public void Death(EntityRef entity, SourceRef source, EntityRef owner) {
+        var array = _ISignalDeathSystems;
+        for (Int32 i = 0; i < array.Length; ++i) {
+          var s = array[i];
+          if (frame.SystemIsEnabledInHierarchy((SystemBase)s)) {
+            s.Death(frame, entity, source, owner);
+          }
+        }
+      }
       public void AuraAdded(AuraRef aura, AssetRef config, SourceRef instigator) {
         var array = _ISignalAuraAddedSystems;
         for (Int32 i = 0; i < array.Length; ++i) {
@@ -2184,11 +2616,16 @@ namespace Quantum {
     unsafe partial record TypeRegistrations {
       internal TypeRegistry CoreRegistrations = RegisterCore(registry);
       private static TypeRegistry RegisterCore(TypeRegistry registry) {
+        registry.Register<Quantum.ArenaMovement>(Quantum.ArenaMovement.SIZE);
         registry.Register<AssetGuid>(AssetGuid.SIZE);
         registry.Register<AssetRef>(AssetRef.SIZE);
+        registry.Register<Quantum.Attributes>(Quantum.Attributes.SIZE);
         registry.Register<Quantum.Aura>(Quantum.Aura.SIZE);
         registry.Register<Quantum.AuraRef>(Quantum.AuraRef.SIZE);
         registry.Register<Quantum.Auras>(Quantum.Auras.SIZE);
+        registry.Register<Quantum.AutoDespawn>(Quantum.AutoDespawn.SIZE);
+        registry.Register<Quantum.AutoRespawn>(Quantum.AutoRespawn.SIZE);
+        registry.Register<Quantum.Ballistic>(Quantum.Ballistic.SIZE);
         registry.Register<Quantum.BitSet1024>(Quantum.BitSet1024.SIZE);
         registry.Register<Quantum.BitSet128>(Quantum.BitSet128.SIZE);
         registry.Register<Quantum.BitSet16>(Quantum.BitSet16.SIZE);
@@ -2196,6 +2633,7 @@ namespace Quantum {
         registry.Register<Quantum.BitSet256>(Quantum.BitSet256.SIZE);
         registry.Register<Quantum.BitSet4096>(Quantum.BitSet4096.SIZE);
         registry.Register<Quantum.BitSet512>(Quantum.BitSet512.SIZE);
+        registry.Register<Quantum.Boomerang>(Quantum.Boomerang.SIZE);
         registry.Register<Button>(Button.SIZE);
         registry.Register<Quantum.CachedTargets>(Quantum.CachedTargets.SIZE);
         registry.Register<CallbackFlags>(4);
@@ -2216,6 +2654,7 @@ namespace Quantum {
         registry.Register<Quantum.ESkillConditionPhase>(1);
         registry.Register<Quantum.ESkillEvent>(1);
         registry.Register<Quantum.ESkillState>(1);
+        registry.Register<Quantum.Enraged>(Quantum.Enraged.SIZE);
         registry.Register<EntityGroup>(EntityGroup.SIZE);
         registry.Register<EntityPrototypeRef>(EntityPrototypeRef.SIZE);
         registry.Register<EntityRef>(EntityRef.SIZE);
@@ -2255,6 +2694,8 @@ namespace Quantum {
         registry.Register<LayerMask>(LayerMask.SIZE);
         registry.Register<MapEntityId>(MapEntityId.SIZE);
         registry.Register<MapEntityLink>(MapEntityLink.SIZE);
+        registry.Register<Quantum.MoveForward>(Quantum.MoveForward.SIZE);
+        registry.Register<Quantum.MoveToTarget>(Quantum.MoveToTarget.SIZE);
         registry.Register<Quantum.Movement>(Quantum.Movement.SIZE);
         registry.Register<NavMeshAvoidanceAgent>(NavMeshAvoidanceAgent.SIZE);
         registry.Register<NavMeshAvoidanceObstacle>(NavMeshAvoidanceObstacle.SIZE);
@@ -2279,6 +2720,7 @@ namespace Quantum {
         registry.Register<PhysicsSceneSettings>(PhysicsSceneSettings.SIZE);
         registry.Register<Quantum.PlatformerGameplay>(Quantum.PlatformerGameplay.SIZE);
         registry.Register<Quantum.PlatformerPlayer>(Quantum.PlatformerPlayer.SIZE);
+        registry.Register<Quantum.PlayerData>(Quantum.PlayerData.SIZE);
         registry.Register<Quantum.PlayerLink>(Quantum.PlayerLink.SIZE);
         registry.Register<PlayerRef>(PlayerRef.SIZE);
         registry.Register<Ptr>(Ptr.SIZE);
@@ -2292,7 +2734,9 @@ namespace Quantum {
         registry.Register<Quantum.SRSK>(Quantum.SRSK.SIZE);
         registry.Register<Shape2D>(Shape2D.SIZE);
         registry.Register<Shape3D>(Shape3D.SIZE);
+        registry.Register<Quantum.SiphonData>(Quantum.SiphonData.SIZE);
         registry.Register<Quantum.Skill>(Quantum.Skill.SIZE);
+        registry.Register<Quantum.SkillAim>(Quantum.SkillAim.SIZE);
         registry.Register<Quantum.SkillCreateInfo>(Quantum.SkillCreateInfo.SIZE);
         registry.Register<Quantum.SkillEntity>(Quantum.SkillEntity.SIZE);
         registry.Register<Quantum.SkillEntityManager>(Quantum.SkillEntityManager.SIZE);
@@ -2303,6 +2747,7 @@ namespace Quantum {
         registry.Register<Quantum.Skills>(Quantum.Skills.SIZE);
         registry.Register<Quantum.SourceLink>(Quantum.SourceLink.SIZE);
         registry.Register<Quantum.SourceRef>(Quantum.SourceRef.SIZE);
+        registry.Register<Quantum.SpawnPoint>(Quantum.SpawnPoint.SIZE);
         registry.Register<SpringJoint>(SpringJoint.SIZE);
         registry.Register<SpringJoint3D>(SpringJoint3D.SIZE);
         registry.Register<Quantum.TREN>(Quantum.TREN.SIZE);
@@ -2321,23 +2766,36 @@ namespace Quantum {
     unsafe partial record ComponentRegistrations {
       internal ComponentRegistry CoreRegistrations = RegisterCore(registry);
       private static ComponentRegistry RegisterCore(ComponentRegistry registry) {
+        registry.Register<Quantum.ArenaMovement>(Quantum.ArenaMovement.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.Attributes>(Quantum.Attributes.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.Auras>(Quantum.Auras.Serialize, null, Quantum.Auras.OnRemoved, ComponentFlags.None);
+        registry.Register<Quantum.AutoDespawn>(Quantum.AutoDespawn.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.AutoRespawn>(Quantum.AutoRespawn.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.Ballistic>(Quantum.Ballistic.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.Boomerang>(Quantum.Boomerang.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.CachedTargets>(Quantum.CachedTargets.Serialize, Quantum.CachedTargets.OnAdded, Quantum.CachedTargets.OnRemoved, ComponentFlags.None);
         registry.Register<Quantum.Coin>(Quantum.Coin.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.Enraged>(Quantum.Enraged.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.FallingPlatform>(Quantum.FallingPlatform.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.Flag>(Quantum.Flag.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.KCC>(Quantum.KCC.Serialize, null, Quantum.KCC.OnRemoved, ComponentFlags.None);
         registry.Register<Quantum.KCCProcessorLink>(Quantum.KCCProcessorLink.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.MoveForward>(Quantum.MoveForward.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.MoveToTarget>(Quantum.MoveToTarget.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.Movement>(Quantum.Movement.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.PlatformerGameplay>(Quantum.PlatformerGameplay.Serialize, null, null, ComponentFlags.Singleton);
         registry.Register<Quantum.PlatformerPlayer>(Quantum.PlatformerPlayer.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.PlayerData>(Quantum.PlayerData.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.PlayerLink>(Quantum.PlayerLink.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.SiphonData>(Quantum.SiphonData.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.SkillAim>(Quantum.SkillAim.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.SkillEntity>(Quantum.SkillEntity.Serialize, null, null, ComponentFlags.None);
         registry.Register<Quantum.SkillEntityManager>(Quantum.SkillEntityManager.Serialize, Quantum.SkillEntityManager.OnAdded, Quantum.SkillEntityManager.OnRemoved, ComponentFlags.None);
         registry.Register<Quantum.SkillProjectile>(Quantum.SkillProjectile.Serialize, null, Quantum.SkillProjectile.OnRemoved, ComponentFlags.None);
         registry.Register<Quantum.SkillZone>(Quantum.SkillZone.Serialize, null, Quantum.SkillZone.OnRemoved, ComponentFlags.None);
         registry.Register<Quantum.Skills>(Quantum.Skills.Serialize, null, Quantum.Skills.OnRemoved, ComponentFlags.None);
         registry.Register<Quantum.SourceLink>(Quantum.SourceLink.Serialize, null, null, ComponentFlags.None);
+        registry.Register<Quantum.SpawnPoint>(Quantum.SpawnPoint.Serialize, null, null, ComponentFlags.None);
         return registry;
       }
     }

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3 uid="uid://4uwjk0p0ies8"]
+
+[ext_resource type="Script" uid="uid://40sxkr3dm7yh" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_by81x"]
+
+[resource]
+script = ExtResource("1_by81x")
+AssetType = "Quantum.EntityPrototype"
+Guid = 1528954151462530457
+Container/Components/count = 5
+Container/Components/0/__type = "Quantum.Prototypes.Transform3DPrototype"
+Container/Components/0/Position/X = 0
+Container/Components/0/Position/Y = 0
+Container/Components/0/Position/Z = 0
+Container/Components/0/Rotation/X = 0
+Container/Components/0/Rotation/Y = 0
+Container/Components/0/Rotation/Z = 0
+Container/Components/1/__type = "Quantum.Prototypes.ViewPrototype"
+Container/Components/1/Current = 817389789189415753
+Container/Components/2/__type = "Quantum.Prototypes.AutoDespawnPrototype"
+Container/Components/2/Time = 0
+Container/Components/3/__type = "Quantum.Prototypes.BoomerangPrototype"
+Container/Components/3/Speed = 786432
+Container/Components/3/ReturnTime = 65536
+Container/Components/3/CatchRadius = 39322
+Container/Components/4/__type = "Quantum.Prototypes.SkillProjectilePrototype"
+Container/Components/4/_empty_prototype_dummy_field_ = 0
+Container/Components/4/Config = 397964284294047711
+Container/Components/4/Radius = 32768
+Container/Components/4/LayerMask/BitMask = -1
+Container/Components/4/QueryOptions = 7
+Container/Components/4/QueryInterval = 0
+Container/Components/4/Lifetime = 0
+Container/Components/4/HitOnce = false
+Container/Components/4/HitOwner = false
+Container/Components/4/HitStatics = true
+Container/Components/4/HitDynamics = true
+Container/Components/4/HitOnExpire = false
+Container/Components/4/DestroyOnStaticHit = true
+Container/Components/4/DestroyOnDynamicHit = false
+Container/Components/4/AffectOnce = false
+Container/Components/4/AffectOwner = false
+Nested/count = 0

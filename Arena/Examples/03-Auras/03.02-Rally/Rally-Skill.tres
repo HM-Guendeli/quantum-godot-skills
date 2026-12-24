@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 480708111508200658
+TriggerAnimation = "Cheering"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/03-Auras/03.02-Rally/Rally-Icon.png"
+DisplayName = "Rally"
+Tooltip = "You and the 2 nearest players within 6m deal 15% more damage for 15s."
+ActivationTime = 0
+Duration = 0
+Cooldown = 1966080
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 0
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.Addons.Skills.AddAuraEffect"
+Actions/0/Effect/Config = 276822961832879787
+Actions/0/Effect/InstigatorPolicy = 2
+Actions/0/Effect/AuraOverrides/OverrideDuration = false
+Actions/0/Effect/AuraOverrides/Duration = 0
+Actions/0/Effect/AuraOverrides/OverrideTickInterval = false
+Actions/0/Effect/AuraOverrides/TickInterval = 0
+Actions/0/Effect/AuraOverrides/OverrideInitialTickOffset = false
+Actions/0/Effect/AuraOverrides/InitialTickOffset = 0
+Actions/0/Effect/AuraOverrides/OverrideStacks = false
+Actions/0/Effect/AuraOverrides/Stacks = 0
+Actions/0/Target/__type = "Quantum.Addons.Skills.CompositeTarget"
+Actions/0/Target/Targets/count = 2
+Actions/0/Target/Targets/0/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/0/Target/Targets/1/__type = "Quantum.PlayersInCircleTarget"
+Actions/0/Target/Targets/1/Radius = 393216
+Actions/0/Target/Targets/1/Offset/X = 0
+Actions/0/Target/Targets/1/Offset/Y = 0
+Actions/0/Target/Targets/1/Offset/Z = 0
+Actions/0/Target/Targets/1/LayerMask/BitMask = -1
+Actions/0/Target/Targets/1/QueryOptions = 14
+Actions/0/Target/Targets/1/MaxTargets = 2
+Actions/0/Target/Targets/1/IgnoreSelf = true
+Actions/0/Target/RequireAll = false
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.02-Rally/Rally-VFX-Activated.tscn"
+ViewObjects/0/SpawnEvent = 2
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.3
+ViewObjects/0/AutoDespawn = false
+ViewObjects/0/DestroyDelay = 0.0
+ViewObjects/0/AttachToOwner = false

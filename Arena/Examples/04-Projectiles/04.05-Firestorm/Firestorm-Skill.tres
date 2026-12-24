@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 270967449211766668
+TriggerAnimation = "Ranged_Magic_Spellcasting_Long"
+ActiveAnimation = ""
+AimRadius = 3.0
+Icon = "res://Arena/Examples/04-Projectiles/04.05-Firestorm/Firestorm-Icon.png"
+DisplayName = "Firestorm"
+Tooltip = "Calls down a meteor on a spot up to 14m away. It deals 2000 damage to every enemy within 3m of the spot and bursts into 3 embers that arc away from it evenly and explode after 0.5s, each dealing 200 damage within 1m. Stand still for the 2s cast. Costs 400 energy."
+ActivationTime = 131072
+Duration = 0
+Cooldown = 1966080
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 3
+Conditions/0/__type = "Quantum.AimRangeCondition"
+Conditions/0/RequiredOnTrigger = true
+Conditions/0/RequiredOnActivate = false
+Conditions/0/RequiredWhileActivating = false
+Conditions/0/RequiredWhileActive = false
+Conditions/0/Range = 917504
+Conditions/1/__type = "Quantum.HasEnergyCondition"
+Conditions/1/RequiredOnTrigger = true
+Conditions/1/RequiredOnActivate = false
+Conditions/1/RequiredWhileActivating = false
+Conditions/1/RequiredWhileActive = false
+Conditions/1/Amount = 400
+Conditions/2/__type = "Quantum.IsStationaryCondition"
+Conditions/2/RequiredOnTrigger = true
+Conditions/2/RequiredOnActivate = false
+Conditions/2/RequiredWhileActivating = true
+Conditions/2/RequiredWhileActive = false
+Conditions/2/MaxSpeed = 6554
+Actions/count = 2
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.ModifyEnergyEffect"
+Actions/0/Effect/Amount = -400
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/1/__type = "Quantum.Addons.Skills.SpawnEntityAction"
+Actions/1/Prototype = 1312437386082018323
+Actions/1/Locations/__type = "Quantum.AimLocationTarget"
+Actions/1/Locations/Offset/X = 524288
+Actions/1/Locations/Offset/Y = 1572864
+Actions/1/Locations/Offset/Z = 0
+Actions/1/AutoDestroy = false
+Actions/1/InstigatorPolicy = 3
+Actions/1/OnSpawnEffects/count = 1
+Actions/1/OnSpawnEffects/0/__type = "Quantum.SetMoveTargetPositionEffect"
+ViewObjects/count = 0

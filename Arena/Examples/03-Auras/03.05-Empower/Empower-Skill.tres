@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 363494220463298052
+TriggerAnimation = "Ranged_Magic_Raise"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/03-Auras/03.05-Empower/Empower-Icon.png"
+DisplayName = "Empower"
+Tooltip = "For 15s you gain Execute: 575 damage to the nearest enemy within 3m. Costs 100 energy."
+ActivationTime = 0
+Duration = 0
+Cooldown = 2949120
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 0
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 1
+Conditions/0/__type = "Quantum.HasEnergyCondition"
+Conditions/0/RequiredOnTrigger = true
+Conditions/0/RequiredOnActivate = false
+Conditions/0/RequiredWhileActivating = false
+Conditions/0/RequiredWhileActive = false
+Conditions/0/Amount = 100
+Actions/count = 2
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.ModifyEnergyEffect"
+Actions/0/Effect/Amount = -100
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/1/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/1/Phase = 2
+Actions/1/Effect/__type = "Quantum.Addons.Skills.AddAuraEffect"
+Actions/1/Effect/Config = 368341121644570452
+Actions/1/Effect/InstigatorPolicy = 2
+Actions/1/Effect/AuraOverrides/OverrideDuration = false
+Actions/1/Effect/AuraOverrides/Duration = 0
+Actions/1/Effect/AuraOverrides/OverrideTickInterval = false
+Actions/1/Effect/AuraOverrides/TickInterval = 0
+Actions/1/Effect/AuraOverrides/OverrideInitialTickOffset = false
+Actions/1/Effect/AuraOverrides/InitialTickOffset = 0
+Actions/1/Effect/AuraOverrides/OverrideStacks = false
+Actions/1/Effect/AuraOverrides/Stacks = 0
+Actions/1/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+ViewObjects/count = 0

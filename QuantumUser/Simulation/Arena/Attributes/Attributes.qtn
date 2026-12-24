@@ -1,0 +1,47 @@
+// This attribute keeps the QPrototype scripts in the sample, which preserves the script GUIDs in its prefabs and scenes.
+// It is only needed because the sample is distributed as part of a UPM package.
+[CodeGen(NotMainUnityWrapper)]
+component Attributes
+{
+    FP  MaxHealth;
+    int MaxEnergy;
+    FP  EnergyRegeneration;
+    FP  OutOfCombatDelay;
+    FP  OutOfCombatRegenerationMultiplier;
+    FP  DamageBonus;
+    FP  DamageReduction;
+
+    [ExcludeFromPrototype] EntityRef Entity;
+    [ExcludeFromPrototype] FP        CurrentHealth;
+    [ExcludeFromPrototype] int       CurrentEnergy;
+    [ExcludeFromPrototype] FP        EnergyRegenerationTime;
+    [ExcludeFromPrototype] FP        OutOfCombatTime;
+    [ExcludeFromPrototype] bool      IsInvincible;
+}
+
+event Heal
+{
+    EntityRef Entity;
+    SourceRef Source;
+    EntityRef Owner;
+    FP        Amount;
+    FP        Applied;
+}
+
+event Damage
+{
+    EntityRef Entity;
+    SourceRef Source;
+    EntityRef Owner;
+    FP        Amount;
+    FP        Applied;
+}
+
+event Death
+{
+    EntityRef Entity;
+    SourceRef Source;
+    EntityRef Owner;
+}
+
+signal Death(EntityRef entity, SourceRef source, EntityRef owner);

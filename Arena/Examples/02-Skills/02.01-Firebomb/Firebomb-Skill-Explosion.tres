@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 291098201062960513
+TriggerAnimation = ""
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/02-Skills/02.01-Firebomb/Firebomb-Icon.png"
+DisplayName = "Firebomb"
+Tooltip = "The bomb itself. Explodes after a short fuse, dealing 200 damage to every enemy within 3m and knocking them back."
+ActivationTime = 20972
+Duration = 0
+Cooldown = 0
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 0
+GroupTakeover = false
+AutoActivate = true
+UseGlobalCooldown = false
+HasPersistentData = false
+Conditions/count = 0
+Actions/count = 2
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.DamageEffect"
+Actions/0/Effect/Amount = 13107200
+Actions/0/Effect/IgnoreOwner = false
+Actions/0/Target/__type = "Quantum.EnemiesInCircleTarget"
+Actions/0/Target/Radius = 196608
+Actions/0/Target/Offset/X = 0
+Actions/0/Target/Offset/Y = 0
+Actions/0/Target/Offset/Z = 0
+Actions/0/Target/LayerMask/BitMask = -1
+Actions/0/Target/QueryOptions = 14
+Actions/0/Target/MaxTargets = 0
+Actions/0/Target/IgnoreSelf = true
+Actions/1/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/1/Phase = 2
+Actions/1/Effect/__type = "Quantum.ApplyImpulseEffect"
+Actions/1/Effect/Magnitude = 786432
+Actions/1/Target/__type = "Quantum.EnemiesInCircleTarget"
+Actions/1/Target/Radius = 196608
+Actions/1/Target/Offset/X = 0
+Actions/1/Target/Offset/Y = 0
+Actions/1/Target/Offset/Z = 0
+Actions/1/Target/LayerMask/BitMask = -1
+Actions/1/Target/QueryOptions = 14
+Actions/1/Target/MaxTargets = 0
+Actions/1/Target/IgnoreSelf = true
+ViewObjects/count = 0

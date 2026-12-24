@@ -1,0 +1,59 @@
+// Quantum Godot: named Movement in Unity; the starter's games already have a component of that name (Common.qtn).
+// This attribute keeps the QPrototype scripts in the sample, which preserves the script GUIDs in its prefabs and scenes.
+// It is only needed because the sample is distributed as part of a UPM package.
+[CodeGen(NotMainUnityWrapper)]
+component ArenaMovement
+{
+    FP   BaseSpeed;
+    FP   Acceleration;
+    FP   Deceleration;
+    FP   RotationSpeed;
+    FP   JumpImpulse;
+    FP   UpGravityScale;
+    FP   DownGravityScale;
+    bool RotateTowardsMovement;
+
+    [ExcludeFromPrototype] FP        MaxSpeed;
+    [ExcludeFromPrototype] FP        FacingYaw;
+    [ExcludeFromPrototype] FPVector2 LookRotation;
+    [ExcludeFromPrototype] bool      IsGrounded;
+}
+
+// This attribute keeps the QPrototype scripts in the sample, which preserves the script GUIDs in its prefabs and scenes.
+// It is only needed because the sample is distributed as part of a UPM package.
+[CodeGen(NotMainUnityWrapper)]
+component MoveForward
+{
+    FP Speed;
+}
+
+// This attribute keeps the QPrototype scripts in the sample, which preserves the script GUIDs in its prefabs and scenes.
+// It is only needed because the sample is distributed as part of a UPM package.
+[CodeGen(NotMainUnityWrapper)]
+component MoveToTarget
+{
+    FP Speed;
+
+    [ExcludeFromPrototype] FPVector3 TargetPosition;
+    [ExcludeFromPrototype] bool      HasTarget;
+}
+
+// This attribute keeps the QPrototype scripts in the sample, which preserves the script GUIDs in its prefabs and scenes.
+// It is only needed because the sample is distributed as part of a UPM package.
+[CodeGen(NotMainUnityWrapper)]
+component Ballistic
+{
+    [ExcludeFromPrototype] FPVector3 Velocity;
+}
+
+// This attribute keeps the QPrototype scripts in the sample, which preserves the script GUIDs in its prefabs and scenes.
+// It is only needed because the sample is distributed as part of a UPM package.
+[CodeGen(NotMainUnityWrapper)]
+component Boomerang
+{
+    FP Speed;
+    FP ReturnTime;
+    FP CatchRadius;
+
+    [ExcludeFromPrototype] FP ElapsedTime;
+}

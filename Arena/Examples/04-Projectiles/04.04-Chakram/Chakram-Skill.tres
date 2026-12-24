@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 318530419917583923
+TriggerAnimation = "Throw"
+ActiveAnimation = ""
+AimRadius = 1.0
+Icon = "res://Arena/Examples/04-Projectiles/04.04-Chakram/Chakram-Icon.png"
+DisplayName = "Chakram"
+Tooltip = "Throws a spinning blade that flies out 7m and returns to you, dealing 110 damage to every enemy it passes on the way out and again on the way back. Breaks on walls. Costs 150 energy."
+ActivationTime = 0
+Duration = 0
+Cooldown = 655360
+TickInterval = -65536
+InitialTickOffset = 0
+MaxCharges = 0
+InitialCharges = 1
+RechargeTime = 65536
+Group = 1
+GroupTakeover = false
+AutoActivate = false
+UseGlobalCooldown = true
+HasPersistentData = false
+Conditions/count = 1
+Conditions/0/__type = "Quantum.HasEnergyCondition"
+Conditions/0/RequiredOnTrigger = true
+Conditions/0/RequiredOnActivate = false
+Conditions/0/RequiredWhileActivating = false
+Conditions/0/RequiredWhileActive = false
+Conditions/0/Amount = 150
+Actions/count = 2
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.ModifyEnergyEffect"
+Actions/0/Effect/Amount = -150
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+Actions/1/__type = "Quantum.Addons.Skills.SpawnEntityAction"
+Actions/1/Prototype = 1528954151462530457
+Actions/1/Locations/__type = "Quantum.Addons.Skills.TransformTarget"
+Actions/1/Locations/Position/X = 0
+Actions/1/Locations/Position/Y = 72090
+Actions/1/Locations/Position/Z = 32768
+Actions/1/Locations/Rotation/X = 0
+Actions/1/Locations/Rotation/Y = 0
+Actions/1/Locations/Rotation/Z = 0
+Actions/1/Locations/Space = 1
+Actions/1/AutoDestroy = false
+Actions/1/InstigatorPolicy = 3
+Actions/1/OnSpawnEffects/count = 0
+ViewObjects/count = 0

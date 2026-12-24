@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+AssetType = "Quantum.PhysicsMaterial"
+Guid = 429143591104935013
+Restitution = 0
+RestitutionCombineFunction = 3
+FrictionStatic = 39322
+FrictionDynamic = 39322
+FrictionCombineFunction = 3

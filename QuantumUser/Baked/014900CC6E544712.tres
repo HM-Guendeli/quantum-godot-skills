@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3 uid="uid://cyhv3mqwijepn"]
+
+[ext_resource type="Script" uid="uid://40sxkr3dm7yh" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_oeql5"]
+
+[resource]
+script = ExtResource("1_oeql5")
+AssetType = "Quantum.EntityPrototype"
+Guid = 92606145362151186
+Container/Components/count = 2
+Container/Components/0/__type = "Quantum.Prototypes.Transform3DPrototype"
+Container/Components/0/Position/X = 0
+Container/Components/0/Position/Y = 0
+Container/Components/0/Position/Z = 0
+Container/Components/0/Rotation/X = 0
+Container/Components/0/Rotation/Y = 0
+Container/Components/0/Rotation/Z = 0
+Container/Components/1/__type = "Quantum.Prototypes.SpawnPointPrototype"
+Container/Components/1/_empty_prototype_dummy_field_ = 0
+Nested/count = 0
