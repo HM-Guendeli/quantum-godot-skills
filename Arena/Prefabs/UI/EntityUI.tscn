@@ -1,0 +1,225 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/UIAuraIcon.tscn" id="1_UIAuraIcon"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/UIFloatingText.tscn" id="2_UIFloatingText"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/EntityUI.cs" id="3_EntityUI"]
+[ext_resource type="Shader" path="res://Arena/Shaders/UI/UI-World.gdshader" id="4_UI-World"]
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="5_UITheme"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/BarFrame.png" id="6_BarFrame"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISliced.cs" id="7_UISliced"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/CastBarFill.png" id="8_CastBarFill"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIFillBar.cs" id="9_UIFillBar"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/HealthBarFill.png" id="10_HealthBarFill"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_1"]
+size = Vector2(3.6, 2.25)
+center_offset = Vector3(0, 0.975, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("4_UI-World")
+
+[node name="EntityUI" type="Node3D" node_paths=PackedStringArray("Bars", "Health", "HealthText", "CastRow", "CastIcon", "CastFill", "AuraRow", "FloatingRoot", "Quad", "Viewport")]
+script = ExtResource("3_EntityUI")
+Bars = NodePath("Viewport/Canvas/Bars")
+Health = NodePath("Viewport/Canvas/Bars/HealthBar/Fill")
+HealthText = NodePath("Viewport/Canvas/Bars/HealthBar/HealthpointsText")
+CastRow = NodePath("Viewport/Canvas/CastRow")
+CastIcon = NodePath("Viewport/Canvas/CastRow/Icon")
+CastFill = NodePath("Viewport/Canvas/CastRow/Bar/Track/Fill")
+AuraRow = NodePath("Viewport/Canvas/AuraRow")
+AuraIconPrefab = ExtResource("1_UIAuraIcon")
+FloatingRoot = NodePath("Viewport/Canvas/FloatingText")
+FloatingTextPrefab = ExtResource("2_UIFloatingText")
+DamageColor = Color(0.929412, 0.243137, 0.203922, 1)
+HealColor = Color(0.220274, 0.849057, 0.288918, 1)
+DealtColor = Color(0.896226, 0.711608, 0.224057, 1)
+CanceledColor = Color(0.6, 0.6, 0.6, 1)
+DamageBorder = Color(0.32, 0.03, 0.02, 1)
+HealBorder = Color(0.03, 0.25, 0.06, 1)
+DealtBorder = Color(0.36, 0.2, 0.02, 1)
+ReceivedOffset = Vector2(-80, -30)
+Quad = NodePath("Quad")
+Viewport = NodePath("Viewport")
+Height = 2.2
+
+[node name="Quad" type="MeshInstance3D" parent="."]
+top_level = true
+material_override = SubResource("ShaderMaterial_2")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_1")
+
+[node name="Viewport" type="SubViewport" parent="."]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(960, 600)
+size_2d_override = Vector2i(480, 300)
+size_2d_override_stretch = true
+render_target_update_mode = 0
+
+[node name="Canvas" type="Control" parent="Viewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 140
+offset_top = 80
+offset_right = 340
+offset_bottom = 280
+mouse_filter = 2
+theme = ExtResource("5_UITheme")
+
+[node name="CastRow" type="Control" parent="Viewport/Canvas"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -80
+offset_top = -20
+offset_right = 80
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Viewport/Canvas/CastRow"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -10
+offset_right = 20
+offset_bottom = 10
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Bar" type="Control" parent="Viewport/Canvas/CastRow"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -136
+offset_top = -6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Track" type="Control" parent="Viewport/Canvas/CastRow/Bar"]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68
+offset_top = -7.5
+offset_right = 68
+offset_bottom = 7.5
+Texture = ExtResource("6_BarFrame")
+Border = Vector4(20, 20, 20, 20)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Fill" type="Control" parent="Viewport/Canvas/CastRow/Bar/Track"]
+script = ExtResource("9_UIFillBar")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = 3.5
+offset_right = -4
+offset_bottom = -3.5
+Texture = ExtResource("8_CastBarFill")
+Border = Vector4(15, 4, 15, 4)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Bars" type="Control" parent="Viewport/Canvas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -80
+offset_top = -41
+offset_right = 80
+offset_bottom = -24
+mouse_filter = 2
+
+[node name="HealthBar" type="Control" parent="Viewport/Canvas/Bars"]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80
+offset_right = 80
+offset_bottom = 22
+Texture = ExtResource("6_BarFrame")
+Border = Vector4(20, 20, 20, 20)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Fill" type="Control" parent="Viewport/Canvas/Bars/HealthBar"]
+script = ExtResource("9_UIFillBar")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4.5
+offset_top = 4
+offset_right = -4.5
+offset_bottom = -4
+Texture = ExtResource("10_HealthBarFill")
+Border = Vector4(15, 4, 15, 4)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="HealthpointsText" type="Label" parent="Viewport/Canvas/Bars/HealthBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.32, 0.03, 0.02, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.870588, 0.85098, 0.792157, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="AuraRow" type="HBoxContainer" parent="Viewport/Canvas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -130
+offset_top = -116
+offset_right = 130
+offset_bottom = -46
+grow_horizontal = 2
+theme_override_constants/separation = 2
+alignment = 1
+mouse_filter = 2
+
+[node name="FloatingText" type="Control" parent="Viewport/Canvas"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_top = -120
+offset_bottom = -120
+mouse_filter = 2

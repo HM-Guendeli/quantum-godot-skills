@@ -1,0 +1,317 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIControls.cs" id="2_UIControls"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/TooltipFrame.png" id="3_TooltipFrame"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISliced.cs" id="4_UISliced"]
+[ext_resource type="Script" path="res://Common/UIButton.cs" id="5_UIButton"]
+
+
+[node name="UIControls" type="Control" node_paths=PackedStringArray("Keyboard", "Gamepad", "KeyboardClose", "GamepadClose", "Info")]
+script = ExtResource("2_UIControls")
+theme = ExtResource("1_UITheme")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -342
+offset_top = -273
+offset_right = -22
+offset_bottom = -22
+mouse_filter = 2
+Keyboard = NodePath("Keyboard")
+Gamepad = NodePath("Gamepad")
+KeyboardClose = NodePath("Keyboard/Close")
+GamepadClose = NodePath("Gamepad/Close")
+Info = NodePath("Info")
+
+[node name="Keyboard" type="Control" parent="."]
+script = ExtResource("4_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_top = -251
+self_modulate = Color(1, 1, 1, 0.9)
+Texture = ExtResource("3_TooltipFrame")
+Border = Vector4(15, 15, 15, 15)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Keyboard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+offset_left = 16
+offset_top = 12
+offset_right = -16
+offset_bottom = 36
+grow_horizontal = 2
+grow_vertical = 1
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.937255, 0.890196, 1)
+text = "CONTROLS"
+horizontal_alignment = 1
+vertical_alignment = 0
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Keyboard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 16
+offset_top = 43
+offset_right = -16
+offset_bottom = -14
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.913725, 0.87451, 0.780392, 1)
+text = "Move
+Look
+Jump
+Skills
+Stances
+Strafe
+Cancel
+Zoom
+Free Cursor
+Menu"
+horizontal_alignment = 0
+vertical_alignment = 0
+mouse_filter = 2
+
+[node name="Values" type="Label" parent="Keyboard/Body"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.44
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.839216, 0.301961, 1)
+text = "W A S D
+Mouse
+Space
+1 - 9, Left Mouse
+Q, E
+Hold Right Mouse
+Esc
+Mouse Wheel
+Enter
+Esc"
+
+[node name="Close" type="Button" parent="Keyboard" node_paths=PackedStringArray("Target")]
+script = ExtResource("5_UIButton")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -36
+offset_top = 4
+offset_right = -4
+offset_bottom = 36
+NormalColor = Color(1, 1, 1, 1)
+HighlightedColor = Color(1.25, 1.25, 1.25, 1)
+PressedColor = Color(0.8, 0.8, 0.8, 1)
+DisabledColor = Color(0.784314, 0.784314, 0.784314, 0.501961)
+Target = NodePath("Background")
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="Keyboard/Close"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Label" type="Label" parent="Keyboard/Close"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.956863, 0.937255, 0.890196, 1)
+text = "×"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Gamepad" type="Control" parent="."]
+script = ExtResource("4_UISliced")
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_top = -232
+self_modulate = Color(1, 1, 1, 0.9)
+Texture = ExtResource("3_TooltipFrame")
+Border = Vector4(15, 15, 15, 15)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Gamepad"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+offset_left = 16
+offset_top = 12
+offset_right = -16
+offset_bottom = 36
+grow_horizontal = 2
+grow_vertical = 1
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.956863, 0.937255, 0.890196, 1)
+text = "CONTROLS"
+horizontal_alignment = 1
+vertical_alignment = 0
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Gamepad"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 16
+offset_top = 43
+offset_right = -16
+offset_bottom = -14
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.913725, 0.87451, 0.780392, 1)
+text = "Move
+Look
+Jump
+Skills
+Stances
+Strafe
+Cancel
+Zoom
+Menu"
+horizontal_alignment = 0
+vertical_alignment = 0
+mouse_filter = 2
+
+[node name="Values" type="Label" parent="Gamepad/Body"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.44
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.839216, 0.301961, 1)
+text = "Left Stick
+Right Stick
+A
+RT, X, Y, B, LB, RB
+DL, DR
+Hold LT
+Start
+D-Pad Up, Down
+Start"
+
+[node name="Close" type="Button" parent="Gamepad" node_paths=PackedStringArray("Target")]
+script = ExtResource("5_UIButton")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_right = 1
+offset_left = -36
+offset_top = 4
+offset_right = -4
+offset_bottom = 36
+NormalColor = Color(1, 1, 1, 1)
+HighlightedColor = Color(1.25, 1.25, 1.25, 1)
+PressedColor = Color(0.8, 0.8, 0.8, 1)
+DisabledColor = Color(0.784314, 0.784314, 0.784314, 0.501961)
+Target = NodePath("Background")
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="Gamepad/Close"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Label" type="Label" parent="Gamepad/Close"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.956863, 0.937255, 0.890196, 1)
+text = "×"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Info" type="Button" parent="." node_paths=PackedStringArray("Target")]
+script = ExtResource("5_UIButton")
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -40
+offset_top = -40
+NormalColor = Color(1, 1, 1, 1)
+HighlightedColor = Color(1.25, 1.25, 1.25, 1)
+PressedColor = Color(0.8, 0.8, 0.8, 1)
+DisabledColor = Color(0.784314, 0.784314, 0.784314, 0.501961)
+Target = NodePath("Background")
+mouse_filter = 0
+
+[node name="Background" type="Control" parent="Info"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4_UISliced")
+self_modulate = Color(1, 1, 1, 0.9)
+Texture = ExtResource("3_TooltipFrame")
+Border = Vector4(15, 15, 15, 15)
+BorderScale = 0.5
+
+[node name="Label" type="Label" parent="Info"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.839216, 0.301961, 1)
+text = "i"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2

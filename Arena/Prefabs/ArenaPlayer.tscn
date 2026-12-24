@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerAiming.cs" id="3_aiming"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerCamera.cs" id="4_camera"]
 [ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/AimIndicator.tscn" id="5_indicator"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/GameUI.tscn" id="6_ui"]
 
 [node name="ArenaPlayer" type="Node" node_paths=PackedStringArray("PlayerInput", "PlayerAiming", "PlayerCamera")]
 script = ExtResource("1_context")
@@ -29,3 +30,5 @@ near = 0.3
 far = 1000.0
 script = ExtResource("4_camera")
 Context = NodePath("..")
+
+[node name="GameUI" parent="." instance=ExtResource("6_ui")]

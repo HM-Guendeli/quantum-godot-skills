@@ -229,6 +229,42 @@ foreach (var (guid, path) in project.Files) {
     Try(path, () => Write(project.GodotPath(path), VfxScene.Convert(project, path, resources), "effect scene", overwrite: false));
   }
 }
+// The UI. GameUI changes the values of the prefabs in it.
+const string GameUi = "Prefabs/UI/GameUI.prefab";
+const string MenuUi = "Prefabs/UI/MenuUI.prefab";
+
+// The pictures are drawn smaller than they are, so they get mipmaps.
+void CopyUiTexture(string path) {
+  if (!converted.Add(path)) {
+    return;
+  }
+  Copy(path, "UI texture");
+  var target = project.GodotPath(path);
+  Write(target + ".import", "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\n\n[deps]\n\n"
+    + $"source_file=\"{target}\"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=true\nprocess/fix_alpha_border=true\ndetect_3d/compress_to=0\n", "texture import settings", overwrite: false);
+}
+
+void ConvertUi(string path, string outer = null) {
+  Try(path, () => Write(project.GodotPath(path), UiScene.Convert(project, path, CopyUiTexture, outer), "UI scene", overwrite: false));
+}
+
+foreach (var name in new[] { "UISkillSlot", "UISkillSlotStance", "UIAuraIcon", "UIFloatingText", "UITooltip", "EntityUI" }) {
+  ConvertUi($"Prefabs/UI/{name}.prefab");
+}
+foreach (var name in new[] { "UICastBar", "UIPlayerFrame", "UISkillBar", "UISkillPicker", "UIControls" }) {
+  ConvertUi($"Prefabs/UI/{name}.prefab", GameUi);
+}
+ConvertUi(GameUi);
+// The menu is the starter's (Common/GameMenu.tscn); only the choice of the character is Unity's.
+Try(MenuUi, () => Write("res://Arena/Prefabs/UI/MenuCharacters.tscn", UiScene.Convert(project, MenuUi, CopyUiTexture, part: "Avatars"), "UI scene", overwrite: false));
+CopyUiTexture("Textures/UI/SettingMenu.png");
+foreach (var (_, path) in project.Files) {
+  if (path.StartsWith("Examples/", StringComparison.Ordinal) && path.EndsWith("-Icon.png", StringComparison.Ordinal)
+      || path.StartsWith("Textures/Avatars/", StringComparison.Ordinal) && path.EndsWith(".png", StringComparison.Ordinal)) {
+    Try(path, () => CopyUiTexture(path));   // the skills and auras refer to them by path
+  }
+}
+
 // The players' and dummies' scenes, which use it, were made by hand.
 resources.Materials.Add("Materials/VFX/VFX-Overlay-Hit.mat");
 ConvertVfxResources();

@@ -268,6 +268,26 @@ sealed class Level {
       + "RuntimeConfig/DefaultPlayerAvatar = 1420444199255397864\n"
       + "Players/count = 1\nPlayers/0/PlayerAvatar = 1420444199255397864\nPlayers/0/PlayerNickname = \"\"\n");
     scene.Node("Views", "Node", ".", $"script = {scene.External("Script", "res://addons/quantum/Runtime/Views/EntityViewManager.cs")}\n");
+    var zone = scene.External("Script", "res://Arena/Scripts/View/UI/SkillsManagementZone.cs");
+    var font = scene.External("FontFile", "res://Platformer/3rdParty/Starter-Kit-3D-Platformer/fonts/lilita_one_regular.ttf");
+    scene.Raw($"""
+
+      [node name="SkillsManagementZone" type="Node3D" parent="." node_paths=PackedStringArray("Label")]
+      transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+      script = {zone}
+      Label = NodePath("Label")
+
+      [node name="Label" type="Label3D" parent="SkillsManagementZone"]
+      transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+      pixel_size = 0.005
+      billboard = 1
+      modulate = Color(1, 0.84, 0.3, 1)
+      outline_size = 0
+      text = "Skills Management"
+      font = {font}
+      font_size = 80
+
+      """);
     scene.Node("ArenaPlayer", null, ".", "", scene.External("PackedScene", "res://Arena/Prefabs/ArenaPlayer.tscn"));
     var menu = scene.External("PackedScene", "res://Common/GameMenu.tscn");
     scene.Raw($"\n[node name=\"GameMenu\" parent=\".\" node_paths=PackedStringArray(\"Starter\") instance={menu}]\n"
@@ -279,6 +299,37 @@ sealed class Level {
       scene.Node(button, null, "GameMenu/Canvas/Panel/Start",
         $"NormalColor = {Accent}\nHighlightedColor = Color(0.88, 0.44, 0.1, 1)\nPressedColor = Color(0.62, 0.29, 0.03, 1)\n");
     }
+    var characters = scene.External("PackedScene", "res://Arena/Prefabs/UI/MenuCharacters.tscn");
+    var menuIcon = scene.External("Texture2D", "res://Arena/Textures/UI/SettingMenu.png");
+    scene.Raw($"""
+
+      [node name="Characters" parent="GameMenu/Canvas/Panel" instance={characters}]
+      anchor_top = 0.0
+      anchor_bottom = 0.0
+      offset_left = -150.0
+      offset_top = 180.0
+      offset_right = -50.0
+      offset_bottom = 280.0
+
+      [node name="MenuButton" parent="GameMenu/Canvas" node_paths=PackedStringArray("Target")]
+      anchor_left = 1.0
+      anchor_right = 1.0
+      offset_left = -56.0
+      offset_top = 22.0
+      offset_right = -22.0
+      offset_bottom = 56.0
+      Target = NodePath("Icon")
+      HighlightedColor = Color(1.25, 1.25, 1.25, 1)
+      PressedColor = Color(0.8, 0.8, 0.8, 1)
+
+      [node name="Background" parent="GameMenu/Canvas/MenuButton"]
+      visible = false
+
+      [node name="Icon" parent="GameMenu/Canvas/MenuButton"]
+      self_modulate = Color(0.9137255, 0.8745098, 0.78039217, 1)
+      texture = {menuIcon}
+
+      """);
     scene.Editable("GameMenu");
   }
 

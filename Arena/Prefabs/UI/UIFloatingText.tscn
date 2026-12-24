@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIFloatingText.cs" id="2_UIFloatingText"]
+
+
+[node name="UIFloatingText" type="Control" node_paths=PackedStringArray("Text")]
+script = ExtResource("2_UIFloatingText")
+theme = ExtResource("1_UITheme")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -100
+offset_top = -50
+offset_right = 100
+mouse_filter = 2
+Text = NodePath("Text")
+Lifetime = 1.1
+Rise = 80
+Spread = 40
+CancelLifetime = 0.3
+CancelScale = 0.5
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0.32, 0.03, 0.02, 1)
+theme_override_constants/outline_size = 9
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 2
+mouse_filter = 2

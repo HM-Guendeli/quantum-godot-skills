@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/UISkillSlot.tscn" id="2_UISkillSlot"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISkillCategory.cs" id="3_UISkillCategory"]
+[ext_resource type="Resource" path="res://Arena/Examples/01-Basics/01.01-Slash/Slash-Skill.tres" id="4_Slash-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.02-Riposte/Riposte-Skill.tres" id="5_Riposte-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Firebomb-Skill.tres" id="6_Firebomb-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.07-FlameLance/FlameLance-Skill.tres" id="7_FlameLance-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.08-Volley/Volley-Skill.tres" id="8_Volley-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.10-Siphon/Siphon-Skill.tres" id="9_Siphon-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/03-Auras/03.03-Blight/Blight-Skill.tres" id="10_Blight-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/03-Auras/03.06-Contagion/Contagion-Skill.tres" id="11_Contagion-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Fireball-Skill.tres" id="12_Fireball-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/PiercingBolt-Skill.tres" id="13_PiercingBolt-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/VenomDart-Skill.tres" id="14_VenomDart-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Chakram-Skill.tres" id="15_Chakram-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Firestorm-Skill.tres" id="16_Firestorm-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/ToxicCloud-Skill.tres" id="17_ToxicCloud-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/CinderTrail-Skill.tres" id="18_CinderTrail-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/01-Basics/01.02-Mend/Mend-Skill.tres" id="19_Mend-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/01-Basics/01.03-Guard/Guard-Skill.tres" id="20_Guard-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/03-Auras/03.01-IronSkin/IronSkin-Skill.tres" id="21_IronSkin-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/03-Auras/03.04-Cleanse/Cleanse-Skill.tres" id="22_Cleanse-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.03-Dash/Dash-Skill.tres" id="23_Dash-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.04-Blink/Blink-Skill.tres" id="24_Blink-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.05-SecondWind/SecondWind-Skill.tres" id="25_SecondWind-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/BattleTrance-Skill.tres" id="26_BattleTrance-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/03-Auras/03.05-Empower/Empower-Skill.tres" id="27_Empower-Skill"]
+[ext_resource type="Resource" path="res://Arena/Examples/03-Auras/03.02-Rally/Rally-Skill.tres" id="28_Rally-Skill"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISkillPicker.cs" id="29_UISkillPicker"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/MenuFrame.png" id="30_MenuFrame"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISliced.cs" id="31_UISliced"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("3_UISkillCategory")
+Name = "Offensive"
+Skills = [ExtResource("4_Slash-Skill"), ExtResource("5_Riposte-Skill"), ExtResource("6_Firebomb-Skill"), ExtResource("7_FlameLance-Skill"), ExtResource("8_Volley-Skill"), ExtResource("9_Siphon-Skill"), ExtResource("10_Blight-Skill"), ExtResource("11_Contagion-Skill"), ExtResource("12_Fireball-Skill"), ExtResource("13_PiercingBolt-Skill"), ExtResource("14_VenomDart-Skill"), ExtResource("15_Chakram-Skill"), ExtResource("16_Firestorm-Skill"), ExtResource("17_ToxicCloud-Skill"), ExtResource("18_CinderTrail-Skill")]
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("3_UISkillCategory")
+Name = "Defensive"
+Skills = [ExtResource("19_Mend-Skill"), ExtResource("20_Guard-Skill"), ExtResource("21_IronSkin-Skill"), ExtResource("22_Cleanse-Skill")]
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("3_UISkillCategory")
+Name = "Utility"
+Skills = [ExtResource("23_Dash-Skill"), ExtResource("24_Blink-Skill"), ExtResource("25_SecondWind-Skill"), ExtResource("26_BattleTrance-Skill"), ExtResource("27_Empower-Skill"), ExtResource("28_Rally-Skill")]
+
+[node name="UISkillPicker" type="Control" node_paths=PackedStringArray("Panel", "Options", "HeaderTemplate")]
+script = ExtResource("29_UISkillPicker")
+theme = ExtResource("1_UITheme")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+Panel = NodePath("Panel")
+Options = NodePath("Panel/Options")
+HeaderTemplate = NodePath("Panel/Options/HeaderTemplate")
+OptionPrefab = ExtResource("2_UISkillSlot")
+Categories = [SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3")]
+TakenColor = Color(0.16, 0.16, 0.19, 1)
+Rows = 3
+OptionSize = 72
+Spacing = 14
+CategorySpacing = 48
+HeaderHeight = 34
+HeaderGap = 14
+Padding = 90
+PaddingTop = 64
+
+[node name="Blocker" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="Blocker"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Panel" type="Control" parent="."]
+script = ExtResource("31_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400
+offset_top = -240
+offset_right = 400
+offset_bottom = 120
+Texture = ExtResource("30_MenuFrame")
+Border = Vector4(80, 80, 80, 80)
+BorderScale = 0.5
+mouse_filter = 0
+
+[node name="Options" type="Control" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350
+offset_top = -120
+offset_right = 350
+offset_bottom = 120
+mouse_filter = 2
+
+[node name="HeaderTemplate" type="Label" parent="Panel/Options"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100
+offset_top = -18
+offset_right = 100
+offset_bottom = 18
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.26, 1)
+theme_override_constants/outline_size = 5
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.870588, 0.85098, 0.792157, 1)
+text = "Category"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2

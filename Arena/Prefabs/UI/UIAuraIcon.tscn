@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIAuraIcon.cs" id="2_UIAuraIcon"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UITooltipTrigger.cs" id="3_UITooltipTrigger"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/SkillFrameGlow.png" id="4_SkillFrameGlow"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISliced.cs" id="5_UISliced"]
+
+
+[node name="UIAuraIcon" type="Control" node_paths=PackedStringArray("Icon", "Frame", "Remaining", "Stacks", "Tooltip")]
+script = ExtResource("2_UIAuraIcon")
+theme = ExtResource("1_UITheme")
+custom_minimum_size = Vector2(37, 60)
+offset_right = 37
+offset_bottom = 60
+mouse_filter = 0
+Icon = NodePath("Box/Icon")
+Frame = NodePath("Box/Frame")
+Remaining = NodePath("Remaining")
+Stacks = NodePath("Box/Stacks")
+Tooltip = NodePath("Tooltip")
+BuffColor = Color(0.22, 0.85, 0.29, 1)
+DebuffColor = Color(0.93, 0.24, 0.2, 1)
+
+[node name="Tooltip" type="Node" parent="."]
+script = ExtResource("3_UITooltipTrigger")
+Title = ""
+Body = ""
+Footer = ""
+
+[node name="Box" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -26
+offset_right = 26
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Box"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.181818
+anchor_top = 0.193277
+anchor_right = 0.818182
+anchor_bottom = 0.806723
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Frame" type="Control" parent="Box"]
+script = ExtResource("5_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -6.125
+offset_top = -6
+offset_right = 6.125
+offset_bottom = 6
+Texture = ExtResource("4_SkillFrameGlow")
+Border = Vector4(45, 45, 45, 45)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Stacks" type="Label" parent="Box"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -29
+offset_top = -20
+offset_right = -3
+offset_bottom = -2
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 2
+mouse_filter = 2
+
+[node name="Remaining" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -30
+offset_top = -19
+offset_right = 30
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2

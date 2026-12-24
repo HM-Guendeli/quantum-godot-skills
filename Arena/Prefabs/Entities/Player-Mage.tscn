@@ -20,6 +20,8 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAimTarget.cs" id="30_aim"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxHitEffects.cs" id="31_hit"]
 [ext_resource type="Material" path="res://Arena/Materials/VFX/VFX-Overlay-Hit.tres" id="32_flash"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/EntityUI.tscn" id="40_ui"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/Avatars/Mage-Avatar.png" id="41_avatar"]
 
 [sub_resource type="Resource" id="Components"]
 script = ExtResource("3_components")
@@ -59,6 +61,7 @@ BindBehaviour = 0
 Skills = NodePath("../Skills")
 Auras = NodePath("../Auras")
 Model = NodePath("../Model")
+Avatar = ExtResource("41_avatar")
 
 [node name="Prototype" type="Node" parent="."]
 script = ExtResource("2_prototype")
@@ -189,5 +192,8 @@ script = ExtResource("30_aim")
 script = ExtResource("31_hit")
 Model = NodePath("../Model")
 FlashMaterial = ExtResource("32_flash")
+
+[node name="EntityUI" parent="." instance=ExtResource("40_ui")]
+Height = 2.95
 
 [editable path="Model"]

@@ -1,0 +1,264 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
+[ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/UIAuraIcon.tscn" id="2_UIAuraIcon"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIPlayerFrame.cs" id="3_UIPlayerFrame"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/WhiteSquare.png" id="4_WhiteSquare"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/SkillRefresh.png" id="5_SkillRefresh"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/MenuFrame.png" id="6_MenuFrame"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISliced.cs" id="7_UISliced"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/HeaderGem.png" id="8_HeaderGem"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/BarFrame.png" id="9_BarFrame"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/HealthBarFill.png" id="10_HealthBarFill"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIFillBar.cs" id="11_UIFillBar"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/HealthGem.png" id="12_HealthGem"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/EnergyBarFill.png" id="13_EnergyBarFill"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/EnergyGem.png" id="14_EnergyGem"]
+
+
+[node name="UIPlayerFrame" type="Control" node_paths=PackedStringArray("Avatar", "Nickname", "Health", "HealthText", "EnergyRow", "Energy", "EnergyText", "AuraRow")]
+script = ExtResource("3_UIPlayerFrame")
+theme = ExtResource("1_UITheme")
+layout_mode = 1
+anchors_preset = -1
+offset_left = 20
+offset_top = 16
+offset_right = 540
+offset_bottom = 266
+mouse_filter = 2
+Avatar = NodePath("Portrait/Avatar")
+Nickname = NodePath("Nickname")
+Health = NodePath("HealthBar/Fill")
+HealthText = NodePath("HealthBar/Text")
+EnergyRow = NodePath("EnergyBar")
+Energy = NodePath("EnergyBar/Fill")
+EnergyText = NodePath("EnergyBar/Text")
+AuraRow = NodePath("AuraRow")
+AuraIconPrefab = ExtResource("2_UIAuraIcon")
+
+[node name="Portrait" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 35
+offset_top = 50
+offset_right = 135
+offset_bottom = 150
+mouse_filter = 2
+
+[node name="Window" type="TextureRect" parent="Portrait"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08547
+anchor_top = 0.079643
+anchor_right = 0.910645
+anchor_bottom = 0.91453
+self_modulate = Color(0.109804, 0.152941, 0.25098, 1)
+texture = ExtResource("4_WhiteSquare")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="WindowGlow" type="TextureRect" parent="Portrait"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08547
+anchor_top = 0.079643
+anchor_right = 0.910645
+anchor_bottom = 0.91453
+self_modulate = Color(1, 1, 1, 0.35)
+texture = ExtResource("5_SkillRefresh")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Frame" type="Control" parent="Portrait"]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+Texture = ExtResource("6_MenuFrame")
+Border = Vector4(80, 80, 80, 80)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Avatar" type="TextureRect" parent="Portrait"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.162082
+anchor_top = -0.404237
+anchor_right = 1.158197
+anchor_bottom = 0.91453
+offset_left = 2
+offset_top = 2
+offset_right = -2
+offset_bottom = -2
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Gem" type="TextureRect" parent="Portrait"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -25.75
+offset_top = -34.5
+offset_right = 25.75
+offset_bottom = 22.5
+texture = ExtResource("8_HeaderGem")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Nickname" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 180
+offset_top = 25
+offset_right = 480
+offset_bottom = 55
+grow_horizontal = 1
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.26, 1)
+theme_override_constants/outline_size = 5
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="HealthBar" type="Control" parent="."]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+offset_left = 180
+offset_top = 65
+offset_right = 460
+offset_bottom = 97
+Texture = ExtResource("9_BarFrame")
+Border = Vector4(20, 20, 20, 20)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Fill" type="Control" parent="HealthBar"]
+script = ExtResource("11_UIFillBar")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 18
+offset_top = 5
+offset_right = -5
+offset_bottom = -5
+Texture = ExtResource("10_HealthBarFill")
+Border = Vector4(15, 4, 15, 4)
+BorderScale = 0.296296
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="HealthBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 18
+offset_top = -2
+offset_bottom = -2
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.32, 0.03, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Gem" type="TextureRect" parent="HealthBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -20
+offset_top = -20
+offset_right = 20
+offset_bottom = 20
+texture = ExtResource("12_HealthGem")
+expand_mode = 1
+mouse_filter = 0
+
+[node name="EnergyBar" type="Control" parent="."]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+offset_left = 180
+offset_top = 110
+offset_right = 460
+offset_bottom = 142
+Texture = ExtResource("9_BarFrame")
+Border = Vector4(20, 20, 20, 20)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Fill" type="Control" parent="EnergyBar"]
+script = ExtResource("11_UIFillBar")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 18
+offset_top = 5
+offset_right = -5.000003
+offset_bottom = -5
+Texture = ExtResource("13_EnergyBarFill")
+Border = Vector4(15, 4, 15, 4)
+BorderScale = 0.296296
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="EnergyBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 18
+offset_top = -2
+offset_bottom = -2
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.32, 0.22, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Gem" type="TextureRect" parent="EnergyBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -20
+offset_top = -20
+offset_right = 20
+offset_bottom = 20
+texture = ExtResource("14_EnergyGem")
+expand_mode = 1
+mouse_filter = 0
+
+[node name="AuraRow" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 165
+offset_top = 160
+offset_right = 465
+offset_bottom = 240
+grow_horizontal = 1
+theme_override_constants/separation = 4
+mouse_filter = 2

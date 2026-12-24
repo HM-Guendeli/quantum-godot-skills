@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UITooltip.cs" id="1_UITooltip"]
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="2_UITheme"]
+[ext_resource type="Script" path="res://Common/UICanvas.cs" id="3_UICanvas"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/TooltipFrame.png" id="4_TooltipFrame"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISliced.cs" id="5_UISliced"]
+
+
+[node name="UITooltip" type="CanvasLayer" node_paths=PackedStringArray("Panel", "Title", "Body", "Footer")]
+layer = 100
+script = ExtResource("1_UITooltip")
+Panel = NodePath("Canvas/Panel")
+Title = NodePath("Canvas/Panel/Title")
+Body = NodePath("Canvas/Panel/Body")
+Footer = NodePath("Canvas/Panel/Footer")
+PaddingLeft = 14
+PaddingRight = 14
+PaddingTop = 10
+PaddingBottom = 12
+Spacing = 5
+Offset = Vector2(9, 7)
+Margin = 12
+FadeSpeed = 12
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("2_UITheme")
+script = ExtResource("3_UICanvas")
+
+[node name="Panel" type="Control" parent="Canvas"]
+script = ExtResource("5_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150
+offset_top = -96.399994
+offset_right = 150
+Texture = ExtResource("4_TooltipFrame")
+Border = Vector4(15, 15, 15, 15)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Canvas/Panel"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 14
+offset_top = 10
+offset_right = 286
+offset_bottom = 35.199997
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.956863, 0.937255, 0.890196, 1)
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Canvas/Panel"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 14
+offset_top = 40.199997
+offset_right = 286
+offset_bottom = 61.199997
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.913725, 0.87451, 0.780392, 1)
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Footer" type="Label" parent="Canvas/Panel"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 14
+offset_top = 66.199997
+offset_right = 286
+offset_bottom = 84.399994
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.721569, 0.752941, 0.807843, 1)
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+autowrap_mode = 3
+mouse_filter = 2

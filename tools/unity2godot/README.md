@@ -18,6 +18,7 @@ was converted. Files go to `res://Arena/`, in the same folders as in Unity.
 | `Scenes/Arena.unity` | `Scenes/Arena.tscn`: same names, parents and transforms, plus the session, menu and sky (class `Level`) |
 | the dungeon prefabs in that scene | scenes with the FBX, its material and a `StaticBody3D` for the Quantum colliders |
 | effect prefabs (`*-VFX*.prefab`) | scenes; particle systems become `VfxParticles` nodes (class `VfxScene`) |
+| UI prefabs, `Textures/UI`, icons, avatars | scenes and textures in the same folders (class `UiScene`); of `MenuUI` only the characters |
 | effect materials, `.anim` clips, `Models/VFX/*.asset` | `ShaderMaterial` `.tres`, `Animation` `.tres` with bezier tracks, `.obj` |
 | textures of the effects | copies, with import settings |
 | `ArenaMap.asset` and `_mesh` | not converted: the level bakes them. Read for the collision meshes, which the scene does not contain |

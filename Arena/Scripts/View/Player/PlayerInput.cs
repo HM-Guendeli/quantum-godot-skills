@@ -35,9 +35,13 @@ public unsafe partial class PlayerInput : Node {
   /// <summary>The largest mouse motion of one frame, in pixels.</summary>
   [Export] public float MaxLookDelta = 200;
 
+  /// <summary>Degrees per pixel of a finger's motion (x: yaw, y: pitch).</summary>
+  [Export] public Vector2 TouchSensitivity = new(0.2f, 0.25f);
+
   Quantum.Input _input;
   Vector2 _lookRotation;
   Vector2 _mouseMotion;
+  Vector2 _touchLook;
   float _wheel;
   ulong _lastFrame = ulong.MaxValue;
   bool _resetInput;
@@ -45,6 +49,7 @@ public unsafe partial class PlayerInput : Node {
   int _pendingSkill = -1;
   int _requestedSkill = -1;
   int _requestedStance = -1;
+  readonly string[] _stanceKeys = new string[ArenaActions.Stances.Length];
   GameMenu _menu;
   IDisposable _pollSubscription;
 
@@ -53,6 +58,13 @@ public unsafe partial class PlayerInput : Node {
 
   /// <summary>Whether the last input came from a gamepad.</summary>
   public bool IsGamepad { get; private set; }
+
+  /// <summary>Whether the player uses a touch screen.</summary>
+  public bool IsTouch { get; internal set; } = OS.HasFeature("mobile") && DisplayServer.IsTouchscreenAvailable();
+
+  /// <summary>The stick of the <see cref="UITouchControls"/>: x to the right, y forward.</summary>
+  public Vector2 TouchMove { get; set; }
+  public bool TouchJump { get; set; }
 
   /// <summary>Whether a menu takes the input.</summary>
   public bool IsBlocked => _menu is { IsOpen: true };
@@ -85,6 +97,20 @@ public unsafe partial class PlayerInput : Node {
     // Escape cancels what the player is doing before it opens the menu.
     if (@event is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Key.Escape } && !IsBlocked && TryCancel()) {
       GetViewport().SetInputAsHandled();
+    } else if (@event is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Key.Enter or Key.KpEnter } && !IsBlocked) {
+      ToggleMouse();
+      GetViewport().SetInputAsHandled();
+    } else if (@event is InputEventJoypadButton { Pressed: true, ButtonIndex: JoyButton.Start } && (IsBlocked || !TryCancel())) {
+      _menu?.TogglePanelVisibility();
+      GetViewport().SetInputAsHandled();
+    }
+  }
+
+  /// <summary>Frees the mouse for the skill bar and its tooltips, or gives it back to the camera.</summary>
+  void ToggleMouse() {
+    if (Context.PlayerAiming is not { IsAiming: true }) {
+      Godot.Input.MouseMode = Godot.Input.MouseMode == Godot.Input.MouseModeEnum.Captured
+        ? Godot.Input.MouseModeEnum.Visible : Godot.Input.MouseModeEnum.Captured;
     }
   }
 
@@ -130,6 +156,50 @@ public unsafe partial class PlayerInput : Node {
 
   public bool IsSkillPressed(int slot) => !IsBlocked && slot >= 0 && slot < ArenaActions.SkillCount && IsPressed(ArenaActions.Skills[slot]);
 
+  /// <summary>Turns the camera by the motion of a finger in pixels.</summary>
+  public void AddLookDelta(Vector2 delta) => _touchLook += delta;
+
+  /// <summary>The key of a slot of the skill bar, or an empty text.</summary>
+  public string GetSkillLabel(int slot) =>
+    IsTouch || slot >= ArenaActions.SkillCount ? "" : IsGamepad ? ButtonLabel(ArenaActions.Skills[slot]) : $"{(slot + 1) % 10}";
+
+  /// <summary>The key of a stance, or an empty text.</summary>
+  public string GetStanceLabel(int stance) =>
+    IsTouch || stance >= ArenaActions.Stances.Length ? "" : IsGamepad ? ButtonLabel(ArenaActions.Stances[stance]) : _stanceKeys[stance] ??= KeyLabel(ArenaActions.Stances[stance]);
+
+  /// <summary>The key on the player's own keyboard.</summary>
+  static string KeyLabel(StringName action) {
+    foreach (var @event in InputMap.ActionGetEvents(action)) {
+      if (@event is InputEventKey key) {
+        var label = DisplayServer.GetName() == "headless" ? Key.None : DisplayServer.KeyboardGetLabelFromPhysical(key.PhysicalKeycode);
+        return OS.GetKeycodeString(label == Key.None ? key.PhysicalKeycode : label);
+      }
+    }
+    return "";
+  }
+
+  static string ButtonLabel(StringName action) {
+    foreach (var @event in InputMap.ActionGetEvents(action)) {
+      switch (@event) {
+        case InputEventJoypadMotion { Axis: JoyAxis.TriggerRight }:
+          return "RT";
+        case InputEventJoypadMotion { Axis: JoyAxis.TriggerLeft }:
+          return "LT";
+        case InputEventJoypadButton button:
+          return button.ButtonIndex switch {
+            JoyButton.LeftShoulder => "LB",
+            JoyButton.RightShoulder => "RB",
+            JoyButton.DpadLeft => "DL",
+            JoyButton.DpadRight => "DR",
+            JoyButton.DpadUp => "DU",
+            JoyButton.DpadDown => "DD",
+            _ => button.ButtonIndex.ToString(),
+          };
+      }
+    }
+    return "";
+  }
+
   /// <summary>The zoom since the last call in meters, positive towards the character.</summary>
   public float ReadZoom(float deltaTime) {
     var zoom = _wheel;
@@ -165,9 +235,10 @@ public unsafe partial class PlayerInput : Node {
     }
 
     UpdateLook((float)GetProcessDeltaTime());
-    var move = Godot.Input.GetVector(ArenaActions.MoveLeft, ArenaActions.MoveRight, ArenaActions.MoveBack, ArenaActions.MoveForward);
+    var move = Godot.Input.GetVector(ArenaActions.MoveLeft, ArenaActions.MoveRight, ArenaActions.MoveBack, ArenaActions.MoveForward) + TouchMove;
+    move = move.LimitLength();
     _input.MoveDirection = new FPVector2(FP.FromFloat_UNSAFE(-move.X), FP.FromFloat_UNSAFE(move.Y));
-    _input.Jump |= IsPressed(ArenaActions.Jump);
+    _input.Jump |= IsPressed(ArenaActions.Jump) || TouchJump;
     _input.Strafe = IsPressed(ArenaActions.Strafe);
 
     if (Context.PlayerAiming is { IsAiming: true }) {
@@ -197,6 +268,8 @@ public unsafe partial class PlayerInput : Node {
     var look = _lookRotation + new Vector2(mouse.Y * LookSensitivity.Y, -mouse.X * LookSensitivity.X);
     var stick = Godot.Input.GetVector(ArenaActions.LookLeft, ArenaActions.LookRight, ArenaActions.LookUp, ArenaActions.LookDown);
     look += new Vector2(stick.Y * StickSensitivity.X, -stick.X * StickSensitivity.Y) * deltaTime;
+    look += new Vector2(_touchLook.Y * TouchSensitivity.Y, -_touchLook.X * TouchSensitivity.X);
+    _touchLook = default;
     var maxPitch = ArenaMovement.MaxPitch.AsFloat;
     _lookRotation = new Vector2(Mathf.Clamp(look.X, -maxPitch, maxPitch), Mathf.Wrap(look.Y, -180, 180));
   }
@@ -213,12 +286,12 @@ public unsafe partial class PlayerInput : Node {
 
   bool IsJustPressed(StringName action) => Godot.Input.IsActionJustPressed(action) && IsMouseAllowed(action);
 
-  /// <summary>A click on the UI is not an attack.</summary>
+  /// <summary>A click on the UI is not an attack, nor is a touch (which is a mouse button, too).</summary>
   bool IsMouseAllowed(StringName action) {
     return action != ArenaActions.Skills[0] && action != ArenaActions.Strafe
       || Godot.Input.MouseMode == Godot.Input.MouseModeEnum.Captured
       || !Godot.Input.IsMouseButtonPressed(MouseButton.Left) && !Godot.Input.IsMouseButtonPressed(MouseButton.Right)
-      || GetViewport().GuiGetHoveredControl() == null;
+      || !IsTouch && GetViewport().GuiGetHoveredControl() == null;
   }
 
   void PollInput(CallbackPollInput callback) {

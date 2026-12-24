@@ -1,0 +1,241 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/MenuCharacters.cs" id="2_MenuCharacters"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/MenuCharacter.cs" id="3_MenuCharacter"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UITooltipTrigger.cs" id="4_UITooltipTrigger"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/MenuFrameGlow.png" id="5_MenuFrameGlow"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISliced.cs" id="6_UISliced"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/WhiteSquare.png" id="7_WhiteSquare"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/MenuFrame.png" id="8_MenuFrame"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/Avatars/Mage-Avatar.png" id="9_Mage-Avatar"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/HeaderGem.png" id="10_HeaderGem"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/Avatars/Skeleton-Avatar.png" id="11_Skeleton-Avatar"]
+
+
+[node name="Avatars" type="Control"]
+script = ExtResource("2_MenuCharacters")
+theme = ExtResource("1_UITheme")
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50
+offset_top = -50
+offset_right = 150
+offset_bottom = 50
+mouse_filter = 2
+
+[node name="Mage" type="Button" parent="." node_paths=PackedStringArray("Target", "Avatar", "Glow")]
+script = ExtResource("3_MenuCharacter")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.254747
+anchor_top = 0.25028
+anchor_right = 0.254747
+anchor_bottom = 0.25028
+offset_left = -58
+offset_top = -108
+offset_right = 58
+offset_bottom = 8
+NormalColor = Color(1, 1, 1, 1)
+HighlightedColor = Color(1.2, 1.2, 1.2, 1)
+PressedColor = Color(0.85, 0.85, 0.85, 1)
+DisabledColor = Color(0.784314, 0.784314, 0.784314, 0.501961)
+Target = NodePath("Portrait/Frame")
+mouse_filter = 0
+Avatar = NodePath("Portrait/Avatar")
+Glow = NodePath("Portrait/Glow")
+DimColor = Color(0.55, 0.55, 0.6, 1)
+PulseSpeed = 2.5
+Prototype = 1420444199255397864
+
+[node name="Tooltip" type="Node" parent="Mage"]
+script = ExtResource("4_UITooltipTrigger")
+Title = "Mage"
+Body = "A battle mage with a violet hat and a well-worn staff."
+Footer = "Skills: Slash, Mend, Guard"
+
+[node name="Portrait" type="Control" parent="Mage"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+
+[node name="Glow" type="Control" parent="Mage/Portrait"]
+script = ExtResource("6_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -12
+offset_top = -12
+offset_right = 12
+offset_bottom = 12
+Texture = ExtResource("5_MenuFrameGlow")
+Border = Vector4(75, 75, 75, 75)
+BorderScale = 0.5
+visible = false
+mouse_filter = 2
+
+[node name="Window" type="TextureRect" parent="Mage/Portrait"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.091973
+anchor_top = 0.085702
+anchor_right = 0.903846
+anchor_bottom = 0.908027
+self_modulate = Color(0.11, 0.153, 0.25, 1)
+texture = ExtResource("7_WhiteSquare")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Frame" type="Control" parent="Mage/Portrait"]
+script = ExtResource("6_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+Texture = ExtResource("8_MenuFrame")
+Border = Vector4(80, 80, 80, 80)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Avatar" type="TextureRect" parent="Mage/Portrait"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.151589
+anchor_top = -0.390896
+anchor_right = 1.147408
+anchor_bottom = 0.908027
+offset_left = 2
+offset_top = 2
+offset_right = -2
+offset_bottom = -2
+texture = ExtResource("9_Mage-Avatar")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Gem" type="TextureRect" parent="Mage/Portrait"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -14.5
+offset_top = -24.200001
+offset_right = 14.5
+offset_bottom = 7.8
+texture = ExtResource("10_HeaderGem")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Skeleton" type="Button" parent="." node_paths=PackedStringArray("Target", "Avatar", "Glow")]
+script = ExtResource("3_MenuCharacter")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.254747
+anchor_top = 0.680649
+anchor_right = 0.254747
+anchor_bottom = 0.680649
+offset_left = -58
+offset_top = -8
+offset_right = 58
+offset_bottom = 108
+NormalColor = Color(1, 1, 1, 1)
+HighlightedColor = Color(1.2, 1.2, 1.2, 1)
+PressedColor = Color(0.85, 0.85, 0.85, 1)
+DisabledColor = Color(0.784314, 0.784314, 0.784314, 0.501961)
+Target = NodePath("Portrait/Frame")
+mouse_filter = 0
+Avatar = NodePath("Portrait/Avatar")
+Glow = NodePath("Portrait/Glow")
+DimColor = Color(0.55, 0.55, 0.6, 1)
+PulseSpeed = 2.5
+Prototype = 1315509130818126017
+
+[node name="Tooltip" type="Node" parent="Skeleton"]
+script = ExtResource("4_UITooltipTrigger")
+Title = "Skeleton"
+Body = "An undead mage who never quite stayed buried."
+Footer = "Skills: Slash, Mend, Guard"
+
+[node name="Portrait" type="Control" parent="Skeleton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+
+[node name="Glow" type="Control" parent="Skeleton/Portrait"]
+script = ExtResource("6_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -12
+offset_top = -12
+offset_right = 12
+offset_bottom = 12
+Texture = ExtResource("5_MenuFrameGlow")
+Border = Vector4(75, 75, 75, 75)
+BorderScale = 0.5
+visible = false
+mouse_filter = 2
+
+[node name="Window" type="TextureRect" parent="Skeleton/Portrait"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.091973
+anchor_top = 0.085702
+anchor_right = 0.903846
+anchor_bottom = 0.908027
+self_modulate = Color(0.11, 0.153, 0.25, 1)
+texture = ExtResource("7_WhiteSquare")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Frame" type="Control" parent="Skeleton/Portrait"]
+script = ExtResource("6_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+Texture = ExtResource("8_MenuFrame")
+Border = Vector4(80, 80, 80, 80)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Avatar" type="TextureRect" parent="Skeleton/Portrait"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.151589
+anchor_top = -0.390896
+anchor_right = 1.147408
+anchor_bottom = 0.908027
+offset_left = 2
+offset_top = 2
+offset_right = -2
+offset_bottom = -2
+texture = ExtResource("11_Skeleton-Avatar")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Gem" type="TextureRect" parent="Skeleton/Portrait"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -14.5
+offset_top = -24.200001
+offset_right = 14.5
+offset_bottom = 7.8
+texture = ExtResource("10_HeaderGem")
+expand_mode = 1
+mouse_filter = 2

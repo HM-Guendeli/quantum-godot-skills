@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISkillSlot.cs" id="2_UISkillSlot"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UITooltipTrigger.cs" id="3_UITooltipTrigger"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIRadialFill.cs" id="4_UIRadialFill"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/SkillRecharge.png" id="5_SkillRecharge"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/SkillRefresh.png" id="6_SkillRefresh"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISliced.cs" id="7_UISliced"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/SkillFrame.png" id="8_SkillFrame"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/SkillFrameGlow.png" id="9_SkillFrameGlow"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/SkillKey.png" id="10_SkillKey"]
+[ext_resource type="Texture2D" path="res://Arena/Textures/UI/SkillTime.png" id="11_SkillTime"]
+
+
+[node name="UISkillSlot" type="Control" node_paths=PackedStringArray("Icon", "Cooldown", "CooldownText", "RechargeEdge", "ChargesBadge", "Charges", "Key", "KeyBadge", "Tooltip", "Highlight", "Pulse", "Ready", "Dim", "FlashFrame")]
+script = ExtResource("2_UISkillSlot")
+theme = ExtResource("1_UITheme")
+custom_minimum_size = Vector2(92, 92)
+offset_right = 92
+offset_bottom = 92
+mouse_filter = 0
+Icon = NodePath("Opening/Icon")
+Cooldown = NodePath("Opening/Cooldown")
+CooldownText = NodePath("Opening/CooldownText")
+RechargeEdge = NodePath("Opening/RechargeMask/RechargeEdge")
+ChargesBadge = NodePath("ChargesBadge")
+Charges = NodePath("ChargesBadge/Charges")
+Key = NodePath("KeyBadge/Key")
+KeyBadge = NodePath("KeyBadge")
+Tooltip = NodePath("Tooltip")
+Highlight = NodePath("Highlight")
+Pulse = NodePath("Pulse")
+Ready = NodePath("Ready")
+Dim = NodePath("Opening/GlobalCooldown")
+FlashFrame = NodePath("FlashFrame")
+FlashDuration = 0.35
+ReadyDuration = 0.6
+PulseSpeed = 5
+PulseAlpha = 0.8
+FlashAlpha = 0.75
+EditPulseSpeed = 7
+EditPulseMin = 0.1
+UnavailableColor = Color(0.4, 0.4, 0.45, 1)
+
+[node name="Tooltip" type="Node" parent="."]
+script = ExtResource("3_UITooltipTrigger")
+Title = ""
+Body = ""
+Footer = ""
+
+[node name="Opening" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.073758
+anchor_top = 0.071817
+anchor_right = 0.924301
+anchor_bottom = 0.926242
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Opening"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -2
+offset_top = -2
+offset_right = 2
+offset_bottom = 2
+expand_mode = 1
+mouse_filter = 2
+
+[node name="GlobalCooldown" type="Control" parent="Opening"]
+script = ExtResource("4_UIRadialFill")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+self_modulate = Color(0, 0, 0, 0.38)
+visible = false
+mouse_filter = 2
+
+[node name="Cooldown" type="Control" parent="Opening"]
+script = ExtResource("4_UIRadialFill")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+self_modulate = Color(0, 0, 0, 0.82)
+visible = false
+mouse_filter = 2
+
+[node name="RechargeMask" type="Control" parent="Opening"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+clip_contents = true
+mouse_filter = 2
+
+[node name="RechargeEdge" type="TextureRect" parent="Opening/RechargeMask"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5
+offset_top = -60
+offset_right = 5
+pivot_offset = Vector2(5, 60)
+self_modulate = Color(1, 0.86, 0.45, 1)
+texture = ExtResource("5_SkillRecharge")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="CooldownText" type="Label" parent="Opening"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Ready" type="Control" parent="."]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -6
+offset_top = -6
+offset_right = 6
+offset_bottom = 6
+self_modulate = Color(1, 1, 1, 0)
+Texture = ExtResource("6_SkillRefresh")
+Border = Vector4(50, 50, 50, 50)
+BorderScale = 0.384615
+mouse_filter = 2
+
+[node name="Frame" type="Control" parent="."]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+Texture = ExtResource("8_SkillFrame")
+Border = Vector4(30, 30, 30, 30)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="Pulse" type="Control" parent="."]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -15
+offset_top = -15
+offset_right = 15
+offset_bottom = 15
+self_modulate = Color(0.194509, 0.731197, 0.877358, 1)
+Texture = ExtResource("9_SkillFrameGlow")
+Border = Vector4(45, 45, 45, 45)
+BorderScale = 0.5
+visible = false
+mouse_filter = 2
+
+[node name="Highlight" type="Control" parent="."]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -15
+offset_top = -15
+offset_right = 15
+offset_bottom = 15
+self_modulate = Color(1, 0.809825, 0, 0.9)
+Texture = ExtResource("9_SkillFrameGlow")
+Border = Vector4(45, 45, 45, 45)
+BorderScale = 0.5
+visible = false
+mouse_filter = 2
+
+[node name="FlashFrame" type="Control" parent="."]
+script = ExtResource("7_UISliced")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -15
+offset_top = -15
+offset_right = 15
+offset_bottom = 15
+self_modulate = Color(0.90566, 0.25669, 0.158063, 0)
+Texture = ExtResource("9_SkillFrameGlow")
+Border = Vector4(45, 45, 45, 45)
+BorderScale = 0.5
+mouse_filter = 2
+
+[node name="KeyBadge" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = -24
+offset_top = -24
+offset_right = 28
+offset_bottom = 28
+texture = ExtResource("10_SkillKey")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Key" type="Label" parent="KeyBadge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.913725, 0.87451, 0.780392, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ChargesBadge" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -21
+offset_top = -21
+offset_right = 17
+offset_bottom = 17
+texture = ExtResource("11_SkillTime")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Charges" type="Label" parent="ChargesBadge"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1
+anchor_bottom = 1
+offset_top = 3
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.913725, 0.87451, 0.780392, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2

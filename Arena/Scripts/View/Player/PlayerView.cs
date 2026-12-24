@@ -16,6 +16,9 @@ public partial class PlayerView : QuantumEntityView {
   /// <summary>The character's model. The camera fades its meshes when it gets close.</summary>
   [Export] public Node3D Model;
 
+  /// <summary>The portrait in the HUD.</summary>
+  [Export] public Texture2D Avatar;
+
   ViewContext _context;
 
   /// <summary>The node that the entity moves.</summary>
