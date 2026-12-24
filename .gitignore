@@ -29,3 +29,7 @@ Arena/.DS_Store
 # Build output of the simulation and its tests
 /Quantum.Dotnet/**/bin/
 /Quantum.Dotnet/**/obj/
+/Quantum.Dotnet/**/TestResult.xml
+
+# Rider settings
+.idea/

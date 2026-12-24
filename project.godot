@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Quantum Starter"
+config/name="Quantum Skills"
 run/main_scene="res://MainMenu/MainMenu.tscn"
 config/features=PackedStringArray("4.8", "C#")
 
@@ -20,7 +20,7 @@ QuantumRuntime="*res://addons/quantum/Runtime/QuantumRuntime.cs"
 
 [dotnet]
 
-project/assembly_name="QuantumStarter"
+project/assembly_name="QuantumSkills"
 
 [editor_plugins]
 

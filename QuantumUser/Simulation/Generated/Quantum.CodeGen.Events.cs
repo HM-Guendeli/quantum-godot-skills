@@ -259,155 +259,6 @@ namespace Quantum {
       }
     }
   }
-  public unsafe partial class EventResetLookRotation : EventBase {
-    public PlayerRef LocalPlayer;
-    public FPVector2 Look;
-    protected EventResetLookRotation(Int32 id, EventFlags flags) : 
-        base(id, flags) {
-    }
-    public EventResetLookRotation() : 
-        base(ID, EventFlags.Server|EventFlags.Client) {
-    }
-    public new QuantumGame Game {
-      get {
-        return (QuantumGame)base.Game;
-      }
-      set {
-        base.Game = value;
-      }
-    }
-    public new static Int32 ID {
-      get {
-        return Statics.EventRegistry.IdEventResetLookRotation;
-      }
-    }
-    public override Int32 GetHashCode() {
-      unchecked {
-        var hash = 808952477;
-        hash = hash * 31 + LocalPlayer.GetHashCode();
-        hash = hash * 31 + Look.GetHashCode();
-        return hash;
-      }
-    }
-  }
-  public unsafe partial class EventJumped : EventBase {
-    public EntityRef Entity;
-    protected EventJumped(Int32 id, EventFlags flags) : 
-        base(id, flags) {
-    }
-    public EventJumped() : 
-        base(ID, EventFlags.Server|EventFlags.Client) {
-    }
-    public new QuantumGame Game {
-      get {
-        return (QuantumGame)base.Game;
-      }
-      set {
-        base.Game = value;
-      }
-    }
-    public new static Int32 ID {
-      get {
-        return Statics.EventRegistry.IdEventJumped;
-      }
-    }
-    public override Int32 GetHashCode() {
-      unchecked {
-        var hash = 87157876;
-        hash = hash * 31 + Entity.GetHashCode();
-        return hash;
-      }
-    }
-  }
-  public unsafe partial class EventLanded : EventBase {
-    public EntityRef Entity;
-    protected EventLanded(Int32 id, EventFlags flags) : 
-        base(id, flags) {
-    }
-    public EventLanded() : 
-        base(ID, EventFlags.Server|EventFlags.Client) {
-    }
-    public new QuantumGame Game {
-      get {
-        return (QuantumGame)base.Game;
-      }
-      set {
-        base.Game = value;
-      }
-    }
-    public new static Int32 ID {
-      get {
-        return Statics.EventRegistry.IdEventLanded;
-      }
-    }
-    public override Int32 GetHashCode() {
-      unchecked {
-        var hash = 21607021;
-        hash = hash * 31 + Entity.GetHashCode();
-        return hash;
-      }
-    }
-  }
-  public unsafe partial class EventCoinCollected : EventBase {
-    public EntityRef Entity;
-    public EntityRef Collector;
-    protected EventCoinCollected(Int32 id, EventFlags flags) : 
-        base(id, flags) {
-    }
-    public EventCoinCollected() : 
-        base(ID, EventFlags.Server|EventFlags.Client) {
-    }
-    public new QuantumGame Game {
-      get {
-        return (QuantumGame)base.Game;
-      }
-      set {
-        base.Game = value;
-      }
-    }
-    public new static Int32 ID {
-      get {
-        return Statics.EventRegistry.IdEventCoinCollected;
-      }
-    }
-    public override Int32 GetHashCode() {
-      unchecked {
-        var hash = 1608359311;
-        hash = hash * 31 + Entity.GetHashCode();
-        hash = hash * 31 + Collector.GetHashCode();
-        return hash;
-      }
-    }
-  }
-  public unsafe partial class EventPlatformFell : EventBase {
-    public EntityRef Entity;
-    protected EventPlatformFell(Int32 id, EventFlags flags) : 
-        base(id, flags) {
-    }
-    public EventPlatformFell() : 
-        base(ID, EventFlags.Server|EventFlags.Client) {
-    }
-    public new QuantumGame Game {
-      get {
-        return (QuantumGame)base.Game;
-      }
-      set {
-        base.Game = value;
-      }
-    }
-    public new static Int32 ID {
-      get {
-        return Statics.EventRegistry.IdEventPlatformFell;
-      }
-    }
-    public override Int32 GetHashCode() {
-      unchecked {
-        var hash = 2109232251;
-        hash = hash * 31 + Entity.GetHashCode();
-        return hash;
-      }
-    }
-  }
   public unsafe partial class EventSkillEvent : EventBase {
     public SkillRef Skill;
     public SkillConfig Config;
@@ -654,39 +505,6 @@ namespace Quantum {
         _f.AddEvent(ev);
         return ev;
       }
-      public EventResetLookRotation ResetLookRotation(PlayerRef LocalPlayer, FPVector2 Look) {
-        if (_f.Context.IsLocalPlayer(LocalPlayer) == false) return null;
-        var ev = _f.Context.AcquireEvent<EventResetLookRotation>(EventResetLookRotation.ID);
-        ev.LocalPlayer = LocalPlayer;
-        ev.Look = Look;
-        _f.AddEvent(ev);
-        return ev;
-      }
-      public EventJumped Jumped(EntityRef Entity) {
-        var ev = _f.Context.AcquireEvent<EventJumped>(EventJumped.ID);
-        ev.Entity = Entity;
-        _f.AddEvent(ev);
-        return ev;
-      }
-      public EventLanded Landed(EntityRef Entity) {
-        var ev = _f.Context.AcquireEvent<EventLanded>(EventLanded.ID);
-        ev.Entity = Entity;
-        _f.AddEvent(ev);
-        return ev;
-      }
-      public EventCoinCollected CoinCollected(EntityRef Entity, EntityRef Collector) {
-        var ev = _f.Context.AcquireEvent<EventCoinCollected>(EventCoinCollected.ID);
-        ev.Entity = Entity;
-        ev.Collector = Collector;
-        _f.AddEvent(ev);
-        return ev;
-      }
-      public EventPlatformFell PlatformFell(EntityRef Entity) {
-        var ev = _f.Context.AcquireEvent<EventPlatformFell>(EventPlatformFell.ID);
-        ev.Entity = Entity;
-        _f.AddEvent(ev);
-        return ev;
-      }
       public EventSkillEvent SkillEvent(SkillRef Skill, SkillConfig Config) {
         var ev = _f.Context.AcquireEvent<EventSkillEvent>(EventSkillEvent.ID);
         ev.Skill = Skill;
@@ -757,11 +575,6 @@ namespace Quantum {
       public Int32 IdEventAuraAdded;
       public Int32 IdEventAuraRemoved;
       public Int32 IdEventAuraRefreshed;
-      public Int32 IdEventResetLookRotation;
-      public Int32 IdEventJumped;
-      public Int32 IdEventLanded;
-      public Int32 IdEventCoinCollected;
-      public Int32 IdEventPlatformFell;
       public Int32 IdEventSkillEvent;
       public Int32 IdEventSkillTriggered;
       public Int32 IdEventSkillActivated;
@@ -783,11 +596,6 @@ namespace Quantum {
         registry.Register<EventAuraAdded>(id => registry.IdEventAuraAdded = id);
         registry.Register<EventAuraRemoved>(id => registry.IdEventAuraRemoved = id);
         registry.Register<EventAuraRefreshed>(id => registry.IdEventAuraRefreshed = id);
-        registry.Register<EventResetLookRotation>(id => registry.IdEventResetLookRotation = id);
-        registry.Register<EventJumped>(id => registry.IdEventJumped = id);
-        registry.Register<EventLanded>(id => registry.IdEventLanded = id);
-        registry.Register<EventCoinCollected>(id => registry.IdEventCoinCollected = id);
-        registry.Register<EventPlatformFell>(id => registry.IdEventPlatformFell = id);
         registry.Register<EventSkillEvent>(id => registry.IdEventSkillEvent = id);
         registry.Register<EventSkillTriggered>(id => registry.IdEventSkillTriggered = id);
         registry.Register<EventSkillActivated>(id => registry.IdEventSkillActivated = id);

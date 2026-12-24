@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuantumStarter", "QuantumStarter.csproj", "{8E2D4B61-5C3A-4F7E-A1D9-6B0C2E8F4A75}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuantumSkills", "QuantumSkills.csproj", "{8E2D4B61-5C3A-4F7E-A1D9-6B0C2E8F4A75}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quantum.Simulation.Dotnet", "Quantum.Dotnet\Quantum.Simulation.Dotnet\Quantum.Simulation.Dotnet.csproj", "{6739DEAC-1A49-4511-BACE-A3D522D42949}"
 EndProject

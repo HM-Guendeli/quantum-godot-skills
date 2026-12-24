@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dyhwb0pmyw0cw"
-path="res://.godot/imported/lilita_one_regular.ttf-752ae33785f16cabd6adc0cb7c9c967f.fontdata"
+path="res://.godot/imported/lilita_one_regular.ttf-7d731873217fa3fb5bfff3d3fe49d5f6.fontdata"
 
 [deps]
 
-source_file="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/fonts/lilita_one_regular.ttf"
-dest_files=["res://.godot/imported/lilita_one_regular.ttf-752ae33785f16cabd6adc0cb7c9c967f.fontdata"]
+source_file="res://Common/Fonts/lilita_one_regular.ttf"
+dest_files=["res://.godot/imported/lilita_one_regular.ttf-7d731873217fa3fb5bfff3d3fe49d5f6.fontdata"]
 
 [params]
 

@@ -12,7 +12,7 @@ using Starter;
 /// Collects the local player's input and passes it to Quantum. Bindings: <see cref="ArenaActions"/>. A skill is sent as
 /// the <c>UseSkill</c> of the input; a skill that needs a position first goes through <see cref="PlayerAiming"/>.
 /// <para>
-/// Godot's right-handed world shows Unity's level mirrored on x (see <see cref="Starter.PlayerInput"/>), so the x move
+/// Godot's right-handed world shows Unity's left-handed level mirrored on x, so the x move
 /// and the yaw are negated: the right key moves to the right of the screen.
 /// </para>
 /// Main thread.

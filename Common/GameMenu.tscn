@@ -8,8 +8,6 @@
 [ext_resource type="Texture2D" path="res://Common/Graphics/FrameTop.png" id="6_frame_top"]
 [ext_resource type="Texture2D" path="res://Common/Graphics/Button.png" id="7_corner"]
 [ext_resource type="Texture2D" path="res://Common/Graphics/MenuButton.png" id="8_corner_icon"]
-[ext_resource type="Texture2D" path="res://Common/Graphics/QuantumStarter.png" id="9_logo"]
-[ext_resource type="Texture2D" path="res://Common/Graphics/QuantumStarterOverlay.png" id="10_overlay"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
 bg_color = Color(1, 1, 1, 1)
@@ -20,7 +18,6 @@ corner_radius_bottom_left = 4
 
 [node name="GameMenu" type="CanvasLayer" node_paths=PackedStringArray("Panel", "RoomText", "NicknameText", "StatusText", "StartGroup", "DisconnectGroup")]
 script = ExtResource("1_menu")
-GameModeIdentifier = "Platformer"
 Panel = NodePath("Canvas/Panel")
 RoomText = NodePath("Canvas/Panel/Room")
 NicknameText = NodePath("Canvas/Panel/Nickname")
@@ -71,7 +68,7 @@ layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_font_sizes/font_size = 35
-text = "PLATFORMER"
+text = "GAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -218,26 +215,26 @@ anchor_bottom = 1.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_button")
 
-[node name="Logo" type="TextureRect" parent="Canvas/Panel"]
+[node name="Title" type="Label" parent="Canvas/Panel"]
 layout_mode = 0
-offset_left = -83.0
+offset_left = -100.0
 offset_top = -344.32285
-offset_right = 457.0
+offset_right = 500.0
 offset_bottom = 31.45495
 mouse_filter = 2
-texture = ExtResource("9_logo")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Overlay" type="TextureRect" parent="Canvas/Panel/Logo"]
-self_modulate = Color(0.7203804, 0.3820755, 1, 1)
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-texture = ExtResource("10_overlay")
-expand_mode = 1
-stretch_mode = 5
+theme_override_colors/font_color = Color(0.9921569, 0.98823535, 0.9607844, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35)
+theme_override_colors/font_outline_color = Color(0.13, 0.12, 0.16, 1)
+theme_override_constants/line_spacing = -20
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/shadow_outline_size = 40
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 120
+text = "QUANTUM
+SKILLS"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MenuButton" type="Button" parent="Canvas" node_paths=PackedStringArray("Target")]
 layout_mode = 0

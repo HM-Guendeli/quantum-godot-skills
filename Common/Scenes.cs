@@ -5,7 +5,7 @@ namespace Starter {
 
   /// <summary>
   /// The demo's scenes and how one replaces another (the Unity sample's <c>SceneManager.LoadScene</c>): the main menu
-  /// and the ported games' levels. A scene replaces the node of the current one in its parent, and becomes the tree's
+  /// and the game's level. A scene replaces the node of the current one in its parent, and becomes the tree's
   /// current scene when the old one was, so a scene that runs inside another (the check's level driver) keeps working.
   /// A level opened from a menu starts its session from its <see cref="GameMenu"/>; opened directly, its
   /// <see cref="Quantum.QuantumSessionStarter"/> starts it, as when the level runs by itself. Main thread.
@@ -15,13 +15,11 @@ namespace Starter {
     public const string MainMenu = "res://MainMenu/MainMenu.tscn";
 
     /// <summary>The game of <see cref="Games"/> that starts when the command line asks for a game without naming one.</summary>
-    public const string DefaultGame = "platformer";
+    public const string DefaultGame = "arena";
 
-    /// <summary>The ported games by their command line name (<see cref="Starter.MainMenu.GameArgument"/>): their level scenes.</summary>
+    /// <summary>The games by their command line name (<see cref="Starter.MainMenu.GameArgument"/>): their level scenes.</summary>
     public static readonly IReadOnlyDictionary<string, string> Games = new Dictionary<string, string>(StringComparer.Ordinal) {
-      [DefaultGame] = "res://Platformer/Platformer.tscn",
-      ["tpc"] = "res://ThirdPersonCharacter/ThirdPersonCharacter.tscn",
-      ["arena"] = "res://Arena/Scenes/Arena.tscn",
+      [DefaultGame] = "res://Arena/Scenes/Arena.tscn",
     };
 
     /// <summary>The node of a level's game menu, a child of the level's root.</summary>

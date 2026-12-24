@@ -180,7 +180,6 @@ ServerSettings = ExtResource("4_server")
 SessionConfig = ExtResource("5_config")
 RuntimeConfig/SimulationConfig = 307880031874497647
 RuntimeConfig/SystemsConfig = 514732290004600427
-RuntimeConfig/DefaultPlayerAvatar = 1420444199255397864
 Players/count = 2
 Players/0/PlayerAvatar = 1420444199255397864
 Players/0/PlayerNickname = ""

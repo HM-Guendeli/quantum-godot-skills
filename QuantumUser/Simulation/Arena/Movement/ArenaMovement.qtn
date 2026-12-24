@@ -1,4 +1,4 @@
-// Quantum Godot: named Movement in Unity; the starter's games already have a component of that name (Common.qtn).
+// Quantum Godot: named Movement in Unity; Quantum Starter's component of that name was in this project during the port.
 // This attribute keeps the QPrototype scripts in the sample, which preserves the script GUIDs in its prefabs and scenes.
 // It is only needed because the sample is distributed as part of a UPM package.
 [CodeGen(NotMainUnityWrapper)]

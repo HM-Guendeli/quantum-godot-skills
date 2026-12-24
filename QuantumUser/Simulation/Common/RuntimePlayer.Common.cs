@@ -2,7 +2,7 @@ namespace Quantum {
   using System;
   using System.Text;
 
-  /// <summary>The nickname rule both games share: every nickname shown is cut to <see cref="MaxNicknameLength"/>.</summary>
+  /// <summary>The nickname rule: every nickname shown is cut to <see cref="MaxNicknameLength"/>.</summary>
   public partial class RuntimePlayer {
     /// <summary>
     /// The longest nickname shown, in characters (Unicode code points, as Godot's <c>LineEdit.MaxLength</c> counts them).

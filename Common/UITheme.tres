@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3]
 
-[ext_resource type="FontFile" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/fonts/lilita_one_regular.ttf" id="1_font"]
+[ext_resource type="FontFile" path="res://Common/Fonts/lilita_one_regular.ttf" id="1_font"]
 [ext_resource type="Texture2D" path="res://Common/Graphics/ButtonOutline.png" id="2_outline"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]

@@ -5,7 +5,7 @@ namespace Starter {
   using Quantum;
 
   /// <summary>
-  /// The demo's main menu (the Unity sample's <c>UIMainMenu</c>): one card per ported game opens its level, whose
+  /// The demo's main menu (the Unity sample's <c>UIMainMenu</c>): the Skills Arena's card opens its level, whose
   /// <see cref="GameMenu"/> then starts the session; the exit button quits (hidden on the web, as in the sample).
   /// <para>
   /// The command line skips the menu: <c>--demo=&lt;game&gt;</c> (<see cref="GameArgument"/>, a name of
@@ -19,7 +19,7 @@ namespace Starter {
   /// Main thread.
   /// </summary>
   public partial class MainMenu : Node {
-    /// <summary>The command line argument that picks the game: <c>--demo=platformer</c>, <c>--demo=tpc</c> or <c>--demo=arena</c>.</summary>
+    /// <summary>The command line argument that picks the game: <c>--demo=arena</c>.</summary>
     public const string GameArgument = "--demo";
 
     /// <summary>Quits the game; hidden on the web.</summary>
@@ -49,7 +49,7 @@ namespace Starter {
       }
     }
 
-    /// <summary>Opens a game's level from the menu. Connected to the game cards with their name.</summary>
+    /// <summary>Opens a game's level from the menu. Connected to the game's card with its name.</summary>
     public void Open(string game) {
       Scenes.OpenLevel(this, Scenes.Games[game], fromMenu: true);
     }
