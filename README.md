@@ -10,8 +10,6 @@ addon. The Arena has 28 playable skills, with auras, projectiles, zones and stan
 | `Arena/`, `QuantumUser/Simulation/Arena/` | The Arena sample: `Arena/Examples/` has one folder per skill. |
 | `Common/`, `MainMenu/` | The main menu and the game menu, from Photon's Quantum Starter sample. |
 
-`SKILLS_PORT_PLAN.md` explains what differs from the Unity version, and why.
-
 ## Open, build and play
 
 1. Once per machine, from this folder, seed NuGet's package cache from the Godot download:
