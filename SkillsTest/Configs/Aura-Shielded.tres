@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_asset"]
+
+[resource]
+script = ExtResource("1_asset")
+AssetType = "Quantum.Addons.Skills.AuraConfig"
+Guid = 290396320298099643
+Duration = 196608
+ViewObjects/count = 1
+ViewObjects/0/Scene = "res://SkillsTest/Vfx/AuraShielded.tscn"
+ViewObjects/0/SpawnEvent = 1
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.4
+ViewObjects/0/AutoDespawn = true
+ViewObjects/0/DestroyDelay = 0.25
+ViewObjects/0/AttachToOwner = true

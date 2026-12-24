@@ -6624,6 +6624,23 @@
             The reference points to a static collider.
             </summary>
         </member>
+        <member name="T:Quantum.SkillsTest.SilenceAuraConfig">
+            <summary>An aura that interrupts the skills of its owner and blocks new ones while it lasts (<see cref="T:Quantum.SkillsTest.SkillsTestSystem"/>).</summary>
+        </member>
+        <member name="T:Quantum.SkillsTest.SkillsTestSystem">
+            <summary>
+            The gameplay of the Skills view test level (<c>SkillsTest/SkillsTest.tscn</c>): gives each player a capsule, moves
+            it, and activates its first skill on Fire and its second on Jump. A <see cref="T:Quantum.SkillsTest.SilenceAuraConfig"/> aura interrupts
+            its owner's skills and blocks new ones. Online, a player that casts before another player's silence reaches it
+            predicts an activation that never happened, so the view's canceled events come from real mispredictions.
+            </summary>
+        </member>
+        <member name="F:Quantum.SkillsTest.SkillsTestSystem.Speed">
+            <summary>Units per second.</summary>
+        </member>
+        <member name="F:Quantum.SkillsTest.SkillsTestSystem.Spacing">
+            <summary>Distance between two players' spawn positions.</summary>
+        </member>
         <member name="T:Quantum.ThirdPersonCharacter.GameplaySystem">
             <summary>
             Handles basic spawning and despawning of players.

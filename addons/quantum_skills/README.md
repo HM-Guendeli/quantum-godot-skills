@@ -1,0 +1,27 @@
+# Quantum Skills views for Godot
+
+The view side of the Quantum Skills addon 3.1.0, ported from Unity. The simulation side is in
+`QuantumUser/Simulation/Skills/`. Namespace `Quantum.Addons.Skills`. The nodes are global classes and work without
+enabling the plugin.
+
+## Use
+
+1. In an entity's view scene, add a `SkillsView` and an `AurasView` node next to the `QuantumEntityView`. They spawn at
+   the view's `Target`, or at their `SpawnRoot`.
+2. Make a scene per effect with `SkillViewObjectNode` (or `AuraViewObjectNode`) as the root script. Children subscribe
+   to `Initialized` and `Deinitialized(reason, delay)` in `_Ready`.
+3. In the skill or aura config, add a `ViewObjects` entry: `Scene` (`uid://` or `res://`) and the spawn settings.
+
+An object without `AutoDespawn` must free itself. One with `AttachToOwner` off becomes a child of the
+`EntityViewManager`, in world space.
+
+Scripts that react to skills subscribe to the C# events of the views (`SkillActivated`, `AuraAdded`, ...). Each call has
+an `EEventPhase`: `Predicted`, then `Verified` or `Canceled`.
+
+`SkillsView.Pool` and `AurasView.Pool` take an `IViewObjectPool`; without one, objects are instantiated and freed. A
+reused object gets `Initialized` again, not `_Ready`.
+
+Scenes load on their first spawn and stay loaded until a game is destroyed (`ViewObjectScenes`).
+
+Export: a config names its scenes in strings, which Godot does not see as dependencies. Export all resources, or list
+the scenes in the preset.

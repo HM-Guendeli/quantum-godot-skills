@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj": {}
+    "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj": {}
   },
   "projects": {
-    "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj": {
+    "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj",
+        "projectUniqueName": "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj",
         "projectName": "Quantum.Simulation.Dotnet.Tests",
-        "projectPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj",
+        "projectPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj",
         "packagesPath": "/Users/omarguendeli/.nuget/packages/",
-        "outputPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/obj/",
+        "outputPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/omarguendeli/.nuget/NuGet/NuGet.Config"
@@ -26,8 +26,8 @@
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj": {
-                "projectPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj"
+              "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj": {
+                "projectPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj"
               }
             }
           }
@@ -341,14 +341,14 @@
         }
       }
     },
-    "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj": {
+    "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj",
+        "projectUniqueName": "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj",
         "projectName": "Quantum.Simulation",
-        "projectPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj",
+        "projectPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet/Quantum.Simulation.Dotnet.csproj",
         "packagesPath": "/Users/omarguendeli/.nuget/packages/",
-        "outputPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet/obj/",
+        "outputPath": "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet/obj/",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
         "configFilePaths": [

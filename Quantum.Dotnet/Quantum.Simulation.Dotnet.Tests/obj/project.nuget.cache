@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "DKxuq+Mkz14=",
+  "dgSpecHash": "p8Hh29op0R0=",
   "success": true,
-  "projectFilePath": "/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj",
+  "projectFilePath": "/Users/omarguendeli/Downloads/quantum-godot-starter/quantum-godot-skills/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/Quantum.Simulation.Dotnet.Tests.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

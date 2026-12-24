@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_asset"]
+
+[resource]
+script = ExtResource("1_asset")
+AssetType = "Quantum.Addons.Skills.SkillConfig"
+Guid = 447160038225265185
+ActivationTime = 32768
+Duration = 98304
+Cooldown = 65536
+UseGlobalCooldown = false
+Actions/count = 1
+Actions/0/__type = "Quantum.Addons.Skills.ApplyEffectAction"
+Actions/0/Phase = 2
+Actions/0/Effect/__type = "Quantum.Addons.Skills.AddAuraEffect"
+Actions/0/Effect/Config = 290396320298099643
+Actions/0/Target/__type = "Quantum.Addons.Skills.SelfEntityTarget"
+ViewObjects/count = 2
+ViewObjects/0/Scene = "res://SkillsTest/Vfx/ShieldCast.tscn"
+ViewObjects/0/SpawnEvent = 1
+ViewObjects/0/SpawnFrame = 0
+ViewObjects/0/CancelTime = 0.4
+ViewObjects/0/AutoDespawn = true
+ViewObjects/0/DestroyDelay = 0.25
+ViewObjects/0/AttachToOwner = true
+ViewObjects/1/Scene = "res://SkillsTest/Vfx/Shield.tscn"
+ViewObjects/1/SpawnEvent = 2
+ViewObjects/1/SpawnFrame = 0
+ViewObjects/1/CancelTime = 0.4
+ViewObjects/1/AutoDespawn = true
+ViewObjects/1/DestroyDelay = 0.25
+ViewObjects/1/AttachToOwner = true
