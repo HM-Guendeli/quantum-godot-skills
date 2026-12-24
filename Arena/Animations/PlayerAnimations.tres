@@ -1,0 +1,233 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wthen"]
+animation = &"General/Death_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nhhho"]
+animation = &"General/Idle_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_po8nt"]
+animation = &"MovementBasic/Jump_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vsf2n"]
+animation = &"MovementBasic/Jump_Land"
+use_custom_timeline = true
+timeline_length = 0.5000249999999999
+stretch_time_scale = false
+start_offset = 0.166675
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_48uqe"]
+animation = &"MovementBasic/Jump_Start"
+use_custom_timeline = true
+timeline_length = 0.33333359999999995
+stretch_time_scale = false
+start_offset = 0.26666639999999997
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_io11k"]
+animation = &"MovementBasic/Walking_A"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_60npl"]
+animation = &"MovementBasic/Running_A"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_v4exp"]
+min_space = 0.0
+max_space = 4.0
+value_label = "Speed"
+sync_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_io11k")
+blend_point_0/pos = 1.0
+blend_point_0/name = &"Walk"
+blend_point_1/node = SubResource("AnimationNodeAnimation_60npl")
+blend_point_1/pos = 4.0
+blend_point_1/name = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kgaei"]
+animation = &"MovementAdvanced/Walking_Backwards"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1erei"]
+animation = &"MovementAdvanced/Running_Strafe_Left"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g3h1w"]
+animation = &"MovementAdvanced/Running_Strafe_Right"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_eh0oh"]
+x_label = "Right"
+y_label = "Forward"
+sync_mode = 1
+blend_point_0/node = SubResource("AnimationNodeBlendSpace1D_v4exp")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_0/name = &"Forward"
+blend_point_1/node = SubResource("AnimationNodeAnimation_kgaei")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_1/name = &"Backward"
+blend_point_2/node = SubResource("AnimationNodeAnimation_1erei")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_2/name = &"Left"
+blend_point_3/node = SubResource("AnimationNodeAnimation_g3h1w")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"Right"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_55ppv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_5sxua"]
+nodes/output/position = Vector2(420, 0)
+nodes/Direction/node = SubResource("AnimationNodeBlendSpace2D_eh0oh")
+nodes/Direction/position = Vector2(0, 0)
+nodes/Rate/node = SubResource("AnimationNodeTimeScale_55ppv")
+nodes/Rate/position = Vector2(220, 0)
+node_connections = [&"output", 0, &"Rate", &"Rate", 0, &"Direction"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rbdus"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_868uu"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xofu5"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8b3nb"]
+xfade_time = 0.05
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s5qlw"]
+xfade_time = 0.05
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qrc6i"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5sbac"]
+xfade_time = 0.1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8s042"]
+xfade_time = 0.08
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kifvg"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_te40b"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jyvb8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ynal7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f8nl6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gpo0x"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_60e7b"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2l14i"]
+xfade_time = 0.25
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_rc100"]
+states/Death/node = SubResource("AnimationNodeAnimation_wthen")
+states/Death/position = Vector2(450, -20)
+states/Idle/node = SubResource("AnimationNodeAnimation_nhhho")
+states/Idle/position = Vector2(200, 100)
+states/JumpAir/node = SubResource("AnimationNodeAnimation_po8nt")
+states/JumpAir/position = Vector2(700, 100)
+states/JumpLand/node = SubResource("AnimationNodeAnimation_vsf2n")
+states/JumpLand/position = Vector2(450, 220)
+states/JumpStart/node = SubResource("AnimationNodeAnimation_48uqe")
+states/JumpStart/position = Vector2(450, 100)
+states/Move/node = SubResource("AnimationNodeBlendTree_5sxua")
+states/Move/position = Vector2(200, 220)
+states/Start/position = Vector2(0, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_rbdus"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_868uu"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_xofu5"), "Idle", "JumpStart", SubResource("AnimationNodeStateMachineTransition_8b3nb"), "Move", "JumpStart", SubResource("AnimationNodeStateMachineTransition_s5qlw"), "JumpStart", "JumpLand", SubResource("AnimationNodeStateMachineTransition_qrc6i"), "JumpStart", "JumpAir", SubResource("AnimationNodeStateMachineTransition_5sbac"), "JumpAir", "JumpLand", SubResource("AnimationNodeStateMachineTransition_8s042"), "JumpLand", "Idle", SubResource("AnimationNodeStateMachineTransition_kifvg"), "JumpLand", "Move", SubResource("AnimationNodeStateMachineTransition_te40b"), "Idle", "Death", SubResource("AnimationNodeStateMachineTransition_jyvb8"), "Move", "Death", SubResource("AnimationNodeStateMachineTransition_ynal7"), "JumpStart", "Death", SubResource("AnimationNodeStateMachineTransition_f8nl6"), "JumpAir", "Death", SubResource("AnimationNodeStateMachineTransition_gpo0x"), "JumpLand", "Death", SubResource("AnimationNodeStateMachineTransition_60e7b"), "Death", "Idle", SubResource("AnimationNodeStateMachineTransition_2l14i")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rar1m"]
+animation = &"General/T-Pose"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_yp1da"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_8ub2n"]
+sync = true
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_q620i"]
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qeflo"]
+animation = &"General/T-Pose"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_6coaw"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hqqmg"]
+animation = &"General/T-Pose"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_66lfg"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_cu1wt"]
+filter_enabled = true
+filters = ["Rig_Medium/Skeleton3D:chest", "Rig_Medium/Skeleton3D:hand.l", "Rig_Medium/Skeleton3D:hand.r", "Rig_Medium/Skeleton3D:handslot.l", "Rig_Medium/Skeleton3D:handslot.r", "Rig_Medium/Skeleton3D:head", "Rig_Medium/Skeleton3D:lowerarm.l", "Rig_Medium/Skeleton3D:lowerarm.r", "Rig_Medium/Skeleton3D:spine", "Rig_Medium/Skeleton3D:upperarm.l", "Rig_Medium/Skeleton3D:upperarm.r", "Rig_Medium/Skeleton3D:wrist.l", "Rig_Medium/Skeleton3D:wrist.r"]
+sync = true
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_kic4o"]
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ika2"]
+animation = &"General/T-Pose"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_bf2ie"]
+
+[resource]
+nodes/output/position = Vector2(900, 0)
+nodes/Base/node = SubResource("AnimationNodeStateMachine_rc100")
+nodes/Base/position = Vector2(0, 0)
+nodes/FullTrigger/node = SubResource("AnimationNodeAnimation_qeflo")
+nodes/FullTrigger/position = Vector2(-300, 160)
+nodes/FullTriggerSeek/node = SubResource("AnimationNodeTimeSeek_6coaw")
+nodes/FullTriggerSeek/position = Vector2(-60, 160)
+nodes/FullActive/node = SubResource("AnimationNodeAnimation_rar1m")
+nodes/FullActive/position = Vector2(-300, 300)
+nodes/FullActiveSeek/node = SubResource("AnimationNodeTimeSeek_yp1da")
+nodes/FullActiveSeek/position = Vector2(-60, 300)
+nodes/FullMix/node = SubResource("AnimationNodeBlend2_q620i")
+nodes/FullMix/position = Vector2(180, 200)
+nodes/FullBody/node = SubResource("AnimationNodeBlend2_8ub2n")
+nodes/FullBody/position = Vector2(420, 0)
+nodes/UpperTrigger/node = SubResource("AnimationNodeAnimation_5ika2")
+nodes/UpperTrigger/position = Vector2(-300, 480)
+nodes/UpperTriggerSeek/node = SubResource("AnimationNodeTimeSeek_bf2ie")
+nodes/UpperTriggerSeek/position = Vector2(-60, 480)
+nodes/UpperActive/node = SubResource("AnimationNodeAnimation_hqqmg")
+nodes/UpperActive/position = Vector2(-300, 620)
+nodes/UpperActiveSeek/node = SubResource("AnimationNodeTimeSeek_66lfg")
+nodes/UpperActiveSeek/position = Vector2(-60, 620)
+nodes/UpperMix/node = SubResource("AnimationNodeBlend2_kic4o")
+nodes/UpperMix/position = Vector2(180, 520)
+nodes/UpperBody/node = SubResource("AnimationNodeBlend2_cu1wt")
+nodes/UpperBody/position = Vector2(660, 0)
+node_connections = [&"output", 0, &"UpperBody", &"FullTriggerSeek", 0, &"FullTrigger", &"FullActiveSeek", 0, &"FullActive", &"FullMix", 0, &"FullTriggerSeek", &"FullMix", 1, &"FullActiveSeek", &"FullBody", 0, &"Base", &"FullBody", 1, &"FullMix", &"UpperTriggerSeek", 0, &"UpperTrigger", &"UpperActiveSeek", 0, &"UpperActive", &"UpperMix", 0, &"UpperTriggerSeek", &"UpperMix", 1, &"UpperActiveSeek", &"UpperBody", 0, &"FullBody", &"UpperBody", 1, &"UpperMix"]

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Arena/3rdParty/KayKit-Skeletons/textures/skeleton_texture.png" id="1_texture"]
+
+[resource]
+albedo_texture = ExtResource("1_texture")
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.665, 0.0168, 1)
+emission_energy_multiplier = 2
