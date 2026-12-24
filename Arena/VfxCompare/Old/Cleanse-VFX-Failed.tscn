@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="2_VfxParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.04-Cleanse/Materials/VFX-Cleanse-White-Glow.tres" id="3_VFX-Cleanse-White-Glow"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="4_VfxDestroyAfter"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="5_VfxStopOnDespawn"]
+
+[sub_resource type="Curve" id="Curve_1"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 2.333333, 2.333333, 0, 0, Vector2(0.3, 1), 1.309524, 1.309524, 0, 0, Vector2(1, 1.2), 0.285714, 0.285714, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_2"]
+offsets = PackedFloat32Array(0, 0.050004, 0.4, 0.6, 1)
+colors = PackedColorArray(0.6, 0.6, 0.65, 0, 0.562497, 0.562497, 0.612497, 1, 0.3, 0.3, 0.35, 1, 0.366667, 0.366667, 0.416667, 1, 0.5, 0.5, 0.55, 0)
+
+[node name="Cleanse-VFX-Failed" type="Node3D"]
+script = ExtResource("1_SkillViewObjectNode")
+
+[node name="Flicker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.35)
+script = ExtResource("2_VfxParticles")
+Duration = 0.3
+Lifetime = Vector2(0.28, 0.336)
+Size = Vector2(0.7, 0.8)
+Rotation2D = Vector2(0, 6.283185)
+Color = Color(0.55, 0.56, 0.6, 1)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(1)
+ShapeRadius = 0.01
+SizeOverLifetime = SubResource("Curve_1")
+ColorOverLifetime = SubResource("Gradient_2")
+Material = ExtResource("3_VFX-Cleanse-White-Glow")
+
+[node name="DestroyAfter" type="Node" parent="."]
+script = ExtResource("4_VfxDestroyAfter")
+Time = 0.8
+
+[node name="StopOnDespawn" type="Node" parent="."]
+script = ExtResource("5_VfxStopOnDespawn")

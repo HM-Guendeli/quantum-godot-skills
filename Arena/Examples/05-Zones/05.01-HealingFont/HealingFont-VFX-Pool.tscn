@@ -5,13 +5,14 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGround.cs" id="3_VfxGround"]
 [ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Beam.tres" id="4_VFX-HealingFont-Beam"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Beam.obj" id="5_Beam"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="6_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Water-Drop.tres" id="7_VFX-HealingFont-Water-Drop"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Glow.tres" id="8_VFX-HealingFont-Glow"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Mote.tres" id="9_VFX-HealingFont-Mote"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Wisp.tres" id="10_VFX-HealingFont-Wisp"]
 [ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.01-HealingFont/HealingFont-VFX-Pool.tres" id="11_HealingFont-VFX-Pool"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="12_VfxAnimation"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Water-Drop-Gpu.tres" id="gpu0_VFX-HealingFont-Water-Drop-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Glow-Gpu.tres" id="gpu3_VFX-HealingFont-Glow-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Mote-Gpu.tres" id="gpu4_VFX-HealingFont-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Wisp-Gpu.tres" id="gpu5_VFX-HealingFont-Wisp-Gpu"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.050004, 0.4, 0.700008, 1)
@@ -52,6 +53,146 @@ _data = {
 &"HealingFont-VFX-Pool": ExtResource("11_HealingFont-VFX-Pool")
 }
 
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_1"]
+gradient = SubResource("Gradient_1")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_2"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_3"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_1")
+shader_parameter/gravity = 1.1
+shader_parameter/lifetime = Vector2(0.85, 1.05)
+shader_parameter/one_shot = false
+shader_parameter/rate = 48
+shader_parameter/render = 1
+shader_parameter/shape = 2
+shader_parameter/shape_angle = 7
+shader_parameter/shape_radius = 0.06
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.06, 0.1)
+shader_parameter/slots = 48.5714
+shader_parameter/speed = Vector2(3.6, 4.4)
+shader_parameter/velocity_scale = 0.08
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_4"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_5"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_4")
+shader_parameter/lifetime = Vector2(0.5, 0.5)
+shader_parameter/one_shot = false
+shader_parameter/rate = 8
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.01
+shader_parameter/size = Vector2(0.55, 0.65)
+shader_parameter/slots = 8
+shader_parameter/spin_max = Vector3(0, 0, 1.047198)
+shader_parameter/spin_min = Vector3(0, 0, -1.047198)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_6"]
+gradient = SubResource("Gradient_3")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_7"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_6")
+shader_parameter/gravity = 1
+shader_parameter/lifetime = Vector2(0.35, 0.55)
+shader_parameter/one_shot = false
+shader_parameter/rate = 26
+shader_parameter/render = 1
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 0.45
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0.5
+shader_parameter/size = Vector2(0.04, 0.07)
+shader_parameter/slots = 27.2727
+shader_parameter/speed = Vector2(0.6, 1.4)
+shader_parameter/velocity_max = Vector3(0, 1.6, 0)
+shader_parameter/velocity_min = Vector3(0, 0.8, 0)
+shader_parameter/velocity_scale = 0.05
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_8"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_4")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_9"]
+gradient = SubResource("Gradient_5")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_10"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_9")
+shader_parameter/gravity = -0.05
+shader_parameter/lifetime = Vector2(1.4, 2.2)
+shader_parameter/one_shot = false
+shader_parameter/rate = 14
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 1.7
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0.8
+shader_parameter/size = Vector2(0.05, 0.1)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_8")
+shader_parameter/slots = 14.0909
+shader_parameter/speed = Vector2(0.4, 0.8)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_11"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_6")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_12"]
+gradient = SubResource("Gradient_7")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_13"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_12")
+shader_parameter/gravity = -0.05
+shader_parameter/lifetime = Vector2(1.4, 2.2)
+shader_parameter/noise_frequency = 0.6
+shader_parameter/noise_scroll = 0.6
+shader_parameter/noise_strength = 0.2
+shader_parameter/one_shot = false
+shader_parameter/rate = 10
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 1.5
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0.8
+shader_parameter/size = Vector2(0.04, 0.08)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_11")
+shader_parameter/slots = 10
+shader_parameter/speed = Vector2(0.3, 0.7)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_14"]
+gradient = SubResource("Gradient_8")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_15"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_14")
+shader_parameter/gravity = -0.03
+shader_parameter/lifetime = Vector2(1.5, 2.2)
+shader_parameter/one_shot = false
+shader_parameter/rate = 2.5
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 4
+shader_parameter/shape_radius = 1.3
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/shape_thickness = 0.6
+shader_parameter/size = Vector2(0.4, 0.7)
+shader_parameter/slots = 2.72727
+shader_parameter/speed = Vector2(0.3, 0.5)
+shader_parameter/spin_max = Vector3(0, 0, 1.047198)
+shader_parameter/spin_min = Vector3(0, 0, -1.047198)
+
 [node name="HealingFont-VFX-Pool" type="Node3D"]
 
 [node name="Water" type="MeshInstance3D" parent="."]
@@ -73,115 +214,89 @@ material_override = ExtResource("4_VFX-HealingFont-Beam")
 cast_shadow = 0
 mesh = ExtResource("5_Beam")
 
-[node name="Jet" type="Node3D" parent="."]
+[node name="Jet" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-script = ExtResource("6_VfxParticles")
-Looping = true
-Gravity = 1.1
-Lifetime = Vector2(0.85, 1.05)
-Speed = Vector2(3.6, 4.4)
-Size = Vector2(0.06, 0.1)
-RateOverTime = 48
-Shape = 2
-ShapeRadius = 0.06
-ShapeAngle = 7
-ShapeRotation = Vector3(-90, 0, 0)
-ColorOverLifetime = SubResource("Gradient_1")
-Render = 1
-VelocityScale = 0.08
-Material = ExtResource("7_VFX-HealingFont-Water-Drop")
+material_override = ExtResource("gpu0_VFX-HealingFont-Water-Drop-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 51
+lifetime = 1.05
+fixed_fps = 0
+visibility_aabb = AABB(-13, -13, -13, 26, 26, 26)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_3")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="JetGlow" type="Node3D" parent="."]
+[node name="JetGlow" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-script = ExtResource("6_VfxParticles")
-Looping = true
-Lifetime = Vector2(0.5, 0.5)
-Size = Vector2(0.55, 0.65)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 8
-ShapeRadius = 0.01
-SpinMin = Vector3(0, 0, -1.047198)
-SpinMax = Vector3(0, 0, 1.047198)
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("8_VFX-HealingFont-Glow")
+material_override = ExtResource("gpu3_VFX-HealingFont-Glow-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 4
+lifetime = 0.5
+fixed_fps = 0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_5")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Splash" type="Node3D" parent="."]
+[node name="Splash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-script = ExtResource("6_VfxParticles")
-Looping = true
-Gravity = 1
-Lifetime = Vector2(0.35, 0.55)
-Speed = Vector2(0.6, 1.4)
-Size = Vector2(0.04, 0.07)
-RateOverTime = 26
-Shape = 4
-ShapeRadius = 0.45
-ShapeThickness = 0.5
-ShapeRotation = Vector3(-90, 0, 0)
-VelocityMin = Vector3(0, 0.8, 0)
-VelocityMax = Vector3(0, 1.6, 0)
-ColorOverLifetime = SubResource("Gradient_3")
-Render = 1
-VelocityScale = 0.05
-Material = ExtResource("7_VFX-HealingFont-Water-Drop")
+material_override = ExtResource("gpu0_VFX-HealingFont-Water-Drop-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 15
+lifetime = 0.55
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_7")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Motes" type="Node3D" parent="."]
+[node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-script = ExtResource("6_VfxParticles")
-Looping = true
-Gravity = -0.05
-Lifetime = Vector2(1.4, 2.2)
-Speed = Vector2(0.4, 0.8)
-Size = Vector2(0.05, 0.1)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 14
-Shape = 4
-ShapeRadius = 1.7
-ShapeThickness = 0.8
-ShapeRotation = Vector3(-90, 0, 0)
-SizeOverLifetime = SubResource("Curve_4")
-ColorOverLifetime = SubResource("Gradient_5")
-Material = ExtResource("9_VFX-HealingFont-Mote")
+material_override = ExtResource("gpu4_VFX-HealingFont-Mote-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 31
+lifetime = 2.2
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_10")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Motes-Green" type="Node3D" parent="."]
+[node name="Motes-Green" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-script = ExtResource("6_VfxParticles")
-Looping = true
-Gravity = -0.05
-Lifetime = Vector2(1.4, 2.2)
-Speed = Vector2(0.3, 0.7)
-Size = Vector2(0.04, 0.08)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 10
-Shape = 4
-ShapeRadius = 1.5
-ShapeThickness = 0.8
-ShapeRotation = Vector3(-90, 0, 0)
-NoiseStrength = 0.2
-NoiseFrequency = 0.6
-NoiseScroll = 0.6
-SizeOverLifetime = SubResource("Curve_6")
-ColorOverLifetime = SubResource("Gradient_7")
-Material = ExtResource("9_VFX-HealingFont-Mote")
+material_override = ExtResource("gpu4_VFX-HealingFont-Mote-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 22
+lifetime = 2.2
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_13")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Wisps" type="Node3D" parent="."]
+[node name="Wisps" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-script = ExtResource("6_VfxParticles")
-Looping = true
-Gravity = -0.03
-Lifetime = Vector2(1.5, 2.2)
-Speed = Vector2(0.3, 0.5)
-Size = Vector2(0.4, 0.7)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 2.5
-Shape = 4
-ShapeRadius = 1.3
-ShapeThickness = 0.6
-ShapeRotation = Vector3(-90, 0, 0)
-SpinMin = Vector3(0, 0, -1.047198)
-SpinMax = Vector3(0, 0, 1.047198)
-ColorOverLifetime = SubResource("Gradient_8")
-Material = ExtResource("10_VFX-HealingFont-Wisp")
+material_override = ExtResource("gpu5_VFX-HealingFont-Wisp-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 6
+lifetime = 2.2
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_15")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Animation" type="AnimationPlayer" parent="."]
 root_node = NodePath("..")

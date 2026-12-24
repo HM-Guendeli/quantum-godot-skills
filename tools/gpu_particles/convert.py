@@ -31,6 +31,16 @@ class Scene:
                 self.ext[m[3]] = (m[1], m[2])
         self.new_ext, self.new_sub, self.sub_ids = [], [], {}
 
+    def scale_of(self, head):
+        """The scale of all parents of a node."""
+        parent = re.search(r'parent="([^"]+)"', head)[1]
+        if parent == '.':
+            return 1
+        folder, _, name = parent.rpartition('/')
+        block = next(b for b in self.blocks if b.startswith(f'[node name="{name}"') and f'parent="{folder or "."}"' in b.split('\n')[0])
+        m = re.search(r'^transform = (.*)$', block, re.M)
+        return self.scale_of(block.split('\n')[0]) * (math.hypot(*numbers(m[1])[0:9:3]) if m else 1)
+
     def add_ext(self, kind, path):
         for key, value in self.ext.items():
             if value == (kind, path):
@@ -90,12 +100,31 @@ def convert(scene, block):
     delay, duration, rate, per_meter = f('StartDelay', 0), f('Duration', 1), f('RateOverTime', 0), f('RateOverDistance', 0)
     times, counts = numbers(get('BurstTimes', '()')), [int(x) for x in numbers(get('BurstCounts', '()'))]
     render = int(get('Render', '0'))
+    if render == 4:
+        if speed != [0, 0] or any(k in p for k in ('VelocityMin', 'VelocityMax', 'OrbitalY', 'Radial', 'Gravity', 'NoiseStrength')):
+            raise SystemExit(f'{scene.path}: {head}: a system with only a trail')
+        print(f'  left out, draws nothing: {head}')
+        return None   # the trail of a particle that stands still has no length
     shader = {}   # process parameters
     note = []
 
-    if looping:
-        if times:
-            raise SystemExit(f'{scene.path}: {head}: a looping burst is not converted yet')
+    repeating = looping and bool(times)
+    if repeating:
+        if rate or per_meter or len(times) > 1:
+            raise SystemExit(f'{scene.path}: {head}: a looping burst with more than that')
+        # As many groups of particles as bursts can live at once.
+        trail_time = f('TrailLifetime', 0) * sum(life) / 2 + 0.05 if 'TrailMaterial' in p else 0
+        groups = math.ceil((life[1] + 2 * trail_time) / duration - 1e-6)
+        if groups > 4:
+            raise SystemExit(f'{scene.path}: {head}: more than 4 bursts live at once')
+        amount, lifetime = counts[0] * groups, 3600
+        shader['burst_count'] = str(groups)
+        shader['burst_times'] = 'PackedFloat32Array(' + ', '.join(num(times[0] + g * duration if g < groups else 0) for g in range(4)) + ')'
+        shader['burst_sizes'] = 'PackedInt32Array(' + ', '.join(str(counts[0] if g < groups else 0) for g in range(4)) + ')'
+        shader['loop_period'] = num(groups * duration)
+        if trail_time:
+            shader['loop_trail'] = num(trail_time)
+    elif looping:
         slots = rate
         if per_meter:
             slots = math.ceil(rate + per_meter * MAX_SPEED)
@@ -139,6 +168,10 @@ def convert(scene, block):
     local = get('WorldSpace', 'true') == 'false'
     if local:
         shader['local_space'] = 'true'
+        if get('Scaling', '1') == '0':
+            # The billboard ignores the node's scale: put it into the size.
+            scale = scene.scale_of(head) * (math.hypot(*numbers(p['transform'])[0:9:3]) if 'transform' in p else 1)
+            shader['size'] = f'Vector2({num(size[0] * scale)}, {num(size[1] * scale)})'
     transform = numbers(p['transform']) if 'transform' in p else None
     if transform and get('Scaling', '1') == '1':
         scale = [math.sqrt(sum(transform[r * 3 + c] ** 2 for r in range(3))) for c in range(3)]
@@ -162,7 +195,9 @@ def convert(scene, block):
             out.append(f'material_override = {material}')
         out += ['cast_shadow = 0', 'sorting_use_aabb_center = false', f'amount = {amount}', f'lifetime = {num(lifetime)}']
         if not looping:
-            out += ['one_shot = true', 'explosiveness = 1.0']
+            out.append('one_shot = true')
+        if not looping or repeating:
+            out.append('explosiveness = 1.0')
         out += extra
         out.append(f'visibility_aabb = {aabb}')
         if local:
@@ -192,8 +227,6 @@ def convert(scene, block):
     if render != 4:
         mesh = p['Mesh'] if render == 3 else scene.add_sub('QuadMesh', [])
         main = node(header, p.get('transform'), shader, scene.material(p['Material']), mesh, ['fixed_fps = 0'])
-    elif trail:
-        raise SystemExit(f'{scene.path}: {head}: a system with only a trail is not converted yet')
     return main + ('\n' + trail if trail else '')
 
 
@@ -209,6 +242,7 @@ def main():
             if block.startswith('[node') and any(f'script = ExtResource("{k}")' in block for k in old):
                 scene.blocks[i] = convert(scene, block)
                 done += 1
+        scene.blocks = [b for b in scene.blocks if b is not None]
         text = '\n'.join(scene.blocks)
         body = text.split('[node', 1)[1] + ''.join(scene.new_sub)
         blocks = [b for b in scene.blocks if not (m := re.match(r'\[ext_resource [^\n]*id="([^"]+)"\]', b)) or f'ExtResource("{m[1]}")' in text + body]

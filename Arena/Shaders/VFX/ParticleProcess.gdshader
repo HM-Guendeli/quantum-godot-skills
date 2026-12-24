@@ -7,13 +7,15 @@ render_mode disable_velocity, disable_force;
 //   for the particles per meter at the highest speed.
 // - A one-shot system: Explosiveness 1, Lifetime at least start_delay + the emission + the longest particle lifetime.
 //   All its particles exist from the start and wait, hidden, for their time. Amount is the number of particles.
+// - Repeating bursts (loop_period): the same, but One Shot is off and Lifetime very long, because the particles start
+//   again by themselves. The bursts of one period are in burst_times.
 // - Amount Ratio below 1 stops the emission, and is the alpha of the living particles (VfxGpuParticles).
 //
 // What the drawing shader (GpuParticle.gdshader) gets: CUSTOM = angle, width, height or length, render;
 // GpuParticleTrail.gdshader: age and lifetime, and COLOR without the color over lifetime.
 
 group_uniforms emission;
-uniform bool one_shot = true;                  // as the node's One Shot
+uniform bool one_shot = true;                  // as the node's One Shot, and true for repeating bursts
 uniform float start_delay = 0.0;
 uniform float rate = 0.0;                      // particles per second
 uniform float rate_over_distance = 0.0;        // particles per meter (looping only)
@@ -21,6 +23,8 @@ uniform float slots = 0.0;                     // looping: Amount / Lifetime, th
 uniform int burst_count : hint_range(0, 4) = 0; // 0: one burst of all particles, or the rate if there is one
 uniform float burst_times[4];
 uniform int burst_sizes[4];
+uniform float loop_period = 0.0;               // above 0: seconds after which all bursts repeat
+uniform float loop_trail = 0.0;                // a trail with repeating bursts: longer than it lasts
 
 group_uniforms start;
 uniform vec2 lifetime = vec2(1.0);             // a vec2 is a range that each particle picks a value from
@@ -171,20 +175,10 @@ vec3 to_linear(vec3 c) {
 }
 
 // USERDATA1: velocity over lifetime, lifetime. USERDATA2: spin, size. USERDATA3: rotation, age or a state.
-// USERDATA4.x: time since the start of the system.
+// USERDATA4: time since the start of the system, number of repetitions.
 
 void start() {
-	uint seed = NUMBER * 7919u + RANDOM_SEED;
-	mat3 turn = local_space ? mat3(1.0) : rotation_of(EMISSION_TRANSFORM);
-	vec3 scale = local_space ? vec3(1.0) : particle_scale(EMISSION_TRANSFORM);
-	vec3 position;
-	vec3 direction;
-	shape_point(seed, position, direction);
-	VELOCITY = turn * (direction * mix(speed.x, speed.y, unit(seed)) * scale);
-	vec3 linear = mix(velocity_min, velocity_max, unit3(seed));
-	USERDATA1 = vec4(linear, max(1e-4, mix(lifetime.x, lifetime.y, unit(seed))));
-	USERDATA2 = vec4(mix(spin_min, spin_max, unit3(seed)), mix(size.x, size.y, unit(seed)));
-	USERDATA3 = vec4(mesh_tilt + vec3(0.0, 0.0, mix(rotation.x, rotation.y, unit(seed))), WAITING);
+	USERDATA3 = vec4(0.0, 0.0, 0.0, WAITING);
 	USERDATA4 = vec4(0.0);
 	TRANSFORM = mat4(1.0);
 	COLOR = vec4(0.0);
@@ -204,17 +198,27 @@ void process() {
 	float step_time = DELTA;
 	USERDATA4.x += DELTA;
 	bool visible = true;
+	if (age == DEAD && loop_period > 0.0
+			&& USERDATA4.x + loop_trail >= birth_time(int(INDEX)) + (USERDATA4.y + 1.0) * loop_period) {
+		USERDATA4.y += 1.0;
+		age = WAITING;
+	}
 	if (age == WAITING) {
-		// The same numbers as in start(), but where the emitter is now.
-		uint seed = NUMBER * 7919u + RANDOM_SEED;
+		uint seed = NUMBER * 7919u + RANDOM_SEED + uint(USERDATA4.y) * 104729u;
 		vec3 position;
 		vec3 direction;
 		shape_point(seed, position, direction);
+		mat3 turn = local_space ? mat3(1.0) : rotation_of(EMISSION_TRANSFORM);
+		VELOCITY = turn * (direction * mix(speed.x, speed.y, unit(seed)) * (local_space ? vec3(1.0) : particle_scale(EMISSION_TRANSFORM)));
+		vec3 linear = mix(velocity_min, velocity_max, unit3(seed));
+		USERDATA1 = vec4(linear, max(1e-4, mix(lifetime.x, lifetime.y, unit(seed))));
+		USERDATA2 = vec4(mix(spin_min, spin_max, unit3(seed)), mix(size.x, size.y, unit(seed)));
+		USERDATA3.xyz = mesh_tilt + vec3(0.0, 0.0, mix(rotation.x, rotation.y, unit(seed)));
 		if (!local_space) {
 			vec3 scale = scaling == 2 ? scale_of(EMISSION_TRANSFORM) : particle_scale(EMISSION_TRANSFORM);
-			position = rotation_of(EMISSION_TRANSFORM) * (position * scale) + EMISSION_TRANSFORM[3].xyz;
+			position = turn * (position * scale) + EMISSION_TRANSFORM[3].xyz;
 		}
-		float since = one_shot ? USERDATA4.x - birth_time(int(INDEX)) : DELTA;
+		float since = one_shot ? USERDATA4.x - birth_time(int(INDEX)) - USERDATA4.y * loop_period : DELTA;
 		bool is_born = since >= 0.0;
 		if (is_born && AMOUNT_RATIO < 1.0) {
 			ACTIVE = false;
@@ -234,7 +238,7 @@ void process() {
 		age += step_time;
 		if (age >= USERDATA1.w) {
 			age = DEAD;
-			if (render != 4) {
+			if (render != 4 && loop_period <= 0.0) {
 				ACTIVE = false;
 			}
 		}

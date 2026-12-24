@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Dart.tres" id="1_VFX-VenomDart-Dart"]
+[ext_resource type="Mesh" path="res://Arena/Models/VFX/Dart.obj" id="2_Dart"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSpinner.cs" id="3_VfxSpinner"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="4_VfxParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Star.tres" id="5_VFX-VenomDart-Star"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Trail.tres" id="6_VFX-VenomDart-Trail"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Drip.tres" id="7_VFX-VenomDart-Drip"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Haze.tres" id="8_VFX-VenomDart-Haze"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_2"]
+_limits = [0.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.1), -0.1, -0.1, 0, 0, Vector2(1, 0), -0.1, -0.1, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_3"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_4"]
+offsets = PackedFloat32Array(0, 0.050004, 0.4, 0.500008, 1)
+colors = PackedColorArray(0.894118, 0.960784, 0.478431, 0, 0.860782, 0.940685, 0.447056, 1, 0.627451, 0.8, 0.227451, 1, 0.549667, 0.766664, 0.241177, 1, 0.160784, 0.6, 0.309804, 0)
+
+[sub_resource type="Curve" id="Curve_5"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 1.142857, 1.142857, 0, 0, Vector2(0.35, 1), 0.802198, 0.802198, 0, 0, Vector2(1, 1.3), 0.461538, 0.461538, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_6"]
+offsets = PackedFloat32Array(0, 0.149996, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="VenomDart-VFX-Flight" type="Node3D"]
+
+[node name="Head" type="Node3D" parent="."]
+
+[node name="Dart" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = ExtResource("1_VFX-VenomDart-Dart")
+cast_shadow = 0
+mesh = ExtResource("2_Dart")
+
+[node name="Spinner" type="Node" parent="Head/Dart"]
+script = ExtResource("3_VfxSpinner")
+Axis = Vector3(0, 0, 1)
+DegreesPerSecond = 720
+BobAmplitude = 0
+BobFrequency = 1
+BobPhase = 0
+
+[node name="Glow" type="Node3D" parent="Head"]
+script = ExtResource("4_VfxParticles")
+Looping = true
+WorldSpace = false
+Lifetime = Vector2(0.12, 0.12)
+Size = Vector2(0.4, 0.5)
+Rotation2D = Vector2(0, 6.283185)
+RateOverTime = 30
+ShapeRadius = 0.02
+SpinMin = Vector3(0, 0, -5.235988)
+SpinMax = Vector3(0, 0, 5.235988)
+ColorOverLifetime = SubResource("Gradient_1")
+Material = ExtResource("5_VFX-VenomDart-Star")
+
+[node name="Ribbon" type="Node3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
+script = ExtResource("4_VfxParticles")
+Looping = true
+Lifetime = Vector2(0.03, 0.03)
+Size = Vector2(0.02, 0.02)
+RateOverTime = 60
+ShapeRadius = 0.001
+Render = 4
+TrailMaterial = ExtResource("6_VFX-VenomDart-Trail")
+TrailLifetime = 0.3
+TrailMinDistance = 0.05
+TrailWidth = SubResource("Curve_2")
+TrailColor = SubResource("Gradient_3")
+
+[node name="Drips" type="Node3D" parent="Head"]
+script = ExtResource("4_VfxParticles")
+Looping = true
+Gravity = 0.6
+Lifetime = Vector2(0.5, 0.8)
+Speed = Vector2(0.1, 0.4)
+Size = Vector2(0.08, 0.16)
+RateOverDistance = 6
+ShapeRadius = 0.08
+ColorOverLifetime = SubResource("Gradient_4")
+Render = 1
+VelocityScale = 0.06
+Material = ExtResource("7_VFX-VenomDart-Drip")
+
+[node name="Haze" type="Node3D" parent="Head"]
+script = ExtResource("4_VfxParticles")
+Looping = true
+Gravity = -0.03
+Lifetime = Vector2(0.4, 0.6)
+Speed = Vector2(0.05, 0.2)
+Size = Vector2(0.3, 0.5)
+Rotation2D = Vector2(0, 6.283185)
+RateOverDistance = 3
+ShapeRadius = 0.06
+SizeOverLifetime = SubResource("Curve_5")
+ColorOverLifetime = SubResource("Gradient_6")
+Material = ExtResource("8_VFX-VenomDart-Haze")

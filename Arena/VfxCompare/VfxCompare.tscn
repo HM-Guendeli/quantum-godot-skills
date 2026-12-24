@@ -1,14 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Arena/VfxCompare/VfxCompare.cs" id="1"]
-[ext_resource type="PackedScene" path="res://Arena/VfxCompare/Old/Slash-VFX-Activated.tscn" id="old0"]
-[ext_resource type="PackedScene" path="res://Arena/Examples/01-Basics/01.01-Slash/Slash-VFX-Activated.tscn" id="new0"]
-[ext_resource type="PackedScene" path="res://Arena/VfxCompare/Old/Fireball-VFX-Flight.tscn" id="old1"]
-[ext_resource type="PackedScene" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Fireball-VFX-Flight.tscn" id="new1"]
-[ext_resource type="PackedScene" path="res://Arena/VfxCompare/Old/Fireball-VFX-Impact.tscn" id="old2"]
-[ext_resource type="PackedScene" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Fireball-VFX-Impact.tscn" id="new2"]
-[ext_resource type="PackedScene" path="res://Arena/VfxCompare/Old/BattleTrance-VFX-Activated.tscn" id="old3"]
-[ext_resource type="PackedScene" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/BattleTrance-VFX-Activated.tscn" id="new3"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
@@ -35,8 +27,6 @@ anchor_bottom = 1.0
 script = ExtResource("1")
 Worlds = [NodePath("Views/Old/View/World"), NodePath("Views/New/View/World")]
 Title = NodePath("Title")
-Old = [ExtResource("old0"), ExtResource("old1"), ExtResource("old2"), ExtResource("old3")]
-New = [ExtResource("new0"), ExtResource("new1"), ExtResource("new2"), ExtResource("new3")]
 
 [node name="Views" type="HBoxContainer" parent="."]
 layout_mode = 1

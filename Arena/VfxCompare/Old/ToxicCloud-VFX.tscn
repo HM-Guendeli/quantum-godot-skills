@@ -1,0 +1,212 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="1_VfxParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Fog.tres" id="2_VFX-ToxicCloud-Fog"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Spore.tres" id="3_VFX-ToxicCloud-Spore"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Star.tres" id="4_VFX-ToxicCloud-Star"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Disc.tres" id="5_VFX-ToxicCloud-Disc"]
+[ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="6_Quad-XZ"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGround.cs" id="7_VfxGround"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Ring.tres" id="8_VFX-ToxicCloud-Ring"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/Materials/VFX-ToxicCloud-Splash.tres" id="9_VFX-ToxicCloud-Splash"]
+[ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/ToxicCloud-VFX-Spawn.tres" id="10_ToxicCloud-VFX-Spawn"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="11_VfxAnimation"]
+[ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.02-ToxicCloud/ToxicCloud-VFX-Pool.tres" id="12_ToxicCloud-VFX-Pool"]
+
+[sub_resource type="Curve" id="Curve_1"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.7), 0.857143, 0.857143, 0, 0, Vector2(0.35, 1), 0.505495, 0.505495, 0, 0, Vector2(1, 1.1), 0.153846, 0.153846, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_2"]
+offsets = PackedFloat32Array(0, 0.250004, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_3"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 0.941176, 0.941176, 0, 0, Vector2(0.85, 1.1), -3.196079, -3.196079, 0, 0, Vector2(1, 0), -7.333334, -7.333334, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_4"]
+offsets = PackedFloat32Array(0, 0.850004, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_5"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 2.0, 2.0, 0, 0, Vector2(0.35, 1), 0.384615, 0.384615, 0, 0, Vector2(1, 0.2), -1.230769, -1.230769, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_6"]
+offsets = PackedFloat32Array(0, 0.2, 0.500008, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_7"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.3), 2.333333, 2.333333, 0, 0, Vector2(0.3, 1), 1.309524, 1.309524, 0, 0, Vector2(1, 1.2), 0.285714, 0.285714, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_8"]
+offsets = PackedFloat32Array(0, 0.300008, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_9"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6), 1.142857, 1.142857, 0, 0, Vector2(0.35, 1), 0.186813, 0.186813, 0, 0, Vector2(1, 0.5), -0.769231, -0.769231, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_10"]
+offsets = PackedFloat32Array(0, 0.050004, 0.4, 1)
+colors = PackedColorArray(0.894118, 0.960784, 0.478431, 0, 0.860782, 0.940685, 0.447056, 1, 0.627451, 0.8, 0.227451, 1, 0.160784, 0.6, 0.309804, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_11"]
+_data = {
+&"ToxicCloud-VFX-Spawn": ExtResource("10_ToxicCloud-VFX-Spawn")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_12"]
+_data = {
+&"ToxicCloud-VFX-Pool": ExtResource("12_ToxicCloud-VFX-Pool")
+}
+
+[node name="ToxicCloud-VFX" type="Node3D"]
+
+[node name="Fog" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+script = ExtResource("1_VfxParticles")
+Looping = true
+Gravity = -0.01
+Lifetime = Vector2(2, 3)
+Speed = Vector2(0.1, 0.3)
+Size = Vector2(1.6, 2.4)
+Rotation2D = Vector2(0, 6.283185)
+RateOverTime = 14
+Shape = 4
+ShapeRadius = 2.2
+ShapeRotation = Vector3(-90, 0, 0)
+OrbitalY = 0.25
+SpinMin = Vector3(0, 0, -0.261799)
+SpinMax = Vector3(0, 0, 0.261799)
+SizeOverLifetime = SubResource("Curve_1")
+ColorOverLifetime = SubResource("Gradient_2")
+Material = ExtResource("2_VFX-ToxicCloud-Fog")
+
+[node name="Bubbles" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("1_VfxParticles")
+Looping = true
+Gravity = -0.05
+Lifetime = Vector2(0.8, 1.3)
+Speed = Vector2(0.3, 0.6)
+Size = Vector2(0.12, 0.24)
+Rotation2D = Vector2(0, 6.283185)
+RateOverTime = 10
+Shape = 4
+ShapeRadius = 2.4
+ShapeRotation = Vector3(-90, 0, 0)
+SizeOverLifetime = SubResource("Curve_3")
+ColorOverLifetime = SubResource("Gradient_4")
+Material = ExtResource("3_VFX-ToxicCloud-Spore")
+
+[node name="Stars" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+script = ExtResource("1_VfxParticles")
+Looping = true
+Gravity = -0.05
+Lifetime = Vector2(0.6, 1)
+Speed = Vector2(0.1, 0.3)
+Size = Vector2(0.06, 0.12)
+Rotation2D = Vector2(0, 6.283185)
+RateOverTime = 5
+Shape = 4
+ShapeRadius = 2.4
+ShapeRotation = Vector3(-90, 0, 0)
+SizeOverLifetime = SubResource("Curve_5")
+ColorOverLifetime = SubResource("Gradient_6")
+Material = ExtResource("4_VFX-ToxicCloud-Star")
+
+[node name="Pool" type="MeshInstance3D" parent="."]
+transform = Transform3D(6.6, 0, 0, 0, 1, 0, 0, 0, 6.6, 0, 0.014, 0)
+material_override = ExtResource("5_VFX-ToxicCloud-Disc")
+cast_shadow = 0
+mesh = ExtResource("6_Quad-XZ")
+
+[node name="Ground" type="Node" parent="Pool"]
+script = ExtResource("7_VfxGround")
+Height = 0.014
+SearchAbove = 0.5
+MaxDistance = 6
+Follow = false
+
+[node name="Edge" type="MeshInstance3D" parent="."]
+transform = Transform3D(6.6, 0, 0, 0, 1, 0, 0, 0, 6.6, 0, 0.02, 0)
+material_override = ExtResource("8_VFX-ToxicCloud-Ring")
+cast_shadow = 0
+mesh = ExtResource("6_Quad-XZ")
+
+[node name="Ground" type="Node" parent="Edge"]
+script = ExtResource("7_VfxGround")
+Height = 0.02
+SearchAbove = 0.5
+MaxDistance = 6
+Follow = false
+
+[node name="Spawn" type="Node3D" parent="."]
+
+[node name="Flash" type="Node3D" parent="Spawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+script = ExtResource("1_VfxParticles")
+Duration = 0.3
+Lifetime = Vector2(0.16, 0.192)
+Size = Vector2(2.2, 2.6)
+Rotation2D = Vector2(0, 6.283185)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(1)
+ShapeRadius = 0.01
+SizeOverLifetime = SubResource("Curve_7")
+ColorOverLifetime = SubResource("Gradient_8")
+Material = ExtResource("4_VFX-ToxicCloud-Star")
+
+[node name="Splash" type="Node3D" parent="Spawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+script = ExtResource("1_VfxParticles")
+Duration = 0.3
+Gravity = 0.6
+Lifetime = Vector2(0.5, 0.8)
+Speed = Vector2(3, 6)
+Size = Vector2(0.3, 0.6)
+BurstTimes = PackedFloat32Array(0)
+BurstCounts = PackedInt32Array(30)
+Shape = 2
+ShapeRadius = 0.3
+ShapeAngle = 60
+ShapeRotation = Vector3(-90, 0, 0)
+SizeOverLifetime = SubResource("Curve_9")
+ColorOverLifetime = SubResource("Gradient_10")
+Render = 1
+VelocityScale = 0.06
+Material = ExtResource("9_VFX-ToxicCloud-Splash")
+
+[node name="Shock" type="MeshInstance3D" parent="Spawn"]
+transform = Transform3D(7, 0, 0, 0, 1, 0, 0, 0, 7, 0, 0.024, 0)
+material_override = ExtResource("8_VFX-ToxicCloud-Ring")
+cast_shadow = 0
+mesh = ExtResource("6_Quad-XZ")
+
+[node name="Ground" type="Node" parent="Spawn/Shock"]
+script = ExtResource("7_VfxGround")
+Height = 0.024
+SearchAbove = 0.5
+MaxDistance = 6
+Follow = false
+
+[node name="Animation" type="AnimationPlayer" parent="Spawn"]
+root_node = NodePath("..")
+libraries/ = SubResource("AnimationLibrary_11")
+script = ExtResource("11_VfxAnimation")
+Clip = &"ToxicCloud-VFX-Spawn"
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+root_node = NodePath("..")
+libraries/ = SubResource("AnimationLibrary_12")
+script = ExtResource("11_VfxAnimation")
+Clip = &"ToxicCloud-VFX-Pool"

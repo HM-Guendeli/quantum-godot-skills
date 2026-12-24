@@ -4,13 +4,14 @@
 [ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.06-BulwarkStance/Materials/VFX-BulwarkStance-Plate.tres" id="2_VFX-BulwarkStance-Plate"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Plate-Hex.obj" id="3_Plate-Hex"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSpinner.cs" id="4_VfxSpinner"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="5_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.06-BulwarkStance/Materials/VFX-BulwarkStance-White-Glow.tres" id="6_VFX-BulwarkStance-White-Glow"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.06-BulwarkStance/Materials/VFX-BulwarkStance-Shimmer.tres" id="7_VFX-BulwarkStance-Shimmer"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="8_VfxDestroyAfter"]
 [ext_resource type="Animation" path="res://Arena/Examples/02-Skills/02.06-BulwarkStance/BulwarkStance-VFX-Activated.tres" id="9_BulwarkStance-VFX-Activated"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="10_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="11_VfxStopOnDespawn"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.06-BulwarkStance/Materials/VFX-BulwarkStance-White-Glow-Gpu.tres" id="gpu0_VFX-BulwarkStance-White-Glow-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.06-BulwarkStance/Materials/VFX-BulwarkStance-Shimmer-Gpu.tres" id="gpu3_VFX-BulwarkStance-Shimmer-Gpu"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -29,6 +30,43 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 _data = {
 &"BulwarkStance-VFX-Activated": ExtResource("9_BulwarkStance-VFX-Activated")
 }
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_1"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_3"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_4"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_2")
+shader_parameter/lifetime = Vector2(0.3, 0.36)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.01
+shader_parameter/size = Vector2(2.2, 2.6)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_1")
+shader_parameter/tint = Vector4(0.87451, 0.941176, 0.980392, 1)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_5"]
+gradient = SubResource("Gradient_3")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_6"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_5")
+shader_parameter/gravity = -0.05
+shader_parameter/lifetime = Vector2(0.6, 1)
+shader_parameter/rate = 5
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 1.3
+shader_parameter/shape_thickness = 0.15
+shader_parameter/size = Vector2(0.05, 0.1)
+shader_parameter/speed = Vector2(0.1, 0.3)
 
 [node name="BulwarkStance-VFX-Activated" type="Node3D"]
 script = ExtResource("1_SkillViewObjectNode")
@@ -68,35 +106,37 @@ BobAmplitude = 0.04
 BobFrequency = 0.5
 BobPhase = 0
 
-[node name="Flash" type="Node3D" parent="."]
+[node name="Flash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-script = ExtResource("5_VfxParticles")
-Duration = 0.3
-Lifetime = Vector2(0.3, 0.36)
-Size = Vector2(2.2, 2.6)
-Rotation2D = Vector2(0, 6.283185)
-Color = Color(0.87451, 0.941176, 0.980392, 1)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(1)
-ShapeRadius = 0.01
-SizeOverLifetime = SubResource("Curve_1")
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("6_VFX-BulwarkStance-White-Glow")
+material_override = ExtResource("gpu0_VFX-BulwarkStance-White-Glow-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 1
+lifetime = 0.41
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-8, -8, -8, 16, 16, 16)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_4")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Shimmer" type="Node3D" parent="."]
+[node name="Shimmer" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-script = ExtResource("5_VfxParticles")
-Duration = 1.3
-Gravity = -0.05
-Lifetime = Vector2(0.6, 1)
-Speed = Vector2(0.1, 0.3)
-Size = Vector2(0.05, 0.1)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 5
-ShapeRadius = 1.3
-ShapeThickness = 0.15
-ColorOverLifetime = SubResource("Gradient_3")
-Material = ExtResource("7_VFX-BulwarkStance-Shimmer")
+material_override = ExtResource("gpu3_VFX-BulwarkStance-Shimmer-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 6
+lifetime = 2.35
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_6")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="DestroyAfter" type="Node" parent="."]
 script = ExtResource("8_VfxDestroyAfter")

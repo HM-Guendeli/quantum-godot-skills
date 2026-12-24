@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/GpuParticle.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://Arena/3rdParty/Kenney-ParticlePack/Textures/spark_04.png" id="2_spark_04"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/additive = true
+shader_parameter/base_color = Vector4(1.515717, 0.294985, 0.013845, 1)
+shader_parameter/base_map = ExtResource("2_spark_04")
+shader_parameter/soft_fade_distance = 0.75
+shader_parameter/soft_particles = false

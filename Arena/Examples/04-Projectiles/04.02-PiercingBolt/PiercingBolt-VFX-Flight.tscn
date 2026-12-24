@@ -3,13 +3,12 @@
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Bolt.tres" id="1_VFX-PiercingBolt-Bolt"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Dart.obj" id="2_Dart"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSpinner.cs" id="3_VfxSpinner"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="4_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Glow.tres" id="5_VFX-PiercingBolt-Glow"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Spark.tres" id="6_VFX-PiercingBolt-Spark"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Cyan-Trail.tres" id="7_VFX-PiercingBolt-Cyan-Trail"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Steel-Trail.tres" id="8_VFX-PiercingBolt-Steel-Trail"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="9_Quad-XZ"]
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Ring.tres" id="10_VFX-PiercingBolt-Ring"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Glow-Gpu.tres" id="gpu0_VFX-PiercingBolt-Glow-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Spark-Gpu.tres" id="gpu3_VFX-PiercingBolt-Spark-Gpu"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
@@ -18,24 +17,6 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="Gradient" id="Gradient_2"]
 offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="Curve" id="Curve_3"]
-_limits = [0.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 0.34), -0.34, -0.34, 0, 0, Vector2(1, 0), -0.34, -0.34, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_4"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="Curve" id="Curve_5"]
-_limits = [0.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 0.12), -0.12, -0.12, 0, 0, Vector2(1, 0), -0.12, -0.12, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_6"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="Curve" id="Curve_7"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -49,6 +30,87 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="Gradient" id="Gradient_9"]
 offsets = PackedFloat32Array(0, 0.4, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_1"]
+gradient = SubResource("Gradient_1")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_2"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_3"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_1")
+shader_parameter/lifetime = Vector2(0.12, 0.12)
+shader_parameter/local_space = true
+shader_parameter/one_shot = false
+shader_parameter/rate = 30
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.02
+shader_parameter/size = Vector2(0.9, 1)
+shader_parameter/slots = 33.3333
+shader_parameter/spin_max = Vector3(0, 0, 8.726646)
+shader_parameter/spin_min = Vector3(0, 0, -8.726646)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_4"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_5"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_4")
+shader_parameter/lifetime = Vector2(0.12, 0.12)
+shader_parameter/local_space = true
+shader_parameter/one_shot = false
+shader_parameter/rate = 30
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.02
+shader_parameter/size = Vector2(0.35, 0.45)
+shader_parameter/slots = 33.3333
+shader_parameter/spin_max = Vector3(0, 0, 15.707963)
+shader_parameter/spin_min = Vector3(0, 0, -15.707963)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_6"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_7")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_7"]
+gradient = SubResource("Gradient_8")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_8"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/align_to_node = true
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_7")
+shader_parameter/lifetime = Vector2(0.32, 0.36)
+shader_parameter/mesh_tilt = Vector3(1.570796, 0, 0)
+shader_parameter/one_shot = false
+shader_parameter/rate = 0
+shader_parameter/rate_over_distance = 2.2
+shader_parameter/render = 3
+shader_parameter/shape_radius = 0.001
+shader_parameter/size = Vector2(0.3, 0.3)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_6")
+shader_parameter/slots = 33.3333
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_9"]
+gradient = SubResource("Gradient_9")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_10"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_9")
+shader_parameter/gravity = 0.2
+shader_parameter/lifetime = Vector2(0.2, 0.4)
+shader_parameter/one_shot = false
+shader_parameter/rate = 0
+shader_parameter/rate_over_distance = 10
+shader_parameter/render = 1
+shader_parameter/shape_radius = 0.08
+shader_parameter/size = Vector2(0.04, 0.08)
+shader_parameter/slots = 140
+shader_parameter/speed = Vector2(0.3, 1)
+shader_parameter/velocity_scale = 0.04
 
 [node name="PiercingBolt-VFX-Flight" type="Node3D"]
 
@@ -68,92 +130,59 @@ BobAmplitude = 0
 BobFrequency = 1
 BobPhase = 0
 
-[node name="Tip" type="Node3D" parent="Head"]
+[node name="Tip" type="GPUParticles3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8)
-script = ExtResource("4_VfxParticles")
-Looping = true
-WorldSpace = false
-Lifetime = Vector2(0.12, 0.12)
-Size = Vector2(0.9, 1)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 30
-ShapeRadius = 0.02
-SpinMin = Vector3(0, 0, -8.726646)
-SpinMax = Vector3(0, 0, 8.726646)
-ColorOverLifetime = SubResource("Gradient_1")
-Material = ExtResource("5_VFX-PiercingBolt-Glow")
+material_override = ExtResource("gpu0_VFX-PiercingBolt-Glow-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 4
+lifetime = 0.12
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+local_coords = true
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_3")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="TipSpark" type="Node3D" parent="Head"]
+[node name="TipSpark" type="GPUParticles3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.85)
-script = ExtResource("4_VfxParticles")
-Looping = true
-WorldSpace = false
-Lifetime = Vector2(0.12, 0.12)
-Size = Vector2(0.35, 0.45)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 30
-ShapeRadius = 0.02
-SpinMin = Vector3(0, 0, -15.707963)
-SpinMax = Vector3(0, 0, 15.707963)
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("6_VFX-PiercingBolt-Spark")
+material_override = ExtResource("gpu3_VFX-PiercingBolt-Spark-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 4
+lifetime = 0.12
+fixed_fps = 0
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+local_coords = true
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_5")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Ribbon" type="Node3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8)
-script = ExtResource("4_VfxParticles")
-Looping = true
-Lifetime = Vector2(0.03, 0.03)
-Size = Vector2(0.02, 0.02)
-RateOverTime = 60
-ShapeRadius = 0.001
-Render = 4
-TrailMaterial = ExtResource("7_VFX-PiercingBolt-Cyan-Trail")
-TrailLifetime = 0.45
-TrailMinDistance = 0.05
-TrailWidth = SubResource("Curve_3")
-TrailColor = SubResource("Gradient_4")
-
-[node name="RibbonCore" type="Node3D" parent="Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
-script = ExtResource("4_VfxParticles")
-Looping = true
-Lifetime = Vector2(0.03, 0.03)
-Size = Vector2(0.02, 0.02)
-RateOverTime = 60
-ShapeRadius = 0.001
-Render = 4
-TrailMaterial = ExtResource("8_VFX-PiercingBolt-Steel-Trail")
-TrailLifetime = 0.28
-TrailMinDistance = 0.05
-TrailWidth = SubResource("Curve_5")
-TrailColor = SubResource("Gradient_6")
-
-[node name="SonicRings" type="Node3D" parent="Head"]
+[node name="SonicRings" type="GPUParticles3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
-script = ExtResource("4_VfxParticles")
-Looping = true
-Lifetime = Vector2(0.32, 0.36)
-Size = Vector2(0.3, 0.3)
-MeshTilt = Vector3(1.570796, 0, 0)
-RateOverDistance = 2.2
-ShapeRadius = 0.001
-SizeOverLifetime = SubResource("Curve_7")
-ColorOverLifetime = SubResource("Gradient_8")
-Render = 3
-Mesh = ExtResource("9_Quad-XZ")
-AlignToNode = true
-Material = ExtResource("10_VFX-PiercingBolt-Ring")
+material_override = ExtResource("10_VFX-PiercingBolt-Ring")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 12
+lifetime = 0.36
+fixed_fps = 0
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_8")
+draw_pass_1 = ExtResource("9_Quad-XZ")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Sparks" type="Node3D" parent="Head"]
-script = ExtResource("4_VfxParticles")
-Looping = true
-Gravity = 0.2
-Lifetime = Vector2(0.2, 0.4)
-Speed = Vector2(0.3, 1)
-Size = Vector2(0.04, 0.08)
-RateOverDistance = 10
-ShapeRadius = 0.08
-ColorOverLifetime = SubResource("Gradient_9")
-Render = 1
-VelocityScale = 0.04
-Material = ExtResource("6_VFX-PiercingBolt-Spark")
+[node name="Sparks" type="GPUParticles3D" parent="Head"]
+material_override = ExtResource("gpu3_VFX-PiercingBolt-Spark-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 56
+lifetime = 0.4
+fixed_fps = 0
+visibility_aabb = AABB(-7, -7, -7, 14, 14, 14)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_10")
+draw_pass_1 = SubResource("Gpu_QuadMesh_2")
+script = ExtResource("gpu2_VfxGpuParticles")

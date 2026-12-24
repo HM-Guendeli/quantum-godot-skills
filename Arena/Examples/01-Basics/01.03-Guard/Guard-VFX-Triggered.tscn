@@ -1,10 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="2_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.03-Guard/Materials/VFX-Guard-Mote.tres" id="3_VFX-Guard-Mote"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="4_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="5_VfxStopOnDespawn"]
+[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.03-Guard/Materials/VFX-Guard-Mote-Gpu.tres" id="gpu0_VFX-Guard-Mote-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -15,25 +16,50 @@ point_count = 3
 offsets = PackedFloat32Array(0, 0.450004, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_1"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_3"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_4"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/burst_count = 4
+shader_parameter/burst_sizes = PackedInt32Array(14, 12, 12, 10)
+shader_parameter/burst_times = PackedFloat32Array(0, 0.12, 0.24, 0.34)
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_2")
+shader_parameter/lifetime = Vector2(0.42, 0.5)
+shader_parameter/render = 1
+shader_parameter/shape_radius = 3.1
+shader_parameter/shape_thickness = 0
+shader_parameter/size = Vector2(0.09, 0.19)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_1")
+shader_parameter/speed = Vector2(-5.2, -4.4)
+shader_parameter/velocity_scale = 0.02
+
 [node name="Guard-VFX-Triggered" type="Node3D"]
 script = ExtResource("1_SkillViewObjectNode")
 
-[node name="Converge" type="Node3D" parent="."]
+[node name="Converge" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
-script = ExtResource("2_VfxParticles")
-Duration = 0.5
-Lifetime = Vector2(0.42, 0.5)
-Speed = Vector2(-5.2, -4.4)
-Size = Vector2(0.09, 0.19)
-BurstTimes = PackedFloat32Array(0, 0.12, 0.24, 0.34)
-BurstCounts = PackedInt32Array(14, 12, 12, 10)
-ShapeRadius = 3.1
-ShapeThickness = 0
-SizeOverLifetime = SubResource("Curve_1")
-ColorOverLifetime = SubResource("Gradient_2")
-Render = 1
-VelocityScale = 0.02
-Material = ExtResource("3_VFX-Guard-Mote")
+material_override = ExtResource("gpu0_VFX-Guard-Mote-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 48
+lifetime = 0.89
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_4")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="DestroyAfter" type="Node" parent="."]
 script = ExtResource("4_VfxDestroyAfter")

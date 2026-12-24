@@ -1,13 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/AuraViewObjectNode.cs" id="1_AuraViewObjectNode"]
-[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxParticles.cs" id="2_VfxParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-White-Glow.tres" id="3_VFX-IronSkin-White-Glow"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Steam.tres" id="4_VFX-IronSkin-Steam"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Steel-Shimmer.tres" id="5_VFX-IronSkin-Steel-Shimmer"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSkinOverlay.cs" id="6_VfxSkinOverlay"]
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Iron-Overlay.tres" id="7_VFX-IronSkin-Iron-Overlay"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="8_VfxStopOnDespawn"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-White-Glow-Gpu.tres" id="gpu0_VFX-IronSkin-White-Glow-Gpu"]
+[ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
+[ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Steam-Gpu.tres" id="gpu3_VFX-IronSkin-Steam-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Steel-Shimmer-Gpu.tres" id="gpu4_VFX-IronSkin-Steel-Shimmer-Gpu"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -58,116 +59,242 @@ point_count = 3
 offsets = PackedFloat32Array(0, 0.300008, 0.6, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_1"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_1")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_2"]
+gradient = SubResource("Gradient_2")
+width = 128
+
+[sub_resource type="QuadMesh" id="Gpu_QuadMesh_3"]
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_4"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_2")
+shader_parameter/lifetime = Vector2(0.18, 0.216)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.01
+shader_parameter/size = Vector2(2.6, 3)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_1")
+shader_parameter/tint = Vector4(0.87451, 0.941176, 0.980392, 1)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_5"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_3")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_6"]
+gradient = SubResource("Gradient_4")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_7"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/burst_count = 2
+shader_parameter/burst_sizes = PackedInt32Array(10, 8, 0, 0)
+shader_parameter/burst_times = PackedFloat32Array(0, 0.08, 0, 0)
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_6")
+shader_parameter/drag = 1.5
+shader_parameter/gravity = -0.1
+shader_parameter/lifetime = Vector2(0.7, 1.1)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.6
+shader_parameter/shape_thickness = 0.35
+shader_parameter/size = Vector2(0.35, 0.6)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_5")
+shader_parameter/speed = Vector2(0.3, 0.8)
+shader_parameter/spin_max = Vector3(0, 0, 0.698132)
+shader_parameter/spin_min = Vector3(0, 0, -0.698132)
+shader_parameter/velocity_max = Vector3(0.3, 2.6, 0.3)
+shader_parameter/velocity_min = Vector3(-0.3, 1.4, -0.3)
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_8"]
+gradient = SubResource("Gradient_5")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_9"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_8")
+shader_parameter/drag = 3
+shader_parameter/gravity = 0.3
+shader_parameter/lifetime = Vector2(0.3, 0.5)
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.6
+shader_parameter/shape_thickness = 0.2
+shader_parameter/size = Vector2(0.06, 0.14)
+shader_parameter/speed = Vector2(1.5, 3)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_10"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_6")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_11"]
+gradient = SubResource("Gradient_7")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_12"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_11")
+shader_parameter/gravity = -0.12
+shader_parameter/lifetime = Vector2(0.8, 1.2)
+shader_parameter/one_shot = false
+shader_parameter/rate = 1.6
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 2
+shader_parameter/shape_angle = 15
+shader_parameter/shape_radius = 0.1
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.18, 0.3)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_10")
+shader_parameter/slots = 1.66667
+shader_parameter/speed = Vector2(0.4, 0.7)
+shader_parameter/spin_max = Vector3(0, 0, 0.523599)
+shader_parameter/spin_min = Vector3(0, 0, -0.523599)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_13"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_8")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_14"]
+gradient = SubResource("Gradient_9")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_15"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_14")
+shader_parameter/gravity = -0.12
+shader_parameter/lifetime = Vector2(0.8, 1.2)
+shader_parameter/one_shot = false
+shader_parameter/rate = 1.6
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape = 2
+shader_parameter/shape_angle = 15
+shader_parameter/shape_radius = 0.1
+shader_parameter/shape_rotation = Vector3(-90, 0, 0)
+shader_parameter/size = Vector2(0.18, 0.3)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_13")
+shader_parameter/slots = 1.66667
+shader_parameter/speed = Vector2(0.4, 0.7)
+shader_parameter/spin_max = Vector3(0, 0, 0.523599)
+shader_parameter/spin_min = Vector3(0, 0, -0.523599)
+
+[sub_resource type="CurveTexture" id="Gpu_CurveTexture_16"]
+width = 128
+texture_mode = 1
+curve = SubResource("Curve_10")
+
+[sub_resource type="GradientTexture1D" id="Gpu_GradientTexture1D_17"]
+gradient = SubResource("Gradient_11")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="Gpu_ShaderMaterial_18"]
+shader = ExtResource("gpu1_ParticleProcess")
+shader_parameter/color_gradient = SubResource("Gpu_GradientTexture1D_17")
+shader_parameter/lifetime = Vector2(0.4, 0.7)
+shader_parameter/one_shot = false
+shader_parameter/rate = 3
+shader_parameter/rotation = Vector2(0, 6.283185)
+shader_parameter/shape_radius = 0.55
+shader_parameter/shape_thickness = 0.1
+shader_parameter/size = Vector2(0.05, 0.1)
+shader_parameter/size_curve = SubResource("Gpu_CurveTexture_16")
+shader_parameter/slots = 4.28571
+
 [node name="IronSkin-VFX-Aura" type="Node3D"]
 script = ExtResource("1_AuraViewObjectNode")
 
-[node name="Quench" type="Node3D" parent="."]
+[node name="Quench" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-script = ExtResource("2_VfxParticles")
-Duration = 0.3
-Lifetime = Vector2(0.18, 0.216)
-Size = Vector2(2.6, 3)
-Rotation2D = Vector2(0, 6.283185)
-Color = Color(0.87451, 0.941176, 0.980392, 1)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(1)
-ShapeRadius = 0.01
-SizeOverLifetime = SubResource("Curve_1")
-ColorOverLifetime = SubResource("Gradient_2")
-Material = ExtResource("3_VFX-IronSkin-White-Glow")
+material_override = ExtResource("gpu0_VFX-IronSkin-White-Glow-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 1
+lifetime = 0.266
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-9, -9, -9, 18, 18, 18)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_4")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Steam" type="Node3D" parent="."]
+[node name="Steam" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-script = ExtResource("2_VfxParticles")
-Duration = 0.4
-Gravity = -0.1
-Lifetime = Vector2(0.7, 1.1)
-Speed = Vector2(0.3, 0.8)
-Size = Vector2(0.35, 0.6)
-Rotation2D = Vector2(0, 6.283185)
-BurstTimes = PackedFloat32Array(0, 0.08)
-BurstCounts = PackedInt32Array(10, 8)
-ShapeRadius = 0.6
-ShapeThickness = 0.35
-VelocityMin = Vector3(-0.3, 1.4, -0.3)
-VelocityMax = Vector3(0.3, 2.6, 0.3)
-Drag = 1.5
-SpinMin = Vector3(0, 0, -0.698132)
-SpinMax = Vector3(0, 0, 0.698132)
-SizeOverLifetime = SubResource("Curve_3")
-ColorOverLifetime = SubResource("Gradient_4")
-Material = ExtResource("4_VFX-IronSkin-Steam")
+material_override = ExtResource("gpu3_VFX-IronSkin-Steam-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 18
+lifetime = 1.23
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-11, -11, -11, 22, 22, 22)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_7")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Sizzle" type="Node3D" parent="."]
+[node name="Sizzle" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-script = ExtResource("2_VfxParticles")
-Duration = 0.3
-Gravity = 0.3
-Lifetime = Vector2(0.3, 0.5)
-Speed = Vector2(1.5, 3)
-Size = Vector2(0.06, 0.14)
-Rotation2D = Vector2(0, 6.283185)
-BurstTimes = PackedFloat32Array(0)
-BurstCounts = PackedInt32Array(26)
-ShapeRadius = 0.6
-ShapeThickness = 0.2
-Drag = 3
-ColorOverLifetime = SubResource("Gradient_5")
-Material = ExtResource("5_VFX-IronSkin-Steel-Shimmer")
+material_override = ExtResource("gpu4_VFX-IronSkin-Steel-Shimmer-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 26
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+draw_order = 0
+process_material = SubResource("Gpu_ShaderMaterial_9")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Wisps-L" type="Node3D" parent="."]
+[node name="Wisps-L" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.5, 0)
-script = ExtResource("2_VfxParticles")
-Looping = true
-Gravity = -0.12
-Lifetime = Vector2(0.8, 1.2)
-Speed = Vector2(0.4, 0.7)
-Size = Vector2(0.18, 0.3)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 1.6
-Shape = 2
-ShapeRadius = 0.1
-ShapeAngle = 15
-ShapeRotation = Vector3(-90, 0, 0)
-SpinMin = Vector3(0, 0, -0.523599)
-SpinMax = Vector3(0, 0, 0.523599)
-SizeOverLifetime = SubResource("Curve_6")
-ColorOverLifetime = SubResource("Gradient_7")
-Material = ExtResource("4_VFX-IronSkin-Steam")
+material_override = ExtResource("gpu3_VFX-IronSkin-Steam-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 2
+lifetime = 1.2
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_12")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Wisps-R" type="Node3D" parent="."]
+[node name="Wisps-R" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.5, 0)
-script = ExtResource("2_VfxParticles")
-Looping = true
-Gravity = -0.12
-Lifetime = Vector2(0.8, 1.2)
-Speed = Vector2(0.4, 0.7)
-Size = Vector2(0.18, 0.3)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 1.6
-Shape = 2
-ShapeRadius = 0.1
-ShapeAngle = 15
-ShapeRotation = Vector3(-90, 0, 0)
-SpinMin = Vector3(0, 0, -0.523599)
-SpinMax = Vector3(0, 0, 0.523599)
-SizeOverLifetime = SubResource("Curve_8")
-ColorOverLifetime = SubResource("Gradient_9")
-Material = ExtResource("4_VFX-IronSkin-Steam")
+material_override = ExtResource("gpu3_VFX-IronSkin-Steam-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 2
+lifetime = 1.2
+fixed_fps = 0
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_15")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
-[node name="Glints" type="Node3D" parent="."]
+[node name="Glints" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-script = ExtResource("2_VfxParticles")
-Looping = true
-Lifetime = Vector2(0.4, 0.7)
-Size = Vector2(0.05, 0.1)
-Rotation2D = Vector2(0, 6.283185)
-RateOverTime = 3
-ShapeRadius = 0.55
-ShapeThickness = 0.1
-SizeOverLifetime = SubResource("Curve_10")
-ColorOverLifetime = SubResource("Gradient_11")
-Material = ExtResource("5_VFX-IronSkin-Steel-Shimmer")
+material_override = ExtResource("gpu4_VFX-IronSkin-Steel-Shimmer-Gpu")
+cast_shadow = 0
+sorting_use_aabb_center = false
+amount = 3
+lifetime = 0.7
+fixed_fps = 0
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+draw_order = 1
+process_material = SubResource("Gpu_ShaderMaterial_18")
+draw_pass_1 = SubResource("Gpu_QuadMesh_3")
+script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="SkinOverlay" type="Node" parent="."]
 script = ExtResource("6_VfxSkinOverlay")
