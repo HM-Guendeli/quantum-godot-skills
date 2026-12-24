@@ -1,0 +1,50 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/fonts/lilita_one_regular.ttf" id="1_font"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/ButtonOutline.png" id="2_outline"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_field"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+texture = ExtResource("2_outline")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.41960788, 0.41960788, 0.41960788, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_field_disabled"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+texture = ExtResource("2_outline")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.32910418, 0.32910418, 0.32910418, 0.5019608)
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 25
+Button/colors/font_color = Color(0.9921569, 0.98823535, 0.9607844, 1)
+Button/colors/font_disabled_color = Color(0.9921569, 0.98823535, 0.9607844, 1)
+Button/colors/font_focus_color = Color(0.9921569, 0.98823535, 0.9607844, 1)
+Button/colors/font_hover_color = Color(0.9921569, 0.98823535, 0.9607844, 1)
+Button/colors/font_hover_pressed_color = Color(0.9921569, 0.98823535, 0.9607844, 1)
+Button/colors/font_pressed_color = Color(0.9921569, 0.98823535, 0.9607844, 1)
+Button/styles/disabled = SubResource("StyleBoxEmpty_none")
+Button/styles/focus = SubResource("StyleBoxEmpty_none")
+Button/styles/hover = SubResource("StyleBoxEmpty_none")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_none")
+Button/styles/normal = SubResource("StyleBoxEmpty_none")
+Button/styles/pressed = SubResource("StyleBoxEmpty_none")
+LineEdit/colors/caret_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+LineEdit/colors/font_color = Color(0, 0, 0, 1)
+LineEdit/colors/font_placeholder_color = Color(0.41960788, 0.41960788, 0.41960788, 1)
+LineEdit/colors/font_uneditable_color = Color(0, 0, 0, 0.5019608)
+LineEdit/colors/selection_color = Color(0.65882355, 0.80784315, 1, 0.7529412)
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_none")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_field")
+LineEdit/styles/read_only = SubResource("StyleBoxTexture_field_disabled")

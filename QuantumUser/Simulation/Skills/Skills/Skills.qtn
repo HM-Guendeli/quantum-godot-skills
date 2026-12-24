@@ -1,0 +1,117 @@
+using Quantum.Addons.Skills;
+
+enum ESkillState : Byte
+{
+    None         = 0,
+    Activating   = 1,
+    Active       = 2,
+    Deactivating = 4,
+}
+
+enum ESkillEvent : Byte
+{
+    None        =  0,
+    Triggered   =  1,
+    Activated   =  2,
+    Deactivated =  4,
+    Interrupted =  8,
+    Replenished = 16,
+    Refreshed   = 32,
+    Failed      = 64,
+}
+
+enum ESkillConditionPhase : Byte
+{
+    None            = 0,
+    OnTrigger       = 1,
+    OnActivate      = 2,
+    WhileActivating = 4,
+    WhileActive     = 8,
+}
+
+enum ESkillActionPhase : Byte
+{
+    None       = 0,
+    Trigger    = 1,
+    Activate   = 2,
+    Deactivate = 4,
+    Tick       = 8,
+}
+
+[ExcludeFromPrototype]
+struct SkillRef
+{
+    [ExcludeFromPrototype] EntityRef Owner;
+    [ExcludeFromPrototype] int       Id;
+}
+
+[ExcludeFromPrototype]
+struct SkillCreateInfo
+{
+    [ExcludeFromPrototype] SkillRef Reference;
+    [ExcludeFromPrototype] AssetRef Config;
+    [ExcludeFromPrototype] int      Index;
+    [ExcludeFromPrototype] byte     Flags;
+}
+
+[ExcludeFromPrototype]
+struct SkillResult
+{
+    [ExcludeFromPrototype] int Code;
+}
+
+[ExcludeFromPrototype]
+struct Skill
+{
+    [ExcludeFromPrototype] SkillRef    Reference;
+    [ExcludeFromPrototype] AssetRef    Config;
+    [ExcludeFromPrototype] byte        Flags;
+    [ExcludeFromPrototype] ESkillState State;
+    [ExcludeFromPrototype] FP          StateTime;
+    [ExcludeFromPrototype] FP          StateDuration;
+    [ExcludeFromPrototype] int         ActivationFrame;
+    [ExcludeFromPrototype] FP          TickTime;
+    [ExcludeFromPrototype] FP          TickInterval;
+    [ExcludeFromPrototype] FP          Cooldown;
+    [ExcludeFromPrototype] FP          RemainingCooldown;
+    [ExcludeFromPrototype] int         Charges;
+    [ExcludeFromPrototype] int         MaxCharges;
+    [ExcludeFromPrototype] FP          RechargeTime;
+    [ExcludeFromPrototype] FP          ChargeTime;
+    [ExcludeFromPrototype] EntityRef   DataEntity;
+    [ExcludeFromPrototype] int         Group;
+}
+
+[CodeGen(NotMainUnityWrapper)]
+component Skills
+{
+    [ExcludeFromPrototype] EntityRef             Entity;
+    [ExcludeFromPrototype] list<Skill>           Active;
+    [ExcludeFromPrototype] list<SkillCreateInfo> Pending;
+    [ExcludeFromPrototype] byte                  Flags;
+    [ExcludeFromPrototype] byte                  LockDepth;
+    [ExcludeFromPrototype] int                   LastSkillId;
+    [ExcludeFromPrototype] FP                    GlobalCooldown;
+}
+
+signal SkillTriggered  (SkillRef skill);
+signal SkillActivated  (SkillRef skill);
+signal SkillDeactivated(SkillRef skill);
+signal SkillInterrupted(SkillRef skill, SkillResult result);
+signal SkillReplenished(SkillRef skill, int charges);
+signal SkillRefreshed  (SkillRef skill);
+signal SkillFailed     (SkillRef skill, SkillResult result);
+
+event SkillEvent
+{
+    SkillRef    Skill;
+    SkillConfig Config;
+}
+
+event SkillTriggered   : SkillEvent {}
+event SkillActivated   : SkillEvent {}
+event SkillDeactivated : SkillEvent {}
+event SkillInterrupted : SkillEvent { SkillResult Result; }
+event SkillReplenished : SkillEvent { int Charges; }
+event SkillRefreshed   : SkillEvent {}
+event SkillFailed      : SkillEvent { SkillResult Result; }

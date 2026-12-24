@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://MainMenu/MainMenu.cs" id="1_menu"]
+[ext_resource type="Script" path="res://Common/UICanvas.cs" id="2_canvas"]
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/Background.png" id="4_background"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/QuantumStarter.png" id="5_logo"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/QuantumStarterOverlay.png" id="6_overlay"]
+[ext_resource type="PackedScene" path="res://MainMenu/MenuButton.tscn" id="7_card"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/PlatformerThumbnail.png" id="8_platformer"]
+[ext_resource type="Script" path="res://Common/UIButton.cs" id="9_button"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/ExitButton.png" id="10_exit"]
+
+[node name="MainMenu" type="Node" node_paths=PackedStringArray("ExitButton")]
+script = ExtResource("1_menu")
+ExitButton = NodePath("Canvas/ExitButton")
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("2_canvas")
+
+[node name="Background" type="TextureRect" parent="Canvas"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.6818
+mouse_filter = 2
+texture = ExtResource("4_background")
+expand_mode = 1
+
+[node name="Logo" type="TextureRect" parent="Canvas"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -283.0
+offset_top = -451.88895
+offset_right = 257.0
+offset_bottom = -76.11105
+mouse_filter = 2
+texture = ExtResource("5_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Overlay" type="TextureRect" parent="Canvas/Logo"]
+self_modulate = Color(0.5294118, 0.8588236, 0.654902, 1)
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("6_overlay")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ThirdPersonCharacter" parent="Canvas" instance=ExtResource("7_card")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -357.0
+offset_top = -32.0
+offset_right = -23.0
+offset_bottom = 285.1706
+
+[node name="Platformer" parent="Canvas" instance=ExtResource("7_card")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 23.0
+offset_top = -32.0
+offset_right = 357.0
+offset_bottom = 285.1706
+NormalColor = Color(0.4331374, 0.04705883, 0.7490196, 1)
+HighlightedColor = Color(0.5290198, 0.10196076, 0.8784314, 1)
+PressedColor = Color(0.35529426, 0.027450997, 0.62352943, 1)
+
+[node name="Image" parent="Canvas/Platformer/Background"]
+texture = ExtResource("8_platformer")
+
+[node name="Text" parent="Canvas/Platformer"]
+text = "PLATFORMER"
+
+[node name="ExitButton" type="Button" parent="Canvas" node_paths=PackedStringArray("Target")]
+layout_mode = 0
+offset_left = 30.30005
+offset_top = 30.0
+offset_right = 90.30005
+offset_bottom = 90.0
+script = ExtResource("9_button")
+Target = NodePath("Icon")
+NormalColor = Color(1, 1, 1, 0.8)
+
+[node name="Icon" type="TextureRect" parent="Canvas/ExitButton"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("10_exit")
+expand_mode = 1
+
+[connection signal="pressed" from="Canvas/ThirdPersonCharacter" to="." method="Open" binds= ["tpc"]]
+[connection signal="pressed" from="Canvas/Platformer" to="." method="Open" binds= ["platformer"]]
+[connection signal="pressed" from="Canvas/ExitButton" to="." method="Quit"]
+
+[editable path="Canvas/Platformer"]

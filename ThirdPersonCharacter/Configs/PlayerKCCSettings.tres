@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_asset"]
+
+[resource]
+script = ExtResource("1_asset")
+AssetType = "Quantum.KCCSettings"
+Guid = 310338035866580436
+Radius = 22937
+Height = 117964
+Extent = 1965
+CollisionLayerMask/BitMask = 1
+MaxPenetrationSteps = 3
+CCDRadiusMultiplier = 49152
+Processors = PackedInt64Array(480144122052806067, 346629094697776339, 301925475738747965)

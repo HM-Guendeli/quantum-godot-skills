@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="Quantum.Simulation.Dotnet.Tests.dll" fullname="/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/bin/Debug/net10.0/Quantum.Simulation.Dotnet.Tests.dll" testcasecount="38" result="Passed" start-time="2026-12-24T13:06:13.1400900Z" end-time="2026-12-24T13:06:13.4883960Z" duration="0.348299" total="6" passed="6" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="21" random-seed="1071716747">
+  <command-line><![CDATA[/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/bin/Debug/net10.0/Quantum.Simulation.Dotnet.Tests.dll --where "namespace == Quantum.SkillsAddon.Tests" --labels=After]]></command-line>
+  <filter>
+    <namespace>Quantum.SkillsAddon.Tests</namespace>
+  </filter>
+  <test-suite type="Assembly" id="1051" name="Quantum.Simulation.Dotnet.Tests.dll" fullname="/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests/bin/Debug/net10.0/Quantum.Simulation.Dotnet.Tests.dll" runstate="Runnable" testcasecount="38" result="Passed" start-time="2026-12-24T13:06:13.1400900Z" end-time="2026-12-24T13:06:13.4883960Z" duration="0.348299" total="6" passed="6" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="21">
+    <environment framework-version="4.3.2.0" clr-version="10.0.7" os-version="macOS 15.8.4" platform="Unix" cwd="/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests" machine-name="Omars-MacBook-Air-2" user="omarguendeli" user-domain="Omars-MacBook-Air-2" culture="en-AE" uiculture="en-AE" os-architecture="x64" />
+    <settings>
+      <setting name="WorkDirectory" value="/Users/omarguendeli/Downloads/quantum-godot-starter/Quantum.Dotnet/Quantum.Simulation.Dotnet.Tests" />
+      <setting name="NumberOfTestWorkers" value="10" />
+    </settings>
+    <properties>
+      <property name="_PID" value="32775" />
+      <property name="_APPDOMAIN" value="Quantum.Simulation.Dotnet.Tests" />
+    </properties>
+    <test-suite type="TestSuite" id="1052" name="Quantum" fullname="Quantum" runstate="Runnable" testcasecount="38" result="Passed" start-time="2026-12-24T13:06:13.1413350Z" end-time="2026-12-24T13:06:13.4883890Z" duration="0.347058" total="6" passed="6" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="21">
+      <test-suite type="TestSuite" id="1057" name="SkillsAddon" fullname="Quantum.SkillsAddon" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-24T13:06:13.1414310Z" end-time="2026-12-24T13:06:13.4883860Z" duration="0.346959" total="6" passed="6" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="21">
+        <test-suite type="TestSuite" id="1058" name="Tests" fullname="Quantum.SkillsAddon.Tests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-24T13:06:13.1414500Z" end-time="2026-12-24T13:06:13.4883720Z" duration="0.346926" total="6" passed="6" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="21">
+          <test-suite type="TestFixture" id="1044" name="SkillsTests" fullname="Quantum.SkillsAddon.Tests.SkillsTests" classname="Quantum.SkillsAddon.Tests.SkillsTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-24T13:06:13.1417400Z" end-time="2026-12-24T13:06:13.4882700Z" duration="0.346534" total="6" passed="6" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="21">
+            <test-case id="1048" name="AnAura_StacksUpToMaxStacks_ForTheSameInstigator" fullname="Quantum.SkillsAddon.Tests.SkillsTests.AnAura_StacksUpToMaxStacks_ForTheSameInstigator" methodname="AnAura_StacksUpToMaxStacks_ForTheSameInstigator" classname="Quantum.SkillsAddon.Tests.SkillsTests" runstate="Runnable" seed="910117557" result="Passed" start-time="2026-12-24T13:06:13.1425300Z" end-time="2026-12-24T13:06:13.1890620Z" duration="0.046550" asserts="3" />
+            <test-case id="1049" name="AnAura_TicksEveryInterval_WhileItLasts" fullname="Quantum.SkillsAddon.Tests.SkillsTests.AnAura_TicksEveryInterval_WhileItLasts" methodname="AnAura_TicksEveryInterval_WhileItLasts" classname="Quantum.SkillsAddon.Tests.SkillsTests" runstate="Runnable" seed="1098524469" result="Passed" start-time="2026-12-24T13:06:13.1894810Z" end-time="2026-12-24T13:06:13.1935810Z" duration="0.004099" asserts="3" />
+            <test-case id="1045" name="APrototypesSkills_AreAddedInOrder" fullname="Quantum.SkillsAddon.Tests.SkillsTests.APrototypesSkills_AreAddedInOrder" methodname="APrototypesSkills_AreAddedInOrder" classname="Quantum.SkillsAddon.Tests.SkillsTests" runstate="Runnable" seed="1648672436" result="Passed" start-time="2026-12-24T13:06:13.1936020Z" end-time="2026-12-24T13:06:13.1985730Z" duration="0.004971" asserts="4" />
+            <test-case id="1046" name="ASkill_Activates_IsOnCooldown_ThenRefreshes" fullname="Quantum.SkillsAddon.Tests.SkillsTests.ASkill_Activates_IsOnCooldown_ThenRefreshes" methodname="ASkill_Activates_IsOnCooldown_ThenRefreshes" classname="Quantum.SkillsAddon.Tests.SkillsTests" runstate="Runnable" seed="588134979" result="Passed" start-time="2026-12-24T13:06:13.1985920Z" end-time="2026-12-24T13:06:13.2013180Z" duration="0.002727" asserts="5" />
+            <test-case id="1047" name="ASkillAction_AddsAnAura_WhichExpiresAfterItsDuration" fullname="Quantum.SkillsAddon.Tests.SkillsTests.ASkillAction_AddsAnAura_WhichExpiresAfterItsDuration" methodname="ASkillAction_AddsAnAura_WhichExpiresAfterItsDuration" classname="Quantum.SkillsAddon.Tests.SkillsTests" runstate="Runnable" seed="1635094051" result="Passed" start-time="2026-12-24T13:06:13.2013330Z" end-time="2026-12-24T13:06:13.2029840Z" duration="0.001651" asserts="4" />
+            <test-case id="1050" name="TwoRuns_HaveTheSameChecksumEveryTick" fullname="Quantum.SkillsAddon.Tests.SkillsTests.TwoRuns_HaveTheSameChecksumEveryTick" methodname="TwoRuns_HaveTheSameChecksumEveryTick" classname="Quantum.SkillsAddon.Tests.SkillsTests" runstate="Runnable" seed="1431520334" result="Passed" start-time="2026-12-24T13:06:13.2029980Z" end-time="2026-12-24T13:06:13.4879390Z" duration="0.284944" asserts="2" />
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

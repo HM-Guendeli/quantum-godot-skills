@@ -1,0 +1,53 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Quantum.Simulation/1.0.0": {
+        "dependencies": {
+          "Quantum.Engine": "3.1.1.2333",
+          "Quantum.Log": "3.1.1.2333"
+        },
+        "runtime": {
+          "Quantum.Simulation.dll": {}
+        }
+      },
+      "Quantum.Engine/3.1.1.2333": {
+        "runtime": {
+          "Quantum.Engine.dll": {
+            "assemblyVersion": "3.1.1.2333",
+            "fileVersion": "3.1.1.2333"
+          }
+        }
+      },
+      "Quantum.Log/3.1.1.2333": {
+        "runtime": {
+          "Quantum.Log.dll": {
+            "assemblyVersion": "3.1.1.2333",
+            "fileVersion": "3.1.1.2333"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Quantum.Simulation/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Quantum.Engine/3.1.1.2333": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Quantum.Log/3.1.1.2333": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

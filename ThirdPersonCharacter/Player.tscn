@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ThirdPersonCharacter/PlayerView.cs" id="1_view"]
+[ext_resource type="Script" path="res://Common/PlayerInput.cs" id="2_input"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="3_prototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="4_set"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.82, 0.84, 0.88, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("StandardMaterial3D_body")
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_face"]
+albedo_color = Color(0.2, 0.55, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_face"]
+material = SubResource("StandardMaterial3D_face")
+size = Vector3(0.4, 0.15, 0.1)
+
+[sub_resource type="Resource" id="Resource_player"]
+script = ExtResource("4_set")
+Components/count = 2
+Components/0/__type = "Quantum.Prototypes.KCCPrototype"
+Components/0/Settings = 310338035866580436
+Components/1/__type = "Quantum.Prototypes.MovementPrototype"
+Components/1/SetLookRotation/Value = 0
+Components/1/RotationSpeed = 524288
+Components/1/JumpForce = 655360
+Components/1/WalkSpeedMultiplier = 26214
+
+[node name="Player" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.32)
+mesh = SubResource("BoxMesh_face")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.375, 0)
+
+[node name="CameraHandle" type="Node3D" parent="CameraPivot"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -4)
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("2_input")
+
+[node name="View" type="Node" parent="." node_paths=PackedStringArray("Input", "CameraPivot", "CameraHandle")]
+script = ExtResource("1_view")
+Input = NodePath("../Input")
+CameraPivot = NodePath("../CameraPivot")
+CameraHandle = NodePath("../CameraPivot/CameraHandle")
+ViewGuid = 2188016392427904818
+
+[node name="Prototype" type="Node" parent="."]
+script = ExtResource("3_prototype")
+Components = SubResource("Resource_player")
+PrototypeGuid = 1382019246215091361
+PhysicsCollider3D/ShapeConfig/ShapeType = 32
+PhysicsCollider3D/ShapeConfig/SphereRadius = 32768
+PhysicsCollider3D/ShapeConfig/CapsuleRadius = 13107
+PhysicsCollider3D/ShapeConfig/CapsuleHeight = 117965
+PhysicsCollider3D/ShapeConfig/CapsuleDirection = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/X = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/Y = 58982
+PhysicsCollider3D/ShapeConfig/PositionOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/BoxExtents/X = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Y = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Z = 32768
+PhysicsCollider3D/ShapeConfig/RotationOffset/X = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Y = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/UserTag = 0
+PhysicsCollider3D/ShapeConfig/IsPersistent = true
+PhysicsCollider3D/ShapeConfig/CompoundShapes/count = 0
+PhysicsCollider3D/ShapeConfig/IsScaledBySourceCollider = false
+PhysicsCollider3D/Layer = 0
+PhysicsCollider3D/IsTrigger = false
+PhysicsCollider3D/PhysicsMaterial = 0

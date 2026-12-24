@@ -1,0 +1,23 @@
+import enum QueryOptions(Int16);
+
+[CodeGen(NotMainUnityWrapper)]
+component SkillZone
+{
+    // CONFIGURATION
+
+	[ExcludeFromPrototype] AssetRef<SkillZoneConfig> Config;
+	
+	[ExcludeFromPrototype] LayerMask    LayerMask;
+	[ExcludeFromPrototype] QueryOptions QueryOptions;
+	[ExcludeFromPrototype] FP           QueryInterval;
+    
+    // RUNTIME
+
+	[ExcludeFromPrototype] EntityRef Entity;
+	[ExcludeFromPrototype] ushort    Flags;
+	[ExcludeFromPrototype] FP        QueryTime;
+	[ExcludeFromPrototype] FP        TickTime;
+	[ExcludeFromPrototype] FP        TickInterval;
+
+	[ExcludeFromPrototype] list<EntityRef> Entities;
+}

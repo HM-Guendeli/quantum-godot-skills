@@ -1,0 +1,41 @@
+[ExcludeFromPrototype]
+component SourceLink
+{
+    [ExcludeFromPrototype] SourceRef Owner;
+    [ExcludeFromPrototype] SourceRef Source;
+    [ExcludeFromPrototype] SourceRef Instigator;
+}
+
+[ExcludeFromPrototype]
+union SourceRef
+{
+    SREN RawSREN;
+    SRSK RawSRSK;
+    SRAU RawSRAU;
+    SRSC RawSRSC;
+}
+
+[ExcludeFromPrototype]
+struct SREN
+{
+    [ExcludeFromPrototype] EntityRef Entity;
+}
+
+[ExcludeFromPrototype]
+struct SRSK
+{
+    [ExcludeFromPrototype] SkillRef Skill;
+}
+
+[ExcludeFromPrototype]
+struct SRAU
+{
+    [ExcludeFromPrototype] AuraRef Aura;
+}
+
+[ExcludeFromPrototype]
+struct SRSC
+{
+    [ExcludeFromPrototype] AssetRef Map;
+    [ExcludeFromPrototype] int      ColliderIndex;
+}

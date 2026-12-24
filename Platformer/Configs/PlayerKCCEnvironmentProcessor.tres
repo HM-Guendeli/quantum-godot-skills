@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_asset"]
+
+[resource]
+script = ExtResource("1_asset")
+AssetType = "Quantum.EnvironmentProcessor"
+Guid = 328451616726148512
+KinematicSpeed = 458752
+JumpMultiplier = 65536
+Gravity/X = 0
+Gravity/Y = -1835008
+Gravity/Z = 0
+MaxGroundAngle = 3932160
+DynamicGroundFriction = 655360
+KinematicGroundAcceleration = 655360
+KinematicGroundFriction = 655360
+DynamicAirFriction = 327680
+KinematicAirAcceleration = 655360
+KinematicAirFriction = 327680

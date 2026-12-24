@@ -1,0 +1,14 @@
+[ExcludeFromPrototype]
+component SkillEntity
+{
+    [ExcludeFromPrototype] byte Flags;
+    [ExcludeFromPrototype] SkillRef Skill;
+    [ExcludeFromPrototype] int ActionId;
+}
+
+[ExcludeFromPrototype]
+component SkillEntityManager
+{
+    [ExcludeFromPrototype, AllocateOnComponentAdded, FreeOnComponentRemoved]
+    list<EntityRef> SkillEntities;
+}

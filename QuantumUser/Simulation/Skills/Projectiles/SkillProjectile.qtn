@@ -1,0 +1,28 @@
+using Quantum.Addons.Skills;
+
+[CodeGen(NotMainUnityWrapper)]
+component SkillProjectile
+{
+    // CONFIGURATION
+
+    [ExcludeFromPrototype] AssetRef<SkillProjectileConfig> Config;
+    
+    [ExcludeFromPrototype] FP           Radius;
+    [ExcludeFromPrototype] LayerMask    LayerMask;
+    [ExcludeFromPrototype] QueryOptions QueryOptions;
+    [ExcludeFromPrototype] FP           QueryInterval;
+    [ExcludeFromPrototype] FP           Lifetime;
+    
+    // RUNTIME
+
+    [ExcludeFromPrototype] EntityRef Entity;
+    [ExcludeFromPrototype] ushort    Flags;
+    [ExcludeFromPrototype] FP        ElapsedTime;
+    [ExcludeFromPrototype] FP        QueryTime;
+    [ExcludeFromPrototype] FPVector3 LastPosition;
+    [ExcludeFromPrototype] TargetRef LastContactPoint;
+    
+    [ExcludeFromPrototype] list<TargetRef> Contacts;
+    [ExcludeFromPrototype] list<TargetRef> HitTargets;
+    [ExcludeFromPrototype] list<TargetRef> AffectedTargets;
+}

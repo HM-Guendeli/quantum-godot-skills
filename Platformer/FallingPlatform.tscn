@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="1_prototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="2_set"]
+[ext_resource type="Script" path="res://Platformer/FallingPlatformView.cs" id="3_view"]
+[ext_resource type="PackedScene" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/models/platform-falling.glb" id="4_model"]
+[ext_resource type="AudioStream" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/sounds/fall.wav" id="5_sound"]
+
+[sub_resource type="Resource" id="Resource_components"]
+script = ExtResource("2_set")
+Components/count = 1
+Components/0/__type = "Quantum.Prototypes.FallingPlatformPrototype"
+Components/0/FallDelay = 16384
+Components/0/ResetTime = 65536
+
+[node name="FallingPlatform" type="Node3D"]
+
+[node name="platform-falling" parent="." instance=ExtResource("4_model")]
+
+[node name="FallSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_sound")
+
+[node name="View" type="Node" parent="." node_paths=PackedStringArray("FallSound")]
+script = ExtResource("3_view")
+FallSound = NodePath("../FallSound")
+ViewGuid = 1847127237113268728
+
+[node name="Prototype" type="Node" parent="."]
+script = ExtResource("1_prototype")
+Components = SubResource("Resource_components")
+PrototypeGuid = 657683446230870354
+PhysicsCollider3D/ShapeConfig/ShapeType = 2
+PhysicsCollider3D/ShapeConfig/SphereRadius = 32768
+PhysicsCollider3D/ShapeConfig/CapsuleRadius = 32768
+PhysicsCollider3D/ShapeConfig/CapsuleHeight = 131072
+PhysicsCollider3D/ShapeConfig/CapsuleDirection = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/X = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/Y = 16384
+PhysicsCollider3D/ShapeConfig/PositionOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/BoxExtents/X = 72090
+PhysicsCollider3D/ShapeConfig/BoxExtents/Y = 16384
+PhysicsCollider3D/ShapeConfig/BoxExtents/Z = 72090
+PhysicsCollider3D/ShapeConfig/RotationOffset/X = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Y = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/UserTag = 0
+PhysicsCollider3D/ShapeConfig/IsPersistent = true
+PhysicsCollider3D/ShapeConfig/CompoundShapes/count = 0
+PhysicsCollider3D/ShapeConfig/IsScaledBySourceCollider = false
+PhysicsCollider3D/Layer = 0
+PhysicsCollider3D/IsTrigger = false
+PhysicsCollider3D/PhysicsMaterial = 0
+PhysicsBody3D/Config/Value = 58
+PhysicsBody3D/Mass = 65536
+PhysicsBody3D/Drag = 32768
+PhysicsBody3D/AngularDrag = 32768
+PhysicsBody3D/CenterOfMass/X = 0
+PhysicsBody3D/CenterOfMass/Y = 0
+PhysicsBody3D/CenterOfMass/Z = 0
+PhysicsBody3D/RotationFreeze/Value = -1
+PhysicsBody3D/GravityScale/_hasValue = 1
+PhysicsBody3D/GravityScale/_value = 0
+PhysicsBody3D/InertiaScale/_hasValue = 0
+PhysicsBody3D/InertiaScale/_value = 65536
+PhysicsBody3D/InertiaMode = 0
+PhysicsBody3D/ExplicitInertiaTensor/X = 65536
+PhysicsBody3D/ExplicitInertiaTensor/Y = 65536
+PhysicsBody3D/ExplicitInertiaTensor/Z = 65536
+PhysicsBody3D/ParametricInertiaShape/ShapeType = 0
+PhysicsBody3D/ParametricInertiaShape/SphereRadius = 32768
+PhysicsBody3D/ParametricInertiaShape/CapsuleRadius = 32768
+PhysicsBody3D/ParametricInertiaShape/CapsuleHeight = 131072
+PhysicsBody3D/ParametricInertiaShape/CapsuleDirection = 0
+PhysicsBody3D/ParametricInertiaShape/PositionOffset/X = 0
+PhysicsBody3D/ParametricInertiaShape/PositionOffset/Y = 0
+PhysicsBody3D/ParametricInertiaShape/PositionOffset/Z = 0
+PhysicsBody3D/ParametricInertiaShape/BoxExtents/X = 32768
+PhysicsBody3D/ParametricInertiaShape/BoxExtents/Y = 32768
+PhysicsBody3D/ParametricInertiaShape/BoxExtents/Z = 32768
+PhysicsBody3D/ParametricInertiaShape/RotationOffset/X = 0
+PhysicsBody3D/ParametricInertiaShape/RotationOffset/Y = 0
+PhysicsBody3D/ParametricInertiaShape/RotationOffset/Z = 0
+PhysicsBody3D/ParametricInertiaShape/UserTag = 0
+PhysicsBody3D/ParametricInertiaShape/IsPersistent = true
+PhysicsBody3D/ParametricInertiaShape/CompoundShapes/count = 0
+PhysicsBody3D/ParametricInertiaShape/IsScaledBySourceCollider = false
+PhysicsCallbacks3D/CallbackFlags/Value = 4095

@@ -1,0 +1,275 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Common/GameMenu.cs" id="1_menu"]
+[ext_resource type="Script" path="res://Common/UICanvas.cs" id="2_canvas"]
+[ext_resource type="Theme" path="res://Common/UITheme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://Common/UIButton.cs" id="4_button"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/Frame.png" id="5_frame"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/FrameTop.png" id="6_frame_top"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/Button.png" id="7_corner"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/MenuButton.png" id="8_corner_icon"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/QuantumStarter.png" id="9_logo"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/QuantumStarterOverlay.png" id="10_overlay"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="GameMenu" type="CanvasLayer" node_paths=PackedStringArray("Panel", "RoomText", "NicknameText", "StatusText", "StartGroup", "DisconnectGroup")]
+script = ExtResource("1_menu")
+GameModeIdentifier = "Platformer"
+Panel = NodePath("Canvas/Panel")
+RoomText = NodePath("Canvas/Panel/Room")
+NicknameText = NodePath("Canvas/Panel/Nickname")
+StatusText = NodePath("Canvas/Panel/StatusText")
+StartGroup = NodePath("Canvas/Panel/Start")
+DisconnectGroup = NodePath("Canvas/Panel/DisconnectButton")
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("2_canvas")
+
+[node name="Panel" type="NinePatchRect" parent="Canvas"]
+self_modulate = Color(0.9960785, 0.9921569, 0.9607844, 1)
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -107.56585
+offset_right = 200.0
+offset_bottom = 399.56585
+texture = ExtResource("5_frame")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="Header" type="NinePatchRect" parent="Canvas/Panel"]
+self_modulate = Color(0.4313727, 0.043137252, 0.7490196, 1)
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 90.0
+mouse_filter = 2
+texture = ExtResource("6_frame_top")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 1
+
+[node name="SampleName" type="Label" parent="Canvas/Panel/Header"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 35
+text = "PLATFORMER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusText" type="Label" parent="Canvas/Panel"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 301.56585
+offset_right = 367.0
+offset_bottom = 341.56585
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.41960788, 0.41960788, 0.41960788, 1)
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="Nickname" type="LineEdit" parent="Canvas/Panel"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 145.40729
+offset_right = 367.0
+offset_bottom = 205.40729
+placeholder_text = "Enter text..."
+
+[node name="Label" type="Label" parent="Canvas/Panel/Nickname"]
+layout_mode = 0
+offset_top = -23.0
+offset_right = 334.0
+offset_bottom = -3.0
+theme_override_colors/font_color = Color(0.41960788, 0.41960788, 0.41960788, 1)
+theme_override_font_sizes/font_size = 22
+text = "Nickname"
+vertical_alignment = 2
+
+[node name="Room" type="LineEdit" parent="Canvas/Panel"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 238.62098
+offset_right = 367.0
+offset_bottom = 298.62098
+placeholder_text = "Can be left empty..."
+max_length = 12
+
+[node name="Label" type="Label" parent="Canvas/Panel/Room"]
+layout_mode = 0
+offset_top = -23.0
+offset_right = 334.0
+offset_bottom = -3.0
+theme_override_colors/font_color = Color(0.41960788, 0.41960788, 0.41960788, 1)
+theme_override_font_sizes/font_size = 22
+text = "Room Name"
+vertical_alignment = 2
+
+[node name="Start" type="Control" parent="Canvas/Panel"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 349.13171
+offset_right = 367.0
+offset_bottom = 409.13171
+mouse_filter = 2
+
+[node name="PlayOnline" type="Button" parent="Canvas/Panel/Start" node_paths=PackedStringArray("Target")]
+layout_mode = 0
+offset_right = 162.0
+offset_bottom = 60.0
+text = "Play Online"
+script = ExtResource("4_button")
+Target = NodePath("Background")
+NormalColor = Color(0.4331374, 0.04705883, 0.7490196, 1)
+HighlightedColor = Color(0.5290198, 0.10196076, 0.8784314, 1)
+PressedColor = Color(0.35529426, 0.027450997, 0.62352943, 1)
+DisabledColor = Color(0.4245283, 0.4245283, 0.4245283, 0.5019608)
+
+[node name="Background" type="Panel" parent="Canvas/Panel/Start/PlayOnline"]
+show_behind_parent = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_button")
+
+[node name="PlayOffline" type="Button" parent="Canvas/Panel/Start" node_paths=PackedStringArray("Target")]
+layout_mode = 0
+offset_left = 172.0
+offset_right = 334.0
+offset_bottom = 60.0
+text = "Play Offline"
+script = ExtResource("4_button")
+Target = NodePath("Background")
+NormalColor = Color(0.4331374, 0.04705883, 0.7490196, 1)
+HighlightedColor = Color(0.5290198, 0.10196076, 0.8784314, 1)
+PressedColor = Color(0.35529426, 0.027450997, 0.62352943, 1)
+DisabledColor = Color(0.4245283, 0.4245283, 0.4245283, 0.5019608)
+
+[node name="Background" type="Panel" parent="Canvas/Panel/Start/PlayOffline"]
+show_behind_parent = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_button")
+
+[node name="DisconnectButton" type="Button" parent="Canvas/Panel" node_paths=PackedStringArray("Target")]
+visible = false
+layout_mode = 0
+offset_left = 33.0
+offset_top = 349.13171
+offset_right = 367.0
+offset_bottom = 409.13171
+text = "Disconnect"
+script = ExtResource("4_button")
+Target = NodePath("Background")
+NormalColor = Color(0.7490196, 0.35124183, 0.04705883, 1)
+HighlightedColor = Color(0.8784314, 0.43843135, 0.10196076, 1)
+PressedColor = Color(0.62352943, 0.28575164, 0.027450997, 1)
+DisabledColor = Color(0.4245283, 0.4245283, 0.4245283, 0.5019608)
+
+[node name="Background" type="Panel" parent="Canvas/Panel/DisconnectButton"]
+show_behind_parent = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_button")
+
+[node name="BackToMenuButton" type="Button" parent="Canvas/Panel" node_paths=PackedStringArray("Target")]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 419.73169
+offset_right = 367.0
+offset_bottom = 479.73169
+text = "Back to Menu"
+script = ExtResource("4_button")
+Target = NodePath("Background")
+NormalColor = Color(0.2627451, 0.2627451, 0.2627451, 1)
+HighlightedColor = Color(0.3490566, 0.3490566, 0.3490566, 1)
+PressedColor = Color(0.26415092, 0.26415092, 0.26415092, 1)
+DisabledColor = Color(0.4245283, 0.4245283, 0.4245283, 0.5019608)
+
+[node name="Background" type="Panel" parent="Canvas/Panel/BackToMenuButton"]
+show_behind_parent = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_button")
+
+[node name="Logo" type="TextureRect" parent="Canvas/Panel"]
+layout_mode = 0
+offset_left = -83.0
+offset_top = -344.32285
+offset_right = 457.0
+offset_bottom = 31.45495
+mouse_filter = 2
+texture = ExtResource("9_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Overlay" type="TextureRect" parent="Canvas/Panel/Logo"]
+self_modulate = Color(0.7203804, 0.3820755, 1, 1)
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("10_overlay")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuButton" type="Button" parent="Canvas" node_paths=PackedStringArray("Target")]
+layout_mode = 0
+offset_left = 30.3
+offset_top = 30.0
+offset_right = 90.3
+offset_bottom = 90.0
+script = ExtResource("4_button")
+Target = NodePath("Background")
+
+[node name="Background" type="NinePatchRect" parent="Canvas/MenuButton"]
+self_modulate = Color(0, 0, 0, 0.2)
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("7_corner")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Icon" type="TextureRect" parent="Canvas/MenuButton"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("8_corner_icon")
+expand_mode = 1
+
+[connection signal="pressed" from="Canvas/Panel/Start/PlayOnline" to="." method="StartOnline"]
+[connection signal="pressed" from="Canvas/Panel/Start/PlayOffline" to="." method="StartOffline"]
+[connection signal="pressed" from="Canvas/Panel/DisconnectButton" to="." method="DisconnectClicked"]
+[connection signal="pressed" from="Canvas/Panel/BackToMenuButton" to="." method="BackToMenu"]
+[connection signal="pressed" from="Canvas/MenuButton" to="." method="TogglePanelVisibility"]

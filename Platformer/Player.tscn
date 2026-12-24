@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Platformer/PlayerView.cs" id="1_view"]
+[ext_resource type="Script" path="res://Common/PlayerInput.cs" id="2_input"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="3_prototype"]
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumComponentList.cs" id="4_set"]
+[ext_resource type="PackedScene" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/models/character.glb" id="5_character"]
+[ext_resource type="AnimationNodeStateMachine" path="res://Platformer/PlayerAnimator.tres" id="6_animator"]
+[ext_resource type="Texture2D" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/sprites/blob_shadow.png" id="7_shadow"]
+[ext_resource type="AudioStream" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/sounds/walking.wav" id="8_walking"]
+[ext_resource type="AudioStream" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/sounds/jump.wav" id="9_jump"]
+[ext_resource type="AudioStream" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/sounds/land.wav" id="10_land"]
+[ext_resource type="PackedScene" path="res://Platformer/3rdParty/Starter-Kit-3D-Platformer/models/dust.glb" id="11_dust"]
+
+[sub_resource type="Curve" id="Curve_dust"]
+_data = [Vector2(0, 0.0032043457), 0.0, 6.1414104, 0, 0, Vector2(0.3894043, 0.9744415), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.74938446, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Resource" id="Resource_player"]
+script = ExtResource("4_set")
+Components/count = 3
+Components/0/__type = "Quantum.Prototypes.KCCPrototype"
+Components/0/Settings = 408703869618578848
+Components/1/__type = "Quantum.Prototypes.MovementPrototype"
+Components/1/SetLookRotation/Value = 0
+Components/1/RotationSpeed = 524288
+Components/1/JumpForce = 655360
+Components/1/WalkSpeedMultiplier = 45875
+Components/2/__type = "Quantum.Prototypes.PlatformerPlayerPrototype"
+
+[node name="Player" type="Node3D"]
+
+[node name="ScalingRoot" type="Node3D" parent="."]
+
+[node name="character" parent="ScalingRoot" instance=ExtResource("5_character")]
+
+[node name="Animator" type="AnimationTree" parent="."]
+root_node = NodePath("../ScalingRoot/character")
+tree_root = ExtResource("6_animator")
+anim_player = NodePath("../ScalingRoot/character/AnimationPlayer")
+parameters/conditions/airborne = false
+parameters/conditions/grounded = true
+parameters/Locomotion/blend_position = 0.0
+parameters/Locomotion/2/TimeScale/scale = 1.2
+
+[node name="Shadow" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.765, 0)
+size = Vector3(1, 4, 1)
+texture_albedo = ExtResource("7_shadow")
+modulate = Color(1, 1, 1, 0.3)
+
+[node name="Nameplate" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.376, 0)
+pixel_size = 0.00625
+billboard = 1
+text = "Player Name"
+font_size = 32
+outline_size = 0
+
+[node name="DustParticles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.142)
+emitting = false
+amount = 42
+lifetime = 0.7
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 0, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_amount_min = 0.75
+scale_amount_max = 0.75
+scale_amount_curve = SubResource("Curve_dust")
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("8_walking")
+
+[node name="JumpSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("9_jump")
+
+[node name="LandSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("10_land")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CameraHandle" type="Node3D" parent="CameraPivot"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -6)
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("2_input")
+
+[node name="View" type="Node" parent="." node_paths=PackedStringArray("Input", "Animator", "CameraPivot", "CameraHandle", "ScalingRoot", "Nameplate", "FootstepSound", "JumpSound", "LandSound", "DustParticles")]
+script = ExtResource("1_view")
+Input = NodePath("../Input")
+Animator = NodePath("../Animator")
+CameraPivot = NodePath("../CameraPivot")
+CameraHandle = NodePath("../CameraPivot/CameraHandle")
+ScalingRoot = NodePath("../ScalingRoot")
+Nameplate = NodePath("../Nameplate")
+FootstepSound = NodePath("../Footsteps")
+JumpSound = NodePath("../JumpSound")
+LandSound = NodePath("../LandSound")
+DustParticles = NodePath("../DustParticles")
+DustModel = ExtResource("11_dust")
+ViewGuid = 2046802626015094844
+
+[node name="Prototype" type="Node" parent="."]
+script = ExtResource("3_prototype")
+Components = SubResource("Resource_player")
+PrototypeGuid = 1346786314303206924
+PhysicsCollider3D/ShapeConfig/ShapeType = 32
+PhysicsCollider3D/ShapeConfig/SphereRadius = 32768
+PhysicsCollider3D/ShapeConfig/CapsuleRadius = 27853
+PhysicsCollider3D/ShapeConfig/CapsuleHeight = 68813
+PhysicsCollider3D/ShapeConfig/CapsuleDirection = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/X = 0
+PhysicsCollider3D/ShapeConfig/PositionOffset/Y = 32768
+PhysicsCollider3D/ShapeConfig/PositionOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/BoxExtents/X = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Y = 32768
+PhysicsCollider3D/ShapeConfig/BoxExtents/Z = 32768
+PhysicsCollider3D/ShapeConfig/RotationOffset/X = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Y = 0
+PhysicsCollider3D/ShapeConfig/RotationOffset/Z = 0
+PhysicsCollider3D/ShapeConfig/UserTag = 0
+PhysicsCollider3D/ShapeConfig/IsPersistent = true
+PhysicsCollider3D/ShapeConfig/CompoundShapes/count = 0
+PhysicsCollider3D/ShapeConfig/IsScaledBySourceCollider = false
+PhysicsCollider3D/Layer = 0
+PhysicsCollider3D/IsTrigger = false
+PhysicsCollider3D/PhysicsMaterial = 0

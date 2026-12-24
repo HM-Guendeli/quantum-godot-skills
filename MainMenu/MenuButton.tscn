@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Common/UIButton.cs" id="1_button"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/Frame.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/FrameTop.png" id="3_frame_top"]
+[ext_resource type="Texture2D" path="res://Common/Graphics/ThirdPersonThumbnail.png" id="4_thumbnail"]
+
+[node name="MenuButton" type="Button" node_paths=PackedStringArray("Target")]
+offset_right = 334.0
+offset_bottom = 317.1706
+script = ExtResource("1_button")
+Target = NodePath("Stripe")
+NormalColor = Color(0.04705883, 0.32784304, 0.7490196, 1)
+HighlightedColor = Color(0.10196076, 0.4125489, 0.8784314, 1)
+PressedColor = Color(0.027450997, 0.26588228, 0.62352943, 1)
+
+[node name="Shadow" type="NinePatchRect" parent="."]
+self_modulate = Color(0, 0, 0, 0.6)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 8.0
+offset_right = 339.0
+offset_bottom = 268.0
+mouse_filter = 2
+texture = ExtResource("2_frame")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="Background" type="NinePatchRect" parent="."]
+clip_children = 2
+layout_mode = 0
+offset_right = 334.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = ExtResource("2_frame")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="Image" type="TextureRect" parent="Background"]
+layout_mode = 0
+offset_top = -21.51925
+offset_right = 334.0
+offset_bottom = 231.32075
+mouse_filter = 2
+texture = ExtResource("4_thumbnail")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stripe" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_top = 260.0
+offset_right = 334.0
+offset_bottom = 317.1706
+mouse_filter = 2
+texture = ExtResource("3_frame_top")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 1
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_top = 260.0
+offset_right = 334.0
+offset_bottom = 317.1706
+theme_override_colors/font_color = Color(0.9921569, 0.98823535, 0.9607844, 1)
+theme_override_font_sizes/font_size = 25
+text = "THIRD PERSON CHARACTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

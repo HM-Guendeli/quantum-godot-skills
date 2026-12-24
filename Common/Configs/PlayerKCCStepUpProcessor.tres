@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuantumAsset" format=3]
+
+[ext_resource type="Script" path="res://addons/quantum/Runtime/Assets/QuantumAsset.cs" id="1_asset"]
+
+[resource]
+script = ExtResource("1_asset")
+AssetType = "Quantum.StepUpProcessor"
+Guid = 346629094697776339
+StepHeight = 39322
+StepDepth = 13107
+StepSpeed = 131072
+MinPushBack = 32768
+GroundCheckRadiusScale = 32768
+ClearDynamicVelocityOnEnd = false
+RequireGroundTarget = false

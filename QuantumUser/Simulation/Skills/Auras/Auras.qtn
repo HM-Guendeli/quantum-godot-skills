@@ -1,0 +1,56 @@
+using Quantum.Addons.Skills;
+
+enum EAuraEvent : Byte
+{
+    None      = 0,
+    Added     = 1,
+    Removed   = 2,
+    Refreshed = 4,
+}
+
+[ExcludeFromPrototype]
+struct AuraRef
+{
+    [ExcludeFromPrototype] EntityRef Owner;
+    [ExcludeFromPrototype] int       Id;
+}
+
+[ExcludeFromPrototype]
+struct Aura
+{
+    [ExcludeFromPrototype] AuraRef   Reference;
+    [ExcludeFromPrototype] AssetRef  Config;
+    [ExcludeFromPrototype] SourceRef Instigator;
+    [ExcludeFromPrototype] byte      Stacks;
+    [ExcludeFromPrototype] byte      Flags;
+    [ExcludeFromPrototype] int       ActivationFrame;
+    [ExcludeFromPrototype] FP        Time;
+    [ExcludeFromPrototype] FP        Duration;
+    [ExcludeFromPrototype] FP        TickTime;
+    [ExcludeFromPrototype] FP        TickInterval;
+}
+
+[CodeGen(NotMainUnityWrapper)]
+component Auras
+{
+    [ExcludeFromPrototype] EntityRef  Entity;
+    [ExcludeFromPrototype] list<Aura> Active;
+    [ExcludeFromPrototype] list<Aura> Pending;
+    [ExcludeFromPrototype] byte       Flags;
+    [ExcludeFromPrototype] byte       LockDepth;
+    [ExcludeFromPrototype] int        LastAuraId;
+}
+
+signal AuraAdded(AuraRef aura, AssetRef config, SourceRef instigator);
+signal AuraRemoved(AuraRef aura, AssetRef config);
+signal AuraRefreshed(AuraRef aura, AssetRef config, SourceRef instigator);
+
+event AuraEvent
+{
+    AuraRef    Aura;
+    AuraConfig Config;
+}
+
+event AuraAdded     : AuraEvent { SourceRef Instigator; }
+event AuraRemoved   : AuraEvent {}
+event AuraRefreshed : AuraEvent { SourceRef Instigator; byte Stacks; FP Duration; }

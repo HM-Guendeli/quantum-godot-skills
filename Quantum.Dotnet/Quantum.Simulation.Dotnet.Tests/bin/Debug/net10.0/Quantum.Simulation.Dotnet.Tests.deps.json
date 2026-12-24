@@ -1,0 +1,108 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Quantum.Simulation.Dotnet.Tests/1.0.0": {
+        "dependencies": {
+          "Quantum.Simulation": "1.0.0",
+          "nunit.framework": "4.3.2.0",
+          "nunitlite": "4.3.2.0",
+          "Quantum.Engine": "3.1.1.2333",
+          "Quantum.Log": "3.1.1.2333",
+          "Quantum.Simulation.Reference": "1.0.0.0"
+        },
+        "runtime": {
+          "Quantum.Simulation.Dotnet.Tests.dll": {}
+        }
+      },
+      "Quantum.Simulation/1.0.0": {
+        "runtime": {
+          "Quantum.Simulation.dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "nunit.framework/4.3.2.0": {
+        "runtime": {
+          "nunit.framework.dll": {
+            "assemblyVersion": "4.3.2.0",
+            "fileVersion": "4.3.2.0"
+          }
+        }
+      },
+      "nunitlite/4.3.2.0": {
+        "runtime": {
+          "nunitlite.dll": {
+            "assemblyVersion": "4.3.2.0",
+            "fileVersion": "4.3.2.0"
+          }
+        }
+      },
+      "Quantum.Engine/3.1.1.2333": {
+        "runtime": {
+          "Quantum.Engine.dll": {
+            "assemblyVersion": "3.1.1.2333",
+            "fileVersion": "3.1.1.2333"
+          }
+        }
+      },
+      "Quantum.Log/3.1.1.2333": {
+        "runtime": {
+          "Quantum.Log.dll": {
+            "assemblyVersion": "3.1.1.2333",
+            "fileVersion": "3.1.1.2333"
+          }
+        }
+      },
+      "Quantum.Simulation.Reference/1.0.0.0": {
+        "runtime": {
+          "Quantum.Simulation.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Quantum.Simulation.Dotnet.Tests/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Quantum.Simulation/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "nunit.framework/4.3.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "nunitlite/4.3.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Quantum.Engine/3.1.1.2333": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Quantum.Log/3.1.1.2333": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Quantum.Simulation.Reference/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

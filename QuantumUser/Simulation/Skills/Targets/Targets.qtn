@@ -1,0 +1,44 @@
+[ExcludeFromPrototype]
+component CachedTargets
+{
+    [ExcludeFromPrototype] bool Result;
+
+    [ExcludeFromPrototype, AllocateOnComponentAdded, FreeOnComponentRemoved]
+    list<TargetRef> Targets;
+}
+
+[ExcludeFromPrototype]
+union TargetRef
+{
+    TREN RawTREN;
+    TRT2 RawTRT2;
+    TRT3 RawTRT3;
+    TRSC RawTRSC;
+}
+
+[ExcludeFromPrototype]
+struct TREN
+{
+    [ExcludeFromPrototype] EntityRef Entity;
+}
+
+[ExcludeFromPrototype]
+struct TRT2
+{
+    [ExcludeFromPrototype] FPVector2 Position;
+    [ExcludeFromPrototype] FP        Rotation;
+}
+
+[ExcludeFromPrototype]
+struct TRT3
+{
+    [ExcludeFromPrototype] FPVector3    Position;
+    [ExcludeFromPrototype] FPQuaternion Rotation;
+}
+
+[ExcludeFromPrototype]
+struct TRSC
+{
+    [ExcludeFromPrototype] AssetRef Map;
+    [ExcludeFromPrototype] int      ColliderIndex;
+}
