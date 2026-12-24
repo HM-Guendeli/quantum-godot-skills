@@ -10,7 +10,7 @@
 [ext_resource type="Animation" path="res://Arena/Examples/02-Skills/02.08-Volley/Volley-VFX-Triggered.tres" id="10_Volley-VFX-Triggered"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="11_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAimPoint.cs" id="12_VfxAimPoint"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Mote-Gpu.tres" id="gpu0_VFX-Volley-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Mote.tres" id="gpu0_VFX-Volley-Mote"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
 
@@ -110,7 +110,7 @@ Follow = false
 
 [node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-material_override = ExtResource("gpu0_VFX-Volley-Mote-Gpu")
+material_override = ExtResource("gpu0_VFX-Volley-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 17

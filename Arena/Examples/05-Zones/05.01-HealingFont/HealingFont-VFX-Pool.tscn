@@ -7,12 +7,12 @@
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Beam.obj" id="5_Beam"]
 [ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.01-HealingFont/HealingFont-VFX-Pool.tres" id="11_HealingFont-VFX-Pool"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="12_VfxAnimation"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Water-Drop-Gpu.tres" id="gpu0_VFX-HealingFont-Water-Drop-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Water-Drop.tres" id="gpu0_VFX-HealingFont-Water-Drop"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Glow-Gpu.tres" id="gpu3_VFX-HealingFont-Glow-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Mote-Gpu.tres" id="gpu4_VFX-HealingFont-Mote-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Wisp-Gpu.tres" id="gpu5_VFX-HealingFont-Wisp-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Glow.tres" id="gpu3_VFX-HealingFont-Glow"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Mote.tres" id="gpu4_VFX-HealingFont-Mote"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Wisp.tres" id="gpu5_VFX-HealingFont-Wisp"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.050004, 0.4, 0.700008, 1)
@@ -216,7 +216,7 @@ mesh = ExtResource("5_Beam")
 
 [node name="Jet" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-material_override = ExtResource("gpu0_VFX-HealingFont-Water-Drop-Gpu")
+material_override = ExtResource("gpu0_VFX-HealingFont-Water-Drop")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 51
@@ -230,7 +230,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="JetGlow" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu3_VFX-HealingFont-Glow-Gpu")
+material_override = ExtResource("gpu3_VFX-HealingFont-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4
@@ -244,7 +244,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Splash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-material_override = ExtResource("gpu0_VFX-HealingFont-Water-Drop-Gpu")
+material_override = ExtResource("gpu0_VFX-HealingFont-Water-Drop")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 15
@@ -258,7 +258,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-material_override = ExtResource("gpu4_VFX-HealingFont-Mote-Gpu")
+material_override = ExtResource("gpu4_VFX-HealingFont-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 31
@@ -272,7 +272,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Motes-Green" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-material_override = ExtResource("gpu4_VFX-HealingFont-Mote-Gpu")
+material_override = ExtResource("gpu4_VFX-HealingFont-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 22
@@ -286,7 +286,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Wisps" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu5_VFX-HealingFont-Wisp-Gpu")
+material_override = ExtResource("gpu5_VFX-HealingFont-Wisp")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 6

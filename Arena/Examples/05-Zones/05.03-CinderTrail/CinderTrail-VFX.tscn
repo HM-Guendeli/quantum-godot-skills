@@ -8,13 +8,13 @@
 [ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/CinderTrail-VFX-Spawn.tres" id="12_CinderTrail-VFX-Spawn"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="13_VfxAnimation"]
 [ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/CinderTrail-VFX-Cracks.tres" id="14_CinderTrail-VFX-Cracks"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Flames-Gpu.tres" id="gpu0_VFX-CinderTrail-Flames-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Flames.tres" id="gpu0_VFX-CinderTrail-Flames"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Flame-Core-Gpu.tres" id="gpu3_VFX-CinderTrail-Flame-Core-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Ember-Gpu.tres" id="gpu4_VFX-CinderTrail-Ember-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Smoke-Gpu.tres" id="gpu5_VFX-CinderTrail-Smoke-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Body-Gpu.tres" id="gpu6_VFX-CinderTrail-Body-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Flame-Core.tres" id="gpu3_VFX-CinderTrail-Flame-Core"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Ember.tres" id="gpu4_VFX-CinderTrail-Ember"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Smoke.tres" id="gpu5_VFX-CinderTrail-Smoke"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Body.tres" id="gpu6_VFX-CinderTrail-Body"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -263,7 +263,7 @@ Follow = false
 
 [node name="Flames" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-material_override = ExtResource("gpu0_VFX-CinderTrail-Flames-Gpu")
+material_override = ExtResource("gpu0_VFX-CinderTrail-Flames")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24
@@ -277,7 +277,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="FlameCore" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-material_override = ExtResource("gpu3_VFX-CinderTrail-Flame-Core-Gpu")
+material_override = ExtResource("gpu3_VFX-CinderTrail-Flame-Core")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 8
@@ -291,7 +291,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Embers" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("gpu4_VFX-CinderTrail-Ember-Gpu")
+material_override = ExtResource("gpu4_VFX-CinderTrail-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 16
@@ -305,7 +305,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Smoke" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu5_VFX-CinderTrail-Smoke-Gpu")
+material_override = ExtResource("gpu5_VFX-CinderTrail-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -321,7 +321,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Burst" type="GPUParticles3D" parent="Spawn"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("gpu6_VFX-CinderTrail-Body-Gpu")
+material_override = ExtResource("gpu6_VFX-CinderTrail-Body")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 20
@@ -337,7 +337,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="BurstEmbers" type="GPUParticles3D" parent="Spawn"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("gpu4_VFX-CinderTrail-Ember-Gpu")
+material_override = ExtResource("gpu4_VFX-CinderTrail-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 32

@@ -11,13 +11,13 @@
 [ext_resource type="Animation" path="res://Arena/Examples/02-Skills/02.10-Siphon/Siphon-VFX-Activated.tres" id="15_Siphon-VFX-Activated"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="16_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxNearestTarget.cs" id="17_VfxNearestTarget"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Drop-Gpu.tres" id="gpu0_VFX-Siphon-Drop-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Drop.tres" id="gpu0_VFX-Siphon-Drop"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Glow-Gpu.tres" id="gpu3_VFX-Siphon-Glow-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Mist-Gpu.tres" id="gpu4_VFX-Siphon-Mist-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Spark-Gpu.tres" id="gpu5_VFX-Siphon-Spark-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Mote-Gpu.tres" id="gpu6_VFX-Siphon-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Glow.tres" id="gpu3_VFX-Siphon-Glow"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Mist.tres" id="gpu4_VFX-Siphon-Mist"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Spark.tres" id="gpu5_VFX-Siphon-Spark"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.10-Siphon/Materials/VFX-Siphon-Mote.tres" id="gpu6_VFX-Siphon-Mote"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.100008, 0.6, 1)
@@ -249,7 +249,7 @@ BobFrequency = 1
 BobPhase = 0
 
 [node name="Flow" type="GPUParticles3D" parent="Tether"]
-material_override = ExtResource("gpu0_VFX-Siphon-Drop-Gpu")
+material_override = ExtResource("gpu0_VFX-Siphon-Drop")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 27
@@ -266,7 +266,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 
 [node name="Drain" type="GPUParticles3D" parent="Tether/EndCap"]
-material_override = ExtResource("gpu3_VFX-Siphon-Glow-Gpu")
+material_override = ExtResource("gpu3_VFX-Siphon-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -280,7 +280,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="DrainMist" type="GPUParticles3D" parent="Tether/EndCap"]
-material_override = ExtResource("gpu4_VFX-Siphon-Mist-Gpu")
+material_override = ExtResource("gpu4_VFX-Siphon-Mist")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -293,7 +293,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="DrainDrops" type="GPUParticles3D" parent="Tether/EndCap"]
-material_override = ExtResource("gpu0_VFX-Siphon-Drop-Gpu")
+material_override = ExtResource("gpu0_VFX-Siphon-Drop")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -314,7 +314,7 @@ EndCap = NodePath("../EndCap")
 
 [node name="Inflow" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.3)
-material_override = ExtResource("gpu5_VFX-Siphon-Spark-Gpu")
+material_override = ExtResource("gpu5_VFX-Siphon-Spark")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 8
@@ -328,7 +328,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="HealTick" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-Siphon-Mist-Gpu")
+material_override = ExtResource("gpu4_VFX-Siphon-Mist")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -343,7 +343,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="HealMotes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-material_override = ExtResource("gpu6_VFX-Siphon-Mote-Gpu")
+material_override = ExtResource("gpu6_VFX-Siphon-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 12

@@ -3,11 +3,11 @@
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="6_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="7_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.07-FlameLance/Materials/VFX-FlameLance-Ember-Gpu.tres" id="gpu0_VFX-FlameLance-Ember-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.07-FlameLance/Materials/VFX-FlameLance-Ember.tres" id="gpu0_VFX-FlameLance-Ember"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.07-FlameLance/Materials/VFX-FlameLance-Core-Gpu.tres" id="gpu3_VFX-FlameLance-Core-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.07-FlameLance/Materials/VFX-FlameLance-Flames-Gpu.tres" id="gpu4_VFX-FlameLance-Flames-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.07-FlameLance/Materials/VFX-FlameLance-Core.tres" id="gpu3_VFX-FlameLance-Core"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.07-FlameLance/Materials/VFX-FlameLance-Flames.tres" id="gpu4_VFX-FlameLance-Flames"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.500008, 1)
@@ -98,7 +98,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="Gather" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.7)
-material_override = ExtResource("gpu0_VFX-FlameLance-Ember-Gpu")
+material_override = ExtResource("gpu0_VFX-FlameLance-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 44
@@ -114,7 +114,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Core" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.7)
-material_override = ExtResource("gpu3_VFX-FlameLance-Core-Gpu")
+material_override = ExtResource("gpu3_VFX-FlameLance-Core")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -130,7 +130,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Flames" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.7)
-material_override = ExtResource("gpu4_VFX-FlameLance-Flames-Gpu")
+material_override = ExtResource("gpu4_VFX-FlameLance-Flames")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24

@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="5_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.05-SecondWind/Materials/VFX-SecondWind-Air-Wisp-Gpu.tres" id="gpu0_VFX-SecondWind-Air-Wisp-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.05-SecondWind/Materials/VFX-SecondWind-Air-Wisp.tres" id="gpu0_VFX-SecondWind-Air-Wisp"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.05-SecondWind/Materials/VFX-SecondWind-Heal-Mote-Gpu.tres" id="gpu3_VFX-SecondWind-Heal-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.05-SecondWind/Materials/VFX-SecondWind-Heal-Mote.tres" id="gpu3_VFX-SecondWind-Heal-Mote"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -91,7 +91,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="Wisps" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-material_override = ExtResource("gpu0_VFX-SecondWind-Air-Wisp-Gpu")
+material_override = ExtResource("gpu0_VFX-SecondWind-Air-Wisp")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 6
@@ -106,7 +106,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-material_override = ExtResource("gpu3_VFX-SecondWind-Heal-Mote-Gpu")
+material_override = ExtResource("gpu3_VFX-SecondWind-Heal-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4

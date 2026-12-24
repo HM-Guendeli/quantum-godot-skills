@@ -8,10 +8,10 @@
 [ext_resource type="Animation" path="res://Arena/Examples/01-Basics/01.02-Mend/Mend-VFX-Activated.tres" id="9_Mend-VFX-Activated"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="10_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="11_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.02-Mend/Materials/VFX-Mend-Mote-Gpu.tres" id="gpu0_VFX-Mend-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.02-Mend/Materials/VFX-Mend-Mote.tres" id="gpu0_VFX-Mend-Mote"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.02-Mend/Materials/VFX-Mend-Star-Gpu.tres" id="gpu3_VFX-Mend-Star-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.02-Mend/Materials/VFX-Mend-Star.tres" id="gpu3_VFX-Mend-Star"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -102,7 +102,7 @@ Follow = true
 
 [node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-material_override = ExtResource("gpu0_VFX-Mend-Mote-Gpu")
+material_override = ExtResource("gpu0_VFX-Mend-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 70
@@ -118,7 +118,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Sparkle" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
-material_override = ExtResource("gpu3_VFX-Mend-Star-Gpu")
+material_override = ExtResource("gpu3_VFX-Mend-Star")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 20

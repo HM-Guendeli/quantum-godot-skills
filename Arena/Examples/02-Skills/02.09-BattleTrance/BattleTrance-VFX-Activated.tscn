@@ -7,13 +7,13 @@
 [ext_resource type="Animation" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/BattleTrance-VFX-Activated.tres" id="11_BattleTrance-VFX-Activated"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="12_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="13_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Trail-GpuTrail.tres" id="gpu0_VFX-BattleTrance-Trail-GpuTrail"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Trail.tres" id="gpu0_VFX-BattleTrance-Trail"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Wisp-Gpu.tres" id="gpu3_VFX-BattleTrance-Wisp-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Glow-Gpu.tres" id="gpu4_VFX-BattleTrance-Glow-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Smoke-Gpu.tres" id="gpu5_VFX-BattleTrance-Smoke-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Streak-Gpu.tres" id="gpu6_VFX-BattleTrance-Streak-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Wisp.tres" id="gpu3_VFX-BattleTrance-Wisp"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Glow.tres" id="gpu4_VFX-BattleTrance-Glow"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Smoke.tres" id="gpu5_VFX-BattleTrance-Smoke"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Streak.tres" id="gpu6_VFX-BattleTrance-Streak"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.149996, 0.700008, 1)
@@ -422,7 +422,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="Wisps" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu3_VFX-BattleTrance-Wisp-Gpu")
+material_override = ExtResource("gpu3_VFX-BattleTrance-Wisp")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -437,7 +437,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_4")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Trail" type="GPUParticles3D" parent="Wisps"]
-material_override = ExtResource("gpu0_VFX-BattleTrance-Trail-GpuTrail")
+material_override = ExtResource("gpu0_VFX-BattleTrance-Trail")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -456,7 +456,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Eyes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-BattleTrance-Glow-Gpu")
+material_override = ExtResource("gpu4_VFX-BattleTrance-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -472,7 +472,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Fog" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("gpu5_VFX-BattleTrance-Smoke-Gpu")
+material_override = ExtResource("gpu5_VFX-BattleTrance-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 15
@@ -488,7 +488,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Ribbons" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu6_VFX-BattleTrance-Streak-Gpu")
+material_override = ExtResource("gpu6_VFX-BattleTrance-Streak")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 43
@@ -543,7 +543,7 @@ transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
 
 [node name="Wisps" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu3_VFX-BattleTrance-Wisp-Gpu")
+material_override = ExtResource("gpu3_VFX-BattleTrance-Wisp")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -558,7 +558,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_4")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Trail" type="GPUParticles3D" parent="Echo-1/Wisps"]
-material_override = ExtResource("gpu0_VFX-BattleTrance-Trail-GpuTrail")
+material_override = ExtResource("gpu0_VFX-BattleTrance-Trail")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -577,7 +577,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Eyes" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-BattleTrance-Glow-Gpu")
+material_override = ExtResource("gpu4_VFX-BattleTrance-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -593,7 +593,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Fog" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("gpu5_VFX-BattleTrance-Smoke-Gpu")
+material_override = ExtResource("gpu5_VFX-BattleTrance-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 15
@@ -609,7 +609,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Ribbons" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu6_VFX-BattleTrance-Streak-Gpu")
+material_override = ExtResource("gpu6_VFX-BattleTrance-Streak")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 43
@@ -670,7 +670,7 @@ transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
 
 [node name="Wisps" type="GPUParticles3D" parent="Echo-2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu3_VFX-BattleTrance-Wisp-Gpu")
+material_override = ExtResource("gpu3_VFX-BattleTrance-Wisp")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -685,7 +685,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_4")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Trail" type="GPUParticles3D" parent="Echo-2/Wisps"]
-material_override = ExtResource("gpu0_VFX-BattleTrance-Trail-GpuTrail")
+material_override = ExtResource("gpu0_VFX-BattleTrance-Trail")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -704,7 +704,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Eyes" type="GPUParticles3D" parent="Echo-2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-BattleTrance-Glow-Gpu")
+material_override = ExtResource("gpu4_VFX-BattleTrance-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -720,7 +720,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Fog" type="GPUParticles3D" parent="Echo-2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("gpu5_VFX-BattleTrance-Smoke-Gpu")
+material_override = ExtResource("gpu5_VFX-BattleTrance-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 15
@@ -736,7 +736,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Ribbons" type="GPUParticles3D" parent="Echo-2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu6_VFX-BattleTrance-Streak-Gpu")
+material_override = ExtResource("gpu6_VFX-BattleTrance-Streak")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 43

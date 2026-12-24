@@ -13,12 +13,12 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="16_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxCameraShake.cs" id="17_VfxCameraShake"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="18_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-Execute/Materials/VFX-Execute-Blood-Flash-Gpu.tres" id="gpu0_VFX-Execute-Blood-Flash-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-Execute/Materials/VFX-Execute-Blood-Flash.tres" id="gpu0_VFX-Execute-Blood-Flash"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-Execute/Materials/VFX-Execute-White-Flash-Gpu.tres" id="gpu3_VFX-Execute-White-Flash-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-Execute/Materials/VFX-Execute-Dust-Gpu.tres" id="gpu4_VFX-Execute-Dust-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-Execute/Materials/VFX-Execute-Mist-Gpu.tres" id="gpu5_VFX-Execute-Mist-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-Execute/Materials/VFX-Execute-White-Flash.tres" id="gpu3_VFX-Execute-White-Flash"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-Execute/Materials/VFX-Execute-Dust.tres" id="gpu4_VFX-Execute-Dust"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-Execute/Materials/VFX-Execute-Mist.tres" id="gpu5_VFX-Execute-Mist"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -187,7 +187,7 @@ mesh = ExtResource("3_Quad-XZ")
 
 [node name="Flare" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.4)
-material_override = ExtResource("gpu0_VFX-Execute-Blood-Flash-Gpu")
+material_override = ExtResource("gpu0_VFX-Execute-Blood-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -203,7 +203,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="FlareCore" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.4)
-material_override = ExtResource("gpu3_VFX-Execute-White-Flash-Gpu")
+material_override = ExtResource("gpu3_VFX-Execute-White-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -249,7 +249,7 @@ Follow = true
 
 [node name="Dust" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 2.2)
-material_override = ExtResource("gpu4_VFX-Execute-Dust-Gpu")
+material_override = ExtResource("gpu4_VFX-Execute-Dust")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 14
@@ -265,7 +265,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Mist" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.4)
-material_override = ExtResource("gpu5_VFX-Execute-Mist-Gpu")
+material_override = ExtResource("gpu5_VFX-Execute-Mist")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 8

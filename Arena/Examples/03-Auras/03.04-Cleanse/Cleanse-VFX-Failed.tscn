@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="4_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="5_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.04-Cleanse/Materials/VFX-Cleanse-White-Glow-Gpu.tres" id="gpu0_VFX-Cleanse-White-Glow-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.04-Cleanse/Materials/VFX-Cleanse-White-Glow.tres" id="gpu0_VFX-Cleanse-White-Glow"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
 
@@ -42,7 +42,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="Flicker" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.35)
-material_override = ExtResource("gpu0_VFX-Cleanse-White-Glow-Gpu")
+material_override = ExtResource("gpu0_VFX-Cleanse-White-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1

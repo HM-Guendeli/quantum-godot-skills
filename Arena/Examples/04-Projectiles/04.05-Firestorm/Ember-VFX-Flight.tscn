@@ -3,12 +3,12 @@
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Meteor.tres" id="1_VFX-Firestorm-Meteor"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Shard-Rock.obj" id="2_Shard-Rock"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSpinner.cs" id="3_VfxSpinner"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Core-Gpu.tres" id="gpu0_VFX-Firestorm-Core-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Core.tres" id="gpu0_VFX-Firestorm-Core"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Flames-Gpu.tres" id="gpu3_VFX-Firestorm-Flames-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Ember-Gpu.tres" id="gpu4_VFX-Firestorm-Ember-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Smoke-Gpu.tres" id="gpu5_VFX-Firestorm-Smoke-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Flames.tres" id="gpu3_VFX-Firestorm-Flames"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Ember.tres" id="gpu4_VFX-Firestorm-Ember"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Smoke.tres" id="gpu5_VFX-Firestorm-Smoke"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
@@ -151,7 +151,7 @@ BobFrequency = 1
 BobPhase = 0
 
 [node name="Core" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu0_VFX-Firestorm-Core-Gpu")
+material_override = ExtResource("gpu0_VFX-Firestorm-Core")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4
@@ -165,7 +165,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Flames" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu3_VFX-Firestorm-Flames-Gpu")
+material_override = ExtResource("gpu3_VFX-Firestorm-Flames")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 56
@@ -178,7 +178,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Embers" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu4_VFX-Firestorm-Ember-Gpu")
+material_override = ExtResource("gpu4_VFX-Firestorm-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 90
@@ -191,7 +191,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Smoke" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu5_VFX-Firestorm-Smoke-Gpu")
+material_override = ExtResource("gpu5_VFX-Firestorm-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 35

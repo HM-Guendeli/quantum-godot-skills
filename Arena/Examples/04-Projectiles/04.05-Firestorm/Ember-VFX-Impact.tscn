@@ -10,13 +10,13 @@
 [ext_resource type="Animation" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Ember-VFX-Impact.tres" id="14_Ember-VFX-Impact"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="15_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxCameraShake.cs" id="16_VfxCameraShake"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Flash-Gpu.tres" id="gpu0_VFX-Firestorm-Flash-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Flash.tres" id="gpu0_VFX-Firestorm-Flash"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Core-Gpu.tres" id="gpu3_VFX-Firestorm-Core-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Body-Gpu.tres" id="gpu4_VFX-Firestorm-Body-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Ember-Gpu.tres" id="gpu5_VFX-Firestorm-Ember-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Dark-Smoke-Gpu.tres" id="gpu6_VFX-Firestorm-Dark-Smoke-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Core.tres" id="gpu3_VFX-Firestorm-Core"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Body.tres" id="gpu4_VFX-Firestorm-Body"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Ember.tres" id="gpu5_VFX-Firestorm-Ember"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Dark-Smoke.tres" id="gpu6_VFX-Firestorm-Dark-Smoke"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -178,7 +178,7 @@ shader_parameter/spin_min = Vector3(-6.981317, -6.981317, -6.981317)
 [node name="Ember-VFX-Impact" type="Node3D"]
 
 [node name="Flash" type="GPUParticles3D" parent="."]
-material_override = ExtResource("gpu0_VFX-Firestorm-Flash-Gpu")
+material_override = ExtResource("gpu0_VFX-Firestorm-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -194,7 +194,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Core" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
-material_override = ExtResource("gpu3_VFX-Firestorm-Core-Gpu")
+material_override = ExtResource("gpu3_VFX-Firestorm-Core")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -210,7 +210,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Flames" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
-material_override = ExtResource("gpu4_VFX-Firestorm-Body-Gpu")
+material_override = ExtResource("gpu4_VFX-Firestorm-Body")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 22
@@ -226,7 +226,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Embers" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
-material_override = ExtResource("gpu5_VFX-Firestorm-Ember-Gpu")
+material_override = ExtResource("gpu5_VFX-Firestorm-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 16
@@ -242,7 +242,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Smoke" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
-material_override = ExtResource("gpu6_VFX-Firestorm-Dark-Smoke-Gpu")
+material_override = ExtResource("gpu6_VFX-Firestorm-Dark-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4

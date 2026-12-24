@@ -12,11 +12,11 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGround.cs" id="10_VfxGround"]
 [ext_resource type="Animation" path="res://Arena/Examples/03-Auras/03.05-Empower/Empower-VFX-Aura-Glow.tres" id="15_Empower-VFX-Aura-Glow"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="16_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.05-Empower/Materials/VFX-Empower-Mote-Gpu.tres" id="gpu0_VFX-Empower-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.05-Empower/Materials/VFX-Empower-Mote.tres" id="gpu0_VFX-Empower-Mote"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.05-Empower/Materials/VFX-Empower-Flash-Gpu.tres" id="gpu3_VFX-Empower-Flash-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.05-Empower/Materials/VFX-Empower-Twirl-Gpu.tres" id="gpu4_VFX-Empower-Twirl-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.05-Empower/Materials/VFX-Empower-Flash.tres" id="gpu3_VFX-Empower-Flash"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.05-Empower/Materials/VFX-Empower-Twirl.tres" id="gpu4_VFX-Empower-Twirl"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1"]
 _data = {
@@ -188,7 +188,7 @@ Follow = true
 
 [node name="Sparkles" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-material_override = ExtResource("gpu0_VFX-Empower-Mote-Gpu")
+material_override = ExtResource("gpu0_VFX-Empower-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 18
@@ -202,7 +202,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Flash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-material_override = ExtResource("gpu3_VFX-Empower-Flash-Gpu")
+material_override = ExtResource("gpu3_VFX-Empower-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -218,7 +218,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Twirl" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu4_VFX-Empower-Twirl-Gpu")
+material_override = ExtResource("gpu4_VFX-Empower-Twirl")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1

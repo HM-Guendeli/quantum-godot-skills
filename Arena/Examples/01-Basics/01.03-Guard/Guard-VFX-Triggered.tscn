@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="4_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="5_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.03-Guard/Materials/VFX-Guard-Mote-Gpu.tres" id="gpu0_VFX-Guard-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.03-Guard/Materials/VFX-Guard-Mote.tres" id="gpu0_VFX-Guard-Mote"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
 
@@ -47,7 +47,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="Converge" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
-material_override = ExtResource("gpu0_VFX-Guard-Mote-Gpu")
+material_override = ExtResource("gpu0_VFX-Guard-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 48

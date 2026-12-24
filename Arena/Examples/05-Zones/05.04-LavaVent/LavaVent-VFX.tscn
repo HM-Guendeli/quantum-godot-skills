@@ -9,13 +9,13 @@
 [ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Blobs.tres" id="11_VFX-LavaVent-Blobs"]
 [ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.04-LavaVent/LavaVent-VFX.tres" id="14_LavaVent-VFX"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="15_VfxAnimation"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Heat-Gpu.tres" id="gpu0_VFX-LavaVent-Heat-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Heat.tres" id="gpu0_VFX-LavaVent-Heat"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Ember-Gpu.tres" id="gpu3_VFX-LavaVent-Ember-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Smoke-Gpu.tres" id="gpu4_VFX-LavaVent-Smoke-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Trail-GpuTrail.tres" id="gpu5_VFX-LavaVent-Trail-GpuTrail"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Spatter-Gpu.tres" id="gpu6_VFX-LavaVent-Spatter-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Ember.tres" id="gpu3_VFX-LavaVent-Ember"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Smoke.tres" id="gpu4_VFX-LavaVent-Smoke"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Trail.tres" id="gpu5_VFX-LavaVent-Trail"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Spatter.tres" id="gpu6_VFX-LavaVent-Spatter"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -303,7 +303,7 @@ Follow = false
 
 [node name="Heat" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu0_VFX-LavaVent-Heat-Gpu")
+material_override = ExtResource("gpu0_VFX-LavaVent-Heat")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 10
@@ -317,7 +317,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Embers" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-material_override = ExtResource("gpu3_VFX-LavaVent-Ember-Gpu")
+material_override = ExtResource("gpu3_VFX-LavaVent-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 14
@@ -331,7 +331,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Smoke" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-material_override = ExtResource("gpu4_VFX-LavaVent-Smoke-Gpu")
+material_override = ExtResource("gpu4_VFX-LavaVent-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 5
@@ -359,7 +359,7 @@ draw_pass_1 = ExtResource("10_Shard-Rock")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Trail" type="GPUParticles3D" parent="Blobs"]
-material_override = ExtResource("gpu5_VFX-LavaVent-Trail-GpuTrail")
+material_override = ExtResource("gpu5_VFX-LavaVent-Trail")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -377,7 +377,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Gloop" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("gpu6_VFX-LavaVent-Spatter-Gpu")
+material_override = ExtResource("gpu6_VFX-LavaVent-Spatter")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 14
@@ -392,7 +392,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="GloopEmbers" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-material_override = ExtResource("gpu3_VFX-LavaVent-Ember-Gpu")
+material_override = ExtResource("gpu3_VFX-LavaVent-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24
@@ -407,7 +407,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Spatter" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
-material_override = ExtResource("gpu6_VFX-LavaVent-Spatter-Gpu")
+material_override = ExtResource("gpu6_VFX-LavaVent-Spatter")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 10

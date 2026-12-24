@@ -4,12 +4,12 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="7_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAimPoint.cs" id="8_VfxAimPoint"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="9_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Streak-Gpu.tres" id="gpu0_VFX-Volley-Streak-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Streak.tres" id="gpu0_VFX-Volley-Streak"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Dust-Kick-Gpu.tres" id="gpu3_VFX-Volley-Dust-Kick-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Spark-Gpu.tres" id="gpu4_VFX-Volley-Spark-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Glow-Gpu.tres" id="gpu5_VFX-Volley-Glow-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Dust-Kick.tres" id="gpu3_VFX-Volley-Dust-Kick"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Spark.tres" id="gpu4_VFX-Volley-Spark"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Glow.tres" id="gpu5_VFX-Volley-Glow"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.900008, 1)
@@ -213,7 +213,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="Arrows-L" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 7, 0)
-material_override = ExtResource("gpu0_VFX-Volley-Streak-Gpu")
+material_override = ExtResource("gpu0_VFX-Volley-Streak")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24
@@ -229,7 +229,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Impacts-L" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.02, 0)
-material_override = ExtResource("gpu3_VFX-Volley-Dust-Kick-Gpu")
+material_override = ExtResource("gpu3_VFX-Volley-Dust-Kick")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 16
@@ -245,7 +245,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Sparks-L" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.02, 0)
-material_override = ExtResource("gpu4_VFX-Volley-Spark-Gpu")
+material_override = ExtResource("gpu4_VFX-Volley-Spark")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24
@@ -261,7 +261,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Arrows-R" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 7, 0)
-material_override = ExtResource("gpu0_VFX-Volley-Streak-Gpu")
+material_override = ExtResource("gpu0_VFX-Volley-Streak")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24
@@ -277,7 +277,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Impacts-R" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.02, 0)
-material_override = ExtResource("gpu3_VFX-Volley-Dust-Kick-Gpu")
+material_override = ExtResource("gpu3_VFX-Volley-Dust-Kick")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 16
@@ -293,7 +293,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Sparks-R" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.02, 0)
-material_override = ExtResource("gpu4_VFX-Volley-Spark-Gpu")
+material_override = ExtResource("gpu4_VFX-Volley-Spark")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24
@@ -309,7 +309,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="TickFlash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, 0)
-material_override = ExtResource("gpu5_VFX-Volley-Glow-Gpu")
+material_override = ExtResource("gpu5_VFX-Volley-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4

@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="5_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="6_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Star-Gpu.tres" id="gpu0_VFX-Blight-Star-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Star.tres" id="gpu0_VFX-Blight-Star"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Mote-Gpu.tres" id="gpu3_VFX-Blight-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Mote.tres" id="gpu3_VFX-Blight-Mote"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -64,7 +64,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="HandFlash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.6)
-material_override = ExtResource("gpu0_VFX-Blight-Star-Gpu")
+material_override = ExtResource("gpu0_VFX-Blight-Star")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -80,7 +80,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Spit" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.6)
-material_override = ExtResource("gpu3_VFX-Blight-Mote-Gpu")
+material_override = ExtResource("gpu3_VFX-Blight-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 22

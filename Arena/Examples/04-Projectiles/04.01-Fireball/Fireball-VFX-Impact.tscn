@@ -9,13 +9,13 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="13_VfxDestroyAfter"]
 [ext_resource type="Animation" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Fireball-VFX-Impact.tres" id="14_Fireball-VFX-Impact"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="15_VfxAnimation"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flash-Gpu.tres" id="gpu0_VFX-Fireball-Flash-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flash.tres" id="gpu0_VFX-Fireball-Flash"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Core-Gpu.tres" id="gpu3_VFX-Fireball-Core-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Body-Gpu.tres" id="gpu4_VFX-Fireball-Body-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Ember-Gpu.tres" id="gpu5_VFX-Fireball-Ember-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Dark-Smoke-Gpu.tres" id="gpu6_VFX-Fireball-Dark-Smoke-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Core.tres" id="gpu3_VFX-Fireball-Core"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Body.tres" id="gpu4_VFX-Fireball-Body"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Ember.tres" id="gpu5_VFX-Fireball-Ember"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Dark-Smoke.tres" id="gpu6_VFX-Fireball-Dark-Smoke"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -177,7 +177,7 @@ shader_parameter/spin_min = Vector3(-5.934119, -5.934119, -5.934119)
 [node name="Fireball-VFX-Impact" type="Node3D"]
 
 [node name="Flash" type="GPUParticles3D" parent="."]
-material_override = ExtResource("gpu0_VFX-Fireball-Flash-Gpu")
+material_override = ExtResource("gpu0_VFX-Fireball-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -193,7 +193,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Core" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-material_override = ExtResource("gpu3_VFX-Fireball-Core-Gpu")
+material_override = ExtResource("gpu3_VFX-Fireball-Core")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -209,7 +209,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Flames" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-material_override = ExtResource("gpu4_VFX-Fireball-Body-Gpu")
+material_override = ExtResource("gpu4_VFX-Fireball-Body")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 34
@@ -225,7 +225,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Embers" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
-material_override = ExtResource("gpu5_VFX-Fireball-Ember-Gpu")
+material_override = ExtResource("gpu5_VFX-Fireball-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 30
@@ -241,7 +241,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Smoke" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
-material_override = ExtResource("gpu6_VFX-Fireball-Dark-Smoke-Gpu")
+material_override = ExtResource("gpu6_VFX-Fireball-Dark-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 5

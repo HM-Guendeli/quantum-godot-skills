@@ -8,13 +8,13 @@
 [ext_resource type="Animation" path="res://Arena/Examples/03-Auras/03.06-Contagion/Contagion-VFX-Aura.tres" id="12_Contagion-VFX-Aura"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="13_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="14_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Haze-Gpu.tres" id="gpu0_VFX-Contagion-Haze-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Haze.tres" id="gpu0_VFX-Contagion-Haze"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Tendril-Gpu.tres" id="gpu3_VFX-Contagion-Tendril-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Mote-Gpu.tres" id="gpu4_VFX-Contagion-Mote-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Spore-Gpu.tres" id="gpu5_VFX-Contagion-Spore-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Gnat-Gpu.tres" id="gpu6_VFX-Contagion-Gnat-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Tendril.tres" id="gpu3_VFX-Contagion-Tendril"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Mote.tres" id="gpu4_VFX-Contagion-Mote"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Spore.tres" id="gpu5_VFX-Contagion-Spore"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Gnat.tres" id="gpu6_VFX-Contagion-Gnat"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -250,7 +250,7 @@ script = ExtResource("1_AuraViewObjectNode")
 
 [node name="Haze" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
-material_override = ExtResource("gpu0_VFX-Contagion-Haze-Gpu")
+material_override = ExtResource("gpu0_VFX-Contagion-Haze")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 18
@@ -264,7 +264,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Tendrils" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-material_override = ExtResource("gpu3_VFX-Contagion-Tendril-Gpu")
+material_override = ExtResource("gpu3_VFX-Contagion-Tendril")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 9
@@ -278,7 +278,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-material_override = ExtResource("gpu4_VFX-Contagion-Mote-Gpu")
+material_override = ExtResource("gpu4_VFX-Contagion-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 12
@@ -292,7 +292,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Spores" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-material_override = ExtResource("gpu5_VFX-Contagion-Spore-Gpu")
+material_override = ExtResource("gpu5_VFX-Contagion-Spore")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24
@@ -307,7 +307,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Gnats" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu6_VFX-Contagion-Gnat-Gpu")
+material_override = ExtResource("gpu6_VFX-Contagion-Gnat")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 18
@@ -321,7 +321,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Pustules" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-material_override = ExtResource("gpu5_VFX-Contagion-Spore-Gpu")
+material_override = ExtResource("gpu5_VFX-Contagion-Spore")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 3
@@ -336,7 +336,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Pops" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-material_override = ExtResource("gpu4_VFX-Contagion-Mote-Gpu")
+material_override = ExtResource("gpu4_VFX-Contagion-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 14

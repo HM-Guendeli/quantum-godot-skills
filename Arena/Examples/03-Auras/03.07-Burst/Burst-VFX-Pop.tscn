@@ -8,15 +8,15 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="14_VfxDestroyAfter"]
 [ext_resource type="Animation" path="res://Arena/Examples/03-Auras/03.07-Burst/Burst-VFX-Pop.tres" id="15_Burst-VFX-Pop"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="16_VfxAnimation"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Mote-Gpu.tres" id="gpu0_VFX-Burst-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Mote.tres" id="gpu0_VFX-Burst-Mote"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Flash-Gpu.tres" id="gpu3_VFX-Burst-Flash-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-White-Flash-Gpu.tres" id="gpu4_VFX-Burst-White-Flash-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Spike-Gpu.tres" id="gpu5_VFX-Burst-Spike-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Spark-Gpu.tres" id="gpu6_VFX-Burst-Spark-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Trail-GpuTrail.tres" id="gpu7_VFX-Burst-Trail-GpuTrail"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Smoke-Gpu.tres" id="gpu8_VFX-Burst-Smoke-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Flash.tres" id="gpu3_VFX-Burst-Flash"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-White-Flash.tres" id="gpu4_VFX-Burst-White-Flash"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Spike.tres" id="gpu5_VFX-Burst-Spike"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Spark.tres" id="gpu6_VFX-Burst-Spark"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Trail.tres" id="gpu7_VFX-Burst-Trail"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Smoke.tres" id="gpu8_VFX-Burst-Smoke"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -297,7 +297,7 @@ shader_parameter/start_delay = 0.21
 
 [node name="Implode" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu0_VFX-Burst-Mote-Gpu")
+material_override = ExtResource("gpu0_VFX-Burst-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 44
@@ -326,7 +326,7 @@ Follow = false
 
 [node name="Flash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu3_VFX-Burst-Flash-Gpu")
+material_override = ExtResource("gpu3_VFX-Burst-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -342,7 +342,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Core" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-Burst-White-Flash-Gpu")
+material_override = ExtResource("gpu4_VFX-Burst-White-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -358,7 +358,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Spikes-A" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu5_VFX-Burst-Spike-Gpu")
+material_override = ExtResource("gpu5_VFX-Burst-Spike")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -374,7 +374,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Spikes-B" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu5_VFX-Burst-Spike-Gpu")
+material_override = ExtResource("gpu5_VFX-Burst-Spike")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -390,7 +390,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Sparks" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu6_VFX-Burst-Spark-Gpu")
+material_override = ExtResource("gpu6_VFX-Burst-Spark")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 50
@@ -421,7 +421,7 @@ draw_pass_1 = ExtResource("10_Shard-Crystal")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Trail" type="GPUParticles3D" parent="Shards"]
-material_override = ExtResource("gpu7_VFX-Burst-Trail-GpuTrail")
+material_override = ExtResource("gpu7_VFX-Burst-Trail")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 20
@@ -440,7 +440,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Mist" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu8_VFX-Burst-Smoke-Gpu")
+material_override = ExtResource("gpu8_VFX-Burst-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 8
@@ -456,7 +456,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Linger" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-material_override = ExtResource("gpu0_VFX-Burst-Mote-Gpu")
+material_override = ExtResource("gpu0_VFX-Burst-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 30

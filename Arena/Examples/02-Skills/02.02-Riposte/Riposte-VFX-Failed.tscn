@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="5_VfxDestroyAfter"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="6_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.02-Riposte/Materials/VFX-Riposte-Glow-Gpu.tres" id="gpu0_VFX-Riposte-Glow-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.02-Riposte/Materials/VFX-Riposte-Glow.tres" id="gpu0_VFX-Riposte-Glow"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.02-Riposte/Materials/VFX-Riposte-Dust-Gpu.tres" id="gpu3_VFX-Riposte-Dust-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.02-Riposte/Materials/VFX-Riposte-Dust.tres" id="gpu3_VFX-Riposte-Dust"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -72,7 +72,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="Flicker" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.35)
-material_override = ExtResource("gpu0_VFX-Riposte-Glow-Gpu")
+material_override = ExtResource("gpu0_VFX-Riposte-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -88,7 +88,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Puff" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.35)
-material_override = ExtResource("gpu3_VFX-Riposte-Dust-Gpu")
+material_override = ExtResource("gpu3_VFX-Riposte-Dust")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 5

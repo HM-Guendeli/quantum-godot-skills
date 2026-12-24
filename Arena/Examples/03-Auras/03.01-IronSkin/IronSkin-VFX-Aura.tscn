@@ -4,11 +4,11 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSkinOverlay.cs" id="6_VfxSkinOverlay"]
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Iron-Overlay.tres" id="7_VFX-IronSkin-Iron-Overlay"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="8_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-White-Glow-Gpu.tres" id="gpu0_VFX-IronSkin-White-Glow-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-White-Glow.tres" id="gpu0_VFX-IronSkin-White-Glow"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Steam-Gpu.tres" id="gpu3_VFX-IronSkin-Steam-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Steel-Shimmer-Gpu.tres" id="gpu4_VFX-IronSkin-Steel-Shimmer-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Steam.tres" id="gpu3_VFX-IronSkin-Steam"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.01-IronSkin/Materials/VFX-IronSkin-Steel-Shimmer.tres" id="gpu4_VFX-IronSkin-Steel-Shimmer"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -208,7 +208,7 @@ script = ExtResource("1_AuraViewObjectNode")
 
 [node name="Quench" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-material_override = ExtResource("gpu0_VFX-IronSkin-White-Glow-Gpu")
+material_override = ExtResource("gpu0_VFX-IronSkin-White-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -224,7 +224,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Steam" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-material_override = ExtResource("gpu3_VFX-IronSkin-Steam-Gpu")
+material_override = ExtResource("gpu3_VFX-IronSkin-Steam")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 18
@@ -240,7 +240,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Sizzle" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-IronSkin-Steel-Shimmer-Gpu")
+material_override = ExtResource("gpu4_VFX-IronSkin-Steel-Shimmer")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 26
@@ -256,7 +256,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Wisps-L" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.5, 0)
-material_override = ExtResource("gpu3_VFX-IronSkin-Steam-Gpu")
+material_override = ExtResource("gpu3_VFX-IronSkin-Steam")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 2
@@ -270,7 +270,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Wisps-R" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.5, 0)
-material_override = ExtResource("gpu3_VFX-IronSkin-Steam-Gpu")
+material_override = ExtResource("gpu3_VFX-IronSkin-Steam")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 2
@@ -284,7 +284,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Glints" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-IronSkin-Steel-Shimmer-Gpu")
+material_override = ExtResource("gpu4_VFX-IronSkin-Steel-Shimmer")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 3

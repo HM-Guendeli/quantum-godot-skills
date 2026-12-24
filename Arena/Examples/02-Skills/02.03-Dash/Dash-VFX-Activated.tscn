@@ -8,11 +8,11 @@
 [ext_resource type="Animation" path="res://Arena/Examples/02-Skills/02.03-Dash/Dash-VFX-Activated.tres" id="10_Dash-VFX-Activated"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="11_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="12_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.03-Dash/Materials/VFX-Dash-Dust-Kick-Gpu.tres" id="gpu0_VFX-Dash-Dust-Kick-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.03-Dash/Materials/VFX-Dash-Dust-Kick.tres" id="gpu0_VFX-Dash-Dust-Kick"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.03-Dash/Materials/VFX-Dash-Streak-Gpu.tres" id="gpu3_VFX-Dash-Streak-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.03-Dash/Materials/VFX-Dash-Shimmer-Gpu.tres" id="gpu4_VFX-Dash-Shimmer-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.03-Dash/Materials/VFX-Dash-Streak.tres" id="gpu3_VFX-Dash-Streak"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.03-Dash/Materials/VFX-Dash-Shimmer.tres" id="gpu4_VFX-Dash-Shimmer"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -105,7 +105,7 @@ script = ExtResource("1_SkillViewObjectNode")
 
 [node name="Dust" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.2)
-material_override = ExtResource("gpu0_VFX-Dash-Dust-Kick-Gpu")
+material_override = ExtResource("gpu0_VFX-Dash-Dust-Kick")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 12
@@ -121,7 +121,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Lines" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.3)
-material_override = ExtResource("gpu3_VFX-Dash-Streak-Gpu")
+material_override = ExtResource("gpu3_VFX-Dash-Streak")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 12
@@ -137,7 +137,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Glints" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-Dash-Shimmer-Gpu")
+material_override = ExtResource("gpu4_VFX-Dash-Shimmer")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 24

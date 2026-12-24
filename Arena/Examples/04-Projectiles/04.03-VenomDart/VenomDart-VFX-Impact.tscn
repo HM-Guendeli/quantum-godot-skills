@@ -6,11 +6,11 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="8_VfxDestroyAfter"]
 [ext_resource type="Animation" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/VenomDart-VFX-Impact.tres" id="9_VenomDart-VFX-Impact"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="10_VfxAnimation"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Star-Gpu.tres" id="gpu0_VFX-VenomDart-Star-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Star.tres" id="gpu0_VFX-VenomDart-Star"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Splash-Gpu.tres" id="gpu3_VFX-VenomDart-Splash-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Drip-Gpu.tres" id="gpu4_VFX-VenomDart-Drip-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Splash.tres" id="gpu3_VFX-VenomDart-Splash"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Drip.tres" id="gpu4_VFX-VenomDart-Drip"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -98,7 +98,7 @@ shader_parameter/velocity_scale = 0.06
 [node name="VenomDart-VFX-Impact" type="Node3D"]
 
 [node name="Flash" type="GPUParticles3D" parent="."]
-material_override = ExtResource("gpu0_VFX-VenomDart-Star-Gpu")
+material_override = ExtResource("gpu0_VFX-VenomDart-Star")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -113,7 +113,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_3")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Splash" type="GPUParticles3D" parent="."]
-material_override = ExtResource("gpu3_VFX-VenomDart-Splash-Gpu")
+material_override = ExtResource("gpu3_VFX-VenomDart-Splash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 18
@@ -128,7 +128,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_3")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Drops" type="GPUParticles3D" parent="."]
-material_override = ExtResource("gpu4_VFX-VenomDart-Drip-Gpu")
+material_override = ExtResource("gpu4_VFX-VenomDart-Drip")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 14

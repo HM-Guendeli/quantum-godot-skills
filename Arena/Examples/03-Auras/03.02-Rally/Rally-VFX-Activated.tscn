@@ -15,11 +15,11 @@
 [ext_resource type="Animation" path="res://Arena/Examples/03-Auras/03.02-Rally/Rally-VFX-Activated.tres" id="17_Rally-VFX-Activated"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="18_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="19_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Dust-Gpu.tres" id="gpu0_VFX-Rally-Dust-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Dust.tres" id="gpu0_VFX-Rally-Dust"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Blood-Mote-Gpu.tres" id="gpu3_VFX-Rally-Blood-Mote-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Poison-Spark-Gpu.tres" id="gpu4_VFX-Rally-Poison-Spark-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Blood-Mote.tres" id="gpu3_VFX-Rally-Blood-Mote"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Poison-Spark.tres" id="gpu4_VFX-Rally-Poison-Spark"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -222,7 +222,7 @@ mesh = ExtResource("8_Cloth")
 
 [node name="Plant" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 2.2)
-material_override = ExtResource("gpu0_VFX-Rally-Dust-Gpu")
+material_override = ExtResource("gpu0_VFX-Rally-Dust")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 10
@@ -251,7 +251,7 @@ Follow = false
 
 [node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 2.2)
-material_override = ExtResource("gpu3_VFX-Rally-Blood-Mote-Gpu")
+material_override = ExtResource("gpu3_VFX-Rally-Blood-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 38
@@ -267,7 +267,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Deco-Sparkle" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-Rally-Poison-Spark-Gpu")
+material_override = ExtResource("gpu4_VFX-Rally-Poison-Spark")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 62
@@ -318,7 +318,7 @@ mesh = ExtResource("8_Cloth")
 
 [node name="Plant" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 2.2)
-material_override = ExtResource("gpu0_VFX-Rally-Dust-Gpu")
+material_override = ExtResource("gpu0_VFX-Rally-Dust")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 10
@@ -347,7 +347,7 @@ Follow = false
 
 [node name="Motes" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 2.2)
-material_override = ExtResource("gpu3_VFX-Rally-Blood-Mote-Gpu")
+material_override = ExtResource("gpu3_VFX-Rally-Blood-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 38
@@ -363,7 +363,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Deco-Sparkle" type="GPUParticles3D" parent="Echo-1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu4_VFX-Rally-Poison-Spark-Gpu")
+material_override = ExtResource("gpu4_VFX-Rally-Poison-Spark")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 62

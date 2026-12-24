@@ -7,12 +7,12 @@
 [ext_resource type="Animation" path="res://Arena/Examples/03-Auras/03.03-Blight/Blight-VFX-Aura.tres" id="10_Blight-VFX-Aura"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="11_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="12_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Cling-Gpu.tres" id="gpu0_VFX-Blight-Cling-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Cling.tres" id="gpu0_VFX-Blight-Cling"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Drip-Gpu.tres" id="gpu3_VFX-Blight-Drip-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Spore-Gpu.tres" id="gpu4_VFX-Blight-Spore-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Star-Gpu.tres" id="gpu5_VFX-Blight-Star-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Drip.tres" id="gpu3_VFX-Blight-Drip"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Spore.tres" id="gpu4_VFX-Blight-Spore"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Star.tres" id="gpu5_VFX-Blight-Star"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -163,7 +163,7 @@ Follow = true
 
 [node name="Haze" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-material_override = ExtResource("gpu0_VFX-Blight-Cling-Gpu")
+material_override = ExtResource("gpu0_VFX-Blight-Cling")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 19
@@ -177,7 +177,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Drips" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu3_VFX-Blight-Drip-Gpu")
+material_override = ExtResource("gpu3_VFX-Blight-Drip")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 12
@@ -191,7 +191,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Bubbles" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-material_override = ExtResource("gpu4_VFX-Blight-Spore-Gpu")
+material_override = ExtResource("gpu4_VFX-Blight-Spore")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 7
@@ -205,7 +205,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Stars" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-material_override = ExtResource("gpu5_VFX-Blight-Star-Gpu")
+material_override = ExtResource("gpu5_VFX-Blight-Star")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 6

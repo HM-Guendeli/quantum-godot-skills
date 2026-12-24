@@ -5,11 +5,11 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSpinner.cs" id="5_VfxSpinner"]
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Twirl.tres" id="6_VFX-Chakram-Twirl"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="7_Quad-XZ"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Shimmer-Gpu.tres" id="gpu0_VFX-Chakram-Shimmer-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Shimmer.tres" id="gpu0_VFX-Chakram-Shimmer"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Spark-Gpu.tres" id="gpu3_VFX-Chakram-Spark-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Glow-Gpu.tres" id="gpu4_VFX-Chakram-Glow-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Spark.tres" id="gpu3_VFX-Chakram-Spark"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Glow.tres" id="gpu4_VFX-Chakram-Glow"]
 
 [sub_resource type="Gradient" id="Gradient_5"]
 offsets = PackedFloat32Array(0, 0.2, 0.500008, 1)
@@ -143,7 +143,7 @@ BobFrequency = 2.5
 BobPhase = 0
 
 [node name="Glints" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu0_VFX-Chakram-Shimmer-Gpu")
+material_override = ExtResource("gpu0_VFX-Chakram-Shimmer")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 5
@@ -157,7 +157,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Sparks" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu3_VFX-Chakram-Spark-Gpu")
+material_override = ExtResource("gpu3_VFX-Chakram-Spark")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 30
@@ -170,7 +170,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Glow" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu4_VFX-Chakram-Glow-Gpu")
+material_override = ExtResource("gpu4_VFX-Chakram-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4

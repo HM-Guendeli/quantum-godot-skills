@@ -16,17 +16,17 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="24_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxCameraShake.cs" id="25_VfxCameraShake"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="26_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Fuse-Spark-Gpu.tres" id="gpu0_VFX-Firebomb-Fuse-Spark-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Fuse-Spark.tres" id="gpu0_VFX-Firebomb-Fuse-Spark"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Core-Gpu.tres" id="gpu3_VFX-Firebomb-Core-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Flash-Gpu.tres" id="gpu4_VFX-Firebomb-Flash-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-White-Flash-Gpu.tres" id="gpu5_VFX-Firebomb-White-Flash-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Lick-Gpu.tres" id="gpu6_VFX-Firebomb-Lick-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Body-Gpu.tres" id="gpu7_VFX-Firebomb-Body-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Ember-Gpu.tres" id="gpu8_VFX-Firebomb-Ember-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Dark-Smoke-Gpu.tres" id="gpu9_VFX-Firebomb-Dark-Smoke-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Trail-GpuTrail.tres" id="gpu10_VFX-Firebomb-Trail-GpuTrail"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Core.tres" id="gpu3_VFX-Firebomb-Core"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Flash.tres" id="gpu4_VFX-Firebomb-Flash"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-White-Flash.tres" id="gpu5_VFX-Firebomb-White-Flash"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Lick.tres" id="gpu6_VFX-Firebomb-Lick"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Body.tres" id="gpu7_VFX-Firebomb-Body"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Ember.tres" id="gpu8_VFX-Firebomb-Ember"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Dark-Smoke.tres" id="gpu9_VFX-Firebomb-Dark-Smoke"]
+[ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.01-Firebomb/Materials/VFX-Firebomb-Trail.tres" id="gpu10_VFX-Firebomb-Trail"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.300008, 1)
@@ -401,7 +401,7 @@ BobPhase = 0
 
 [node name="Fuse" type="GPUParticles3D" parent="BombGroup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.46, 0.03)
-material_override = ExtResource("gpu0_VFX-Firebomb-Fuse-Spark-Gpu")
+material_override = ExtResource("gpu0_VFX-Firebomb-Fuse-Spark")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 18
@@ -415,7 +415,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="FuseGlow" type="GPUParticles3D" parent="BombGroup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.46, 0.03)
-material_override = ExtResource("gpu3_VFX-Firebomb-Core-Gpu")
+material_override = ExtResource("gpu3_VFX-Firebomb-Core")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 3
@@ -429,7 +429,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Flash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-material_override = ExtResource("gpu4_VFX-Firebomb-Flash-Gpu")
+material_override = ExtResource("gpu4_VFX-Firebomb-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -445,7 +445,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="FlashCore" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-material_override = ExtResource("gpu5_VFX-Firebomb-White-Flash-Gpu")
+material_override = ExtResource("gpu5_VFX-Firebomb-White-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -461,7 +461,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="BurstFire" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-material_override = ExtResource("gpu6_VFX-Firebomb-Lick-Gpu")
+material_override = ExtResource("gpu6_VFX-Firebomb-Lick")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 18
@@ -477,7 +477,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="FireWave" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
-material_override = ExtResource("gpu7_VFX-Firebomb-Body-Gpu")
+material_override = ExtResource("gpu7_VFX-Firebomb-Body")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 48
@@ -493,7 +493,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="FireWall" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-material_override = ExtResource("gpu6_VFX-Firebomb-Lick-Gpu")
+material_override = ExtResource("gpu6_VFX-Firebomb-Lick")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 34
@@ -535,7 +535,7 @@ Follow = false
 
 [node name="Embers" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-material_override = ExtResource("gpu8_VFX-Firebomb-Ember-Gpu")
+material_override = ExtResource("gpu8_VFX-Firebomb-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 40
@@ -551,7 +551,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="SmokeStem" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-material_override = ExtResource("gpu9_VFX-Firebomb-Dark-Smoke-Gpu")
+material_override = ExtResource("gpu9_VFX-Firebomb-Dark-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 14
@@ -567,7 +567,7 @@ script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="SmokeCap" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
-material_override = ExtResource("gpu9_VFX-Firebomb-Dark-Smoke-Gpu")
+material_override = ExtResource("gpu9_VFX-Firebomb-Dark-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 12
@@ -598,7 +598,7 @@ draw_pass_1 = ExtResource("18_Shard-Rock-B")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Trail" type="GPUParticles3D" parent="Shrapnel"]
-material_override = ExtResource("gpu10_VFX-Firebomb-Trail-GpuTrail")
+material_override = ExtResource("gpu10_VFX-Firebomb-Trail")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 14

@@ -9,10 +9,10 @@
 [ext_resource type="Animation" path="res://Arena/Examples/03-Auras/03.02-Rally/Rally-VFX-Aura.tres" id="10_Rally-VFX-Aura"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="11_VfxAnimation"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxStopOnDespawn.cs" id="12_VfxStopOnDespawn"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Gold-Mote-Gpu.tres" id="gpu0_VFX-Rally-Gold-Mote-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Gold-Mote.tres" id="gpu0_VFX-Rally-Gold-Mote"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Glow-Gpu.tres" id="gpu3_VFX-Rally-Glow-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Glow.tres" id="gpu3_VFX-Rally-Glow"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -80,7 +80,7 @@ script = ExtResource("1_AuraViewObjectNode")
 
 [node name="Motes" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-material_override = ExtResource("gpu0_VFX-Rally-Gold-Mote-Gpu")
+material_override = ExtResource("gpu0_VFX-Rally-Gold-Mote")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 15
@@ -109,7 +109,7 @@ mesh = ExtResource("7_Cloth")
 
 [node name="Glow" type="GPUParticles3D" parent="Pennant"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-material_override = ExtResource("gpu3_VFX-Rally-Glow-Gpu")
+material_override = ExtResource("gpu3_VFX-Rally-Glow")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 3

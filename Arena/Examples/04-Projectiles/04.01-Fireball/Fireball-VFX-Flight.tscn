@@ -1,13 +1,13 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Core-Gpu.tres" id="gpu0_VFX-Fireball-Core-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Core.tres" id="gpu0_VFX-Fireball-Core"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flash-Gpu.tres" id="gpu3_VFX-Fireball-Flash-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Body-Gpu.tres" id="gpu4_VFX-Fireball-Body-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flames-Gpu.tres" id="gpu5_VFX-Fireball-Flames-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Ember-Gpu.tres" id="gpu6_VFX-Fireball-Ember-Gpu"]
-[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Smoke-Gpu.tres" id="gpu7_VFX-Fireball-Smoke-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flash.tres" id="gpu3_VFX-Fireball-Flash"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Body.tres" id="gpu4_VFX-Fireball-Body"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Flames.tres" id="gpu5_VFX-Fireball-Flames"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Ember.tres" id="gpu6_VFX-Fireball-Ember"]
+[ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Smoke.tres" id="gpu7_VFX-Fireball-Smoke"]
 
 [sub_resource type="Gradient" id="Gradient_1"]
 offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
@@ -175,7 +175,7 @@ shader_parameter/start_delay = 0.04
 [node name="Head" type="Node3D" parent="."]
 
 [node name="Core" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu0_VFX-Fireball-Core-Gpu")
+material_override = ExtResource("gpu0_VFX-Fireball-Core")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4
@@ -189,7 +189,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Flare" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu3_VFX-Fireball-Flash-Gpu")
+material_override = ExtResource("gpu3_VFX-Fireball-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4
@@ -203,7 +203,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Body" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu4_VFX-Fireball-Body-Gpu")
+material_override = ExtResource("gpu4_VFX-Fireball-Body")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 4
@@ -217,7 +217,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Flames" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu5_VFX-Fireball-Flames-Gpu")
+material_override = ExtResource("gpu5_VFX-Fireball-Flames")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 56
@@ -230,7 +230,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Embers" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu6_VFX-Fireball-Ember-Gpu")
+material_override = ExtResource("gpu6_VFX-Fireball-Ember")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 90
@@ -243,7 +243,7 @@ draw_pass_1 = SubResource("Gpu_QuadMesh_2")
 script = ExtResource("gpu2_VfxGpuParticles")
 
 [node name="Smoke" type="GPUParticles3D" parent="Head"]
-material_override = ExtResource("gpu7_VFX-Fireball-Smoke-Gpu")
+material_override = ExtResource("gpu7_VFX-Fireball-Smoke")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 70

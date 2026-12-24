@@ -6,10 +6,10 @@
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxDestroyAfter.cs" id="7_VfxDestroyAfter"]
 [ext_resource type="Animation" path="res://Arena/Examples/05-Zones/05.01-HealingFont/HealingFont-VFX-Heal.tres" id="8_HealingFont-VFX-Heal"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxAnimation.cs" id="9_VfxAnimation"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Gold-Flash-Gpu.tres" id="gpu0_VFX-HealingFont-Gold-Flash-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Gold-Flash.tres" id="gpu0_VFX-HealingFont-Gold-Flash"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxGpuParticles.cs" id="gpu2_VfxGpuParticles"]
-[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Star-Gpu.tres" id="gpu3_VFX-HealingFont-Star-Gpu"]
+[ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Star.tres" id="gpu3_VFX-HealingFont-Star"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -81,7 +81,7 @@ shader_parameter/speed = Vector2(2, 4)
 
 [node name="Flash" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("gpu0_VFX-HealingFont-Gold-Flash-Gpu")
+material_override = ExtResource("gpu0_VFX-HealingFont-Gold-Flash")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 1
@@ -110,7 +110,7 @@ Follow = false
 
 [node name="Sparkle" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-material_override = ExtResource("gpu3_VFX-HealingFont-Star-Gpu")
+material_override = ExtResource("gpu3_VFX-HealingFont-Star")
 cast_shadow = 0
 sorting_use_aabb_center = false
 amount = 40
