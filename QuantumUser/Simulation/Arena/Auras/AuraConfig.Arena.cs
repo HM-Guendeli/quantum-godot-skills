@@ -33,9 +33,7 @@ namespace Quantum.Addons.Skills
         /// Description of the aura shown in its tooltip in the UI.
         /// </summary>
         [InspectorTooltip]
-#if QUANTUM_UNITY
         [TextArea(2, 6)]
-#endif
         public string Tooltip;
     }
 }

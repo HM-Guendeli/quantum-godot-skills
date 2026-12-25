@@ -28,4 +28,5 @@ enabled=PackedStringArray("res://addons/quantum/plugin.cfg", "res://addons/quant
 
 [quantum_skills]
 
+editor/skill_templates=PackedStringArray("res://Arena/Examples/01-Basics/01.01-Slash", "res://Arena/Examples/04-Projectiles/04.01-Fireball", "res://Arena/Examples/03-Auras/03.03-Blight", "res://Arena/Examples/05-Zones/05.02-ToxicCloud")
 inspector/character_scenes=PackedStringArray("res://Arena/Prefabs/Entities/Player-Mage.tscn", "res://Arena/Prefabs/Entities/Player-Skeleton.tscn")

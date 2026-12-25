@@ -56,9 +56,7 @@ namespace Quantum.Addons.Skills
         /// Description of the skill shown in its tooltip in the UI.
         /// </summary>
         [InspectorTooltip]
-#if QUANTUM_UNITY
         [TextArea(2, 6)]
-#endif
         public string Tooltip;
 
         public bool IsStance  => Group == (int)ESkillGroup.Stance;

@@ -19,12 +19,30 @@ Enable the plugin (Project Settings → Plugins) to edit skill, aura, zone and p
   file can be moved.
 - A string field with `[AnimationName]` is a menu of the characters' animations, by library. List the character scenes in
   Project Settings → Quantum Skills → Inspector → Character Scenes; without any, it stays a text field.
-- "Validate All Skills" on a skill or aura, or Project → Tools → Validate Quantum Skills, lists missing scenes, resources,
+- A string field with `[TextArea]` is a text box with several lines, as in Unity.
+- "Validate All Skills" on a skill, aura, projectile or zone, or Project → Tools → Validate Quantum Skills, lists missing scenes, resources,
   animations, assets and required values in all skill, aura, projectile and zone assets. Unsaved changes of open assets
   count. Double-click a problem to open its asset.
+- "Find Usages" next to it, or "Find Skill Usages" in the context menu of any file in the FileSystem dock, lists the files
+  that use an asset, scene, icon or script, and what uses those, up to the skills. It reads the saved files, so save first.
 
 It follows the attributes on the fields (`InspectorTooltip`, `EnableIf`, `VisibleIf`, `Required`, `Submenu`,
-`SkillModuleName`, `ResourcePath`, `AnimationName`, ...), so your own modules get the same rows.
+`SkillModuleName`, `ResourcePath`, `AnimationName`, `TextArea`, ...), so your own modules get the same rows.
+
+## New skill
+
+Right-click a folder in the FileSystem dock → Create New → Quantum Skill. Enter a name and choose what to start from:
+
+- **Empty skill**: a skill asset and an empty effect scene.
+- **Copy of ...**: a copy of a whole skill folder, with IDs of its own, so changing it leaves the original as it is. The
+  files are renamed, and the entities (projectiles, zones) are baked. Scripts, binary resources and files outside the
+  folder are shared with the original; read me files are left out.
+
+List the folders to start from in Project Settings → Quantum Skills → Editor → Skill Templates: any folder with a skill
+asset works. The addon has none of its own, because damage and other effects belong to the game.
+
+To play the new skill, add it to the game: in the Arena, to a list in `Arena/Prefabs/UI/UISkillPicker.tscn`. A copy keeps
+the original's tooltip text and icon until you change them.
 
 ## Use
 

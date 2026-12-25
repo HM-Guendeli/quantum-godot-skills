@@ -24,11 +24,19 @@ namespace Quantum.Addons.Skills.Editor
 
         public override void _ParseBegin(GodotObject edited)
         {
-            if (edited is QuantumAsset { Object: SkillConfig or AuraConfig })
+            if (edited is QuantumAsset { Object: SkillConfig or AuraConfig or SkillProjectileConfig or SkillZoneConfig } asset)
             {
-                Button button = new Button { Text = "Validate All Skills", TooltipText = "Finds missing scenes, icons, animations, assets and required values in all skills, auras, projectiles and zones." };
-                button.Pressed += QuantumSkillsEditorPlugin.OpenValidation;
-                AddCustomControl(button);
+                HBoxContainer box = new HBoxContainer();
+
+                Button usages = new Button { Text = "Find Usages", TooltipText = "Lists the skills and other files that use this asset.", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+                usages.Pressed += () => QuantumSkillsEditorPlugin.OpenUsages(asset.ResourcePath);
+                box.AddChild(usages);
+
+                Button validate = new Button { Text = "Validate All Skills", TooltipText = "Finds missing scenes, icons, animations, assets and required values in all skills, auras, projectiles and zones.", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+                validate.Pressed += QuantumSkillsEditorPlugin.OpenValidation;
+                box.AddChild(validate);
+
+                AddCustomControl(box);
             }
         }
 
@@ -76,7 +84,9 @@ namespace Quantum.Addons.Skills.Editor
                 custom = new SkillAnimationProperty();
             }
 
-            if (custom == null && tooltip == null && isConditional == false && overrideProperty == null && isComponentType == false && field.IsDefined(typeof(SkillGroupAttribute)) == false)
+            bool isTextArea = field.FieldType == typeof(string) && field.IsDefined(typeof(TextAreaAttribute));
+
+            if (custom == null && tooltip == null && isConditional == false && overrideProperty == null && isComponentType == false && isTextArea == false && field.IsDefined(typeof(SkillGroupAttribute)) == false)
                 return false;
 
             if (field.IsDefined(typeof(SkillGroupAttribute)) && GetGroupHint(toggle == null) is string groupHint)
@@ -94,6 +104,10 @@ namespace Quantum.Addons.Skills.Editor
             {
                 hint       = PropertyHint.File;
                 hintString = "*.tscn,*.scn";
+            }
+            else if (isTextArea)
+            {
+                hint = PropertyHint.MultilineText;
             }
 
             if (field.IsDefined(typeof(GlobalCooldownLabelAttribute)))
