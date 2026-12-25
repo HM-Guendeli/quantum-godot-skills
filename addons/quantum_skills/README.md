@@ -15,9 +15,16 @@ Enable the plugin (Project Settings → Plugins) to edit skill, aura, zone and p
   or hidden; aura overrides have a checkbox.
 - `?` next to a value opens its description. Hover it for a tooltip.
 - In 3D, an entity with a `SkillProjectile` prototype shows its hit radius.
+- A string field with `[ResourcePath("Texture2D")]` is a resource picker with a preview. It stores the `uid://`, so the
+  file can be moved.
+- A string field with `[AnimationName]` is a menu of the characters' animations, by library. List the character scenes in
+  Project Settings → Quantum Skills → Inspector → Character Scenes; without any, it stays a text field.
+- "Validate All Skills" on a skill or aura, or Project → Tools → Validate Quantum Skills, lists missing scenes, resources,
+  animations, assets and required values in all skill, aura, projectile and zone assets. Unsaved changes of open assets
+  count. Double-click a problem to open its asset.
 
 It follows the attributes on the fields (`InspectorTooltip`, `EnableIf`, `VisibleIf`, `Required`, `Submenu`,
-`SkillModuleName`, ...), so your own modules get the same rows.
+`SkillModuleName`, `ResourcePath`, `AnimationName`, ...), so your own modules get the same rows.
 
 ## Use
 

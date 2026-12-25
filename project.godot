@@ -25,3 +25,7 @@ project/assembly_name="QuantumSkills"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/quantum/plugin.cfg", "res://addons/quantum_skills/plugin.cfg")
+
+[quantum_skills]
+
+inspector/character_scenes=PackedStringArray("res://Arena/Prefabs/Entities/Player-Mage.tscn", "res://Arena/Prefabs/Entities/Player-Skeleton.tscn")

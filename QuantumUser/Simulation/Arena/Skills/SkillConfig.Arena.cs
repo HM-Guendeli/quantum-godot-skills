@@ -14,6 +14,7 @@ namespace Quantum.Addons.Skills
 #if QUANTUM_UNITY
         public AnimationClip TriggerAnimation;
 #else
+        [AnimationName]
         public string TriggerAnimation;   // name in the character's animation library
 #endif
 
@@ -24,6 +25,7 @@ namespace Quantum.Addons.Skills
 #if QUANTUM_UNITY
         public AnimationClip ActiveAnimation;
 #else
+        [AnimationName]
         public string ActiveAnimation;   // name in the character's animation library
 #endif
 
@@ -40,6 +42,7 @@ namespace Quantum.Addons.Skills
 #if QUANTUM_UNITY
         public Texture Icon;
 #else
+        [ResourcePath("Texture2D")]
         public string Icon;   // "res://" or "uid://" path of the texture
 #endif
 

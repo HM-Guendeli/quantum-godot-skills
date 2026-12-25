@@ -13,6 +13,7 @@ namespace Quantum.Addons.Skills
 #if QUANTUM_UNITY
         public Texture Icon;
 #else
+        [ResourcePath("Texture2D")]
         public string Icon;   // "res://" or "uid://" path of the texture
 #endif
 

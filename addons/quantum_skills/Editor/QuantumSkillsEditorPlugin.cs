@@ -6,19 +6,24 @@ namespace Quantum.Addons.Skills.Editor
     using Quantum.Editor;
 
     /// <summary>
-    /// Plugin entry of the Quantum Skills addon: the inspector of skill assets and the projectile gizmo. The view nodes are global classes and work without it.
+    /// Plugin entry of the Quantum Skills addon: the inspector of skill assets, their validation and the projectile gizmo. The view nodes are global classes and work without it.
     /// Needs the Quantum plugin to be enabled.
     /// </summary>
     [Tool]
     public partial class QuantumSkillsEditorPlugin : EditorPlugin, ISerializationListener
     {
+        private const string VALIDATE_MENU = "Validate Quantum Skills";
+
         private SkillsInspectorPlugin      _inspectorPlugin;
         private SkillProjectileGizmoPlugin _gizmoPlugin;
 
         private static QuantumAssetIndexReader _assetIndex;
+        private static SkillValidationDialog   _validationDialog;
 
         public override void _EnterTree()
         {
+            SkillAnimations.AddSetting();
+
             _inspectorPlugin = new SkillsInspectorPlugin();
             AddInspectorPlugin(_inspectorPlugin);
 
@@ -29,11 +34,23 @@ namespace Quantum.Addons.Skills.Editor
             GetUndoRedo().Connect(EditorUndoRedoManager.SignalName.HistoryChanged, new Callable(this, MethodName.OnEdited));
             GetUndoRedo().Connect(EditorUndoRedoManager.SignalName.VersionChanged, new Callable(this, MethodName.OnEdited));
 
+            EditorInterface.Singleton.GetResourceFilesystem().Connect(EditorFileSystem.SignalName.FilesystemChanged, new Callable(this, MethodName.OnFilesChanged));
+            AddToolMenuItem(VALIDATE_MENU, new Callable(this, MethodName.OnValidate));
+
             Initialize();
         }
 
         public override void _ExitTree()
         {
+            RemoveToolMenuItem(VALIDATE_MENU);
+            EditorInterface.Singleton.GetResourceFilesystem().Disconnect(EditorFileSystem.SignalName.FilesystemChanged, new Callable(this, MethodName.OnFilesChanged));
+
+            if (IsInstanceValid(_validationDialog))
+            {
+                _validationDialog.QueueFree();
+            }
+            _validationDialog = null;
+
             GetUndoRedo().Disconnect(EditorUndoRedoManager.SignalName.VersionChanged, new Callable(this, MethodName.OnEdited));
             GetUndoRedo().Disconnect(EditorUndoRedoManager.SignalName.HistoryChanged, new Callable(this, MethodName.OnEdited));
 
@@ -57,6 +74,40 @@ namespace Quantum.Addons.Skills.Editor
         {
             // An assembly reload resets static fields.
             Initialize();
+        }
+
+        /// <summary>
+        /// Checks all skill assets and shows the result in a window.
+        /// </summary>
+        internal static void OpenValidation()
+        {
+            if (IsInstanceValid(_validationDialog) == false)
+            {
+                _validationDialog = new SkillValidationDialog();
+                EditorInterface.Singleton.GetBaseControl().AddChild(_validationDialog);
+            }
+
+            _validationDialog.PopupCentered((Vector2I)(new Vector2(1000, 500) * EditorInterface.Singleton.GetEditorScale()));
+            _validationDialog.Validate();
+        }
+
+        /// <summary>
+        /// Returns the asset index of the project, or null if there is none. Callers keep no reference to it.
+        /// </summary>
+        internal static QuantumAssetIndex GetAssetIndex()
+        {
+            _assetIndex.Refresh();
+            return _assetIndex.Index;
+        }
+
+        private void OnValidate()
+        {
+            OpenValidation();
+        }
+
+        private void OnFilesChanged()
+        {
+            SkillAnimations.Clear();
         }
 
         private void OnEdited()
@@ -86,9 +137,7 @@ namespace Quantum.Addons.Skills.Editor
 
         private static string GetAssetName(AssetGuid guid)
         {
-            _assetIndex.Refresh();
-
-            QuantumAssetIndex index = _assetIndex.Index;
+            QuantumAssetIndex index = GetAssetIndex();
             int               i     = index != null ? Array.IndexOf(index.AssetGuids, guid.Value) : -1;
 
             return i >= 0 ? index.AssetPaths[i].GetFile() : null;

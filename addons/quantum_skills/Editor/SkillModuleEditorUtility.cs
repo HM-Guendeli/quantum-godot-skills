@@ -7,10 +7,13 @@ namespace Quantum.Addons.Skills.Editor
     using System.Reflection;
 
     /// <summary>
-    /// Editor helper methods for skill modules. Unity's file, only the namespace and the field rules differ.
+    /// Editor helper methods for skill modules. Unity's file, only the namespace, the field rules and the constant for the symbol differ.
     /// </summary>
     public unsafe static partial class SkillModuleEditorUtility
     {
+        /// <summary>Symbol of the warnings about empty required fields.</summary>
+        public const string WARNING_SYMBOL = "⚠";
+
         private static readonly List<SkillModuleInfo>         _warningsCache       = new List<SkillModuleInfo>();
         private static readonly Dictionary<Type, FieldInfo[]> _declaredFieldsCache = new Dictionary<Type, FieldInfo[]>();
         private static readonly Dictionary<Type, bool>        _overridesInfoCache  = new Dictionary<Type, bool>();
@@ -65,7 +68,7 @@ namespace Quantum.Addons.Skills.Editor
                         IList list = value as IList;
                         if (list == null || list.Count == 0)
                         {
-                            warnings.Add(new SkillModuleInfo("⚠", $"Empty {field.Name} (Required)", _warningColor));
+                            warnings.Add(new SkillModuleInfo(WARNING_SYMBOL, $"Empty {field.Name} (Required)", _warningColor));
                         }
                         else
                         {
@@ -73,7 +76,7 @@ namespace Quantum.Addons.Skills.Editor
                             {
                                 if (list[j] == null)
                                 {
-                                    warnings.Add(new SkillModuleInfo("⚠", $"Null Entries In {field.Name}", _warningColor));
+                                    warnings.Add(new SkillModuleInfo(WARNING_SYMBOL, $"Null Entries In {field.Name}", _warningColor));
                                     break;
                                 }
                             }
@@ -84,7 +87,7 @@ namespace Quantum.Addons.Skills.Editor
                         object defaultValue = fieldType.IsValueType ? Activator.CreateInstance(fieldType) : null;
                         if (Equals(value, defaultValue))
                         {
-                            warnings.Add(new SkillModuleInfo("⚠", $"Missing {field.Name} (Required)", _warningColor));
+                            warnings.Add(new SkillModuleInfo(WARNING_SYMBOL, $"Missing {field.Name} (Required)", _warningColor));
                         }
                     }
                 }

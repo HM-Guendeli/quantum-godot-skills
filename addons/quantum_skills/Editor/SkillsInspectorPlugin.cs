@@ -22,6 +22,16 @@ namespace Quantum.Addons.Skills.Editor
             return edited is QuantumAsset or QuantumComponentList;
         }
 
+        public override void _ParseBegin(GodotObject edited)
+        {
+            if (edited is QuantumAsset { Object: SkillConfig or AuraConfig })
+            {
+                Button button = new Button { Text = "Validate All Skills", TooltipText = "Finds missing scenes, icons, animations, assets and required values in all skills, auras, projectiles and zones." };
+                button.Pressed += QuantumSkillsEditorPlugin.OpenValidation;
+                AddCustomControl(button);
+            }
+        }
+
         public override void _ParseEnd(GodotObject edited)
         {
             // The inspector sets its own state on the new rows after this call.
@@ -56,7 +66,17 @@ namespace Quantum.Addons.Skills.Editor
             OverridePropertyAttribute overrideProperty = field.GetCustomAttribute<OverridePropertyAttribute>();
             bool isConditional = toggle != null || field.IsDefined(typeof(EnableIfAttribute)) || field.IsDefined(typeof(VisibleIfAttribute));
 
-            if (tooltip == null && isConditional == false && overrideProperty == null && isComponentType == false && field.IsDefined(typeof(SkillGroupAttribute)) == false)
+            EditorProperty custom = null;
+            if (field.GetCustomAttribute<ResourcePathAttribute>() is ResourcePathAttribute resourcePath)
+            {
+                custom = new SkillResourcePathProperty(resourcePath.Type);
+            }
+            else if (field.IsDefined(typeof(AnimationNameAttribute)) && SkillAnimations.Characters.Count > 0)
+            {
+                custom = new SkillAnimationProperty();
+            }
+
+            if (custom == null && tooltip == null && isConditional == false && overrideProperty == null && isComponentType == false && field.IsDefined(typeof(SkillGroupAttribute)) == false)
                 return false;
 
             if (field.IsDefined(typeof(SkillGroupAttribute)) && GetGroupHint(toggle == null) is string groupHint)
@@ -70,7 +90,7 @@ namespace Quantum.Addons.Skills.Editor
                 hintString = GetComponentHint();
                 label      = "Type";
             }
-            else if (field.Name == nameof(SkillViewObject.Scene) && (field.DeclaringType == typeof(SkillViewObject) || field.DeclaringType == typeof(AuraViewObject)))
+            else if (IsViewObjectScene(field))
             {
                 hint       = PropertyHint.File;
                 hintString = "*.tscn,*.scn";
@@ -83,7 +103,7 @@ namespace Quantum.Addons.Skills.Editor
 
             // Before any row is added: Godot takes the editor from the rows of the plugins, and this one adds none meanwhile.
             _isCreatingEditor = true;
-            EditorProperty editor = EditorInspector.InstantiatePropertyEditor(edited, type, name, hint, hintString, (uint)usage, wide);
+            EditorProperty editor = custom ?? EditorInspector.InstantiatePropertyEditor(edited, type, name, hint, hintString, (uint)usage, wide);
             _isCreatingEditor = false;
 
             if (editor == null)
@@ -106,6 +126,14 @@ namespace Quantum.Addons.Skills.Editor
 
             AddRow(name, editor, label, SkillInspectorRows.GetKey(edited, name), tooltip);
             return true;
+        }
+
+        /// <summary>
+        /// Returns if a field is the scene of a view object.
+        /// </summary>
+        internal static bool IsViewObjectScene(FieldInfo field)
+        {
+            return field.Name == nameof(SkillViewObject.Scene) && (field.DeclaringType == typeof(SkillViewObject) || field.DeclaringType == typeof(AuraViewObject));
         }
 
         private bool AddModule(GodotObject edited, string name, SkillFieldPath path)
