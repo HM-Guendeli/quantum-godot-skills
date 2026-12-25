@@ -25,12 +25,22 @@ public partial class VfxAnimation : AnimationPlayer {
         mesh.SetMeta("OwnMaterial", true);
       }
     }
-    _target.VisibilityChanged += Restart;
-    Restart();
+    Connect();
+  }
+
+  public override void _EnterTree() {
+    if (IsNodeReady()) {
+      Connect();   // again, from a pool
+    }
   }
 
   public override void _ExitTree() {
     _target.VisibilityChanged -= Restart;
+  }
+
+  void Connect() {
+    _target.VisibilityChanged += Restart;
+    Restart();
   }
 
   void Restart() {

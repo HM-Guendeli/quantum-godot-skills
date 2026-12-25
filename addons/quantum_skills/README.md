@@ -34,16 +34,23 @@ It follows the attributes on the fields (`InspectorTooltip`, `EnableIf`, `Visibl
    to `Initialized` and `Deinitialized(reason, delay)` in `_Ready`.
 3. In the skill or aura config, add a `ViewObjects` entry: `Scene` (`uid://` or `res://`) and the spawn settings.
 
-An object without `AutoDespawn` must free itself. One with `AttachToOwner` off becomes a child of the
+An object without `AutoDespawn` must end itself with `Release()`, which returns it to its pool or frees it. One with `AttachToOwner` off becomes a child of the
 `EntityViewManager`, in world space.
 
 Scripts that react to skills subscribe to the C# events of the views (`SkillActivated`, `AuraAdded`, ...). Each call has
 an `EEventPhase`: `Predicted`, then `Verified` or `Canceled`.
 
-`SkillsView.Pool` and `AurasView.Pool` take an `IViewObjectPool`; without one, objects are instantiated and freed. A
-reused object gets `Initialized` again, not `_Ready`.
+Add a `SkillsPreloader` node to a level to avoid a hitch at the first use of a skill, and to reuse objects:
 
-Scenes load on their first spawn and stay loaded until a game is destroyed (`ViewObjectScenes`).
+- It loads the scenes of all skills and auras when the level opens, one per frame, and with `EntityViews` those of
+  projectiles, zones and characters. A game with many more skills than a match uses calls
+  `ViewObjectScenes.Preload(path)` for those it needs instead.
+- With `Pooling`, it sets `SkillsView.Pool` and `AurasView.Pool` to a `ViewObjectPool`. A reused object gets
+  `_EnterTree` and `Initialized` again, not `_Ready`, so its scripts must undo what they changed, for example in
+  `_ExitTree`. Turn it off if yours do not. A pool of your own implements `IViewObjectPool`.
+
+Without the node, scenes load on their first spawn, and objects are instantiated and freed. Scenes stay loaded until a
+game is destroyed (`ViewObjectScenes`).
 
 Prefer `uid://` paths: the file can then be moved or renamed. The inspector's pickers store them. A scene that was not
 saved by the editor may have no UID yet, and is stored as `res://`; save it once in the editor and pick it again.

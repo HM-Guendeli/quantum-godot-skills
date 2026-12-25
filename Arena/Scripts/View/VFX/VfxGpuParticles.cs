@@ -29,6 +29,15 @@ public partial class VfxGpuParticles : GpuParticles3D {
     Emitting = false;
   }
 
+  public override void _EnterTree() {
+    if (IsNodeReady() && _releaseTime < 0) {
+      // Again, from a pool: without the particles of the last use.
+      _isStarted = false;
+      Restart();
+      Emitting = false;
+    }
+  }
+
   public override void _Notification(int what) {
     if (what == NotificationVisibilityChanged && IsNodeReady() && _releaseTime < 0 && !IsVisibleInTree()) {
       _isStarted = false;

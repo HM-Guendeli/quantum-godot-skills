@@ -17,10 +17,17 @@ public partial class VfxGround : VfxBehaviour {
   [Export] public bool Follow;
 
   float? _ground;
+  Vector3 _home;
 
   public override void _Ready() {
     base._Ready();
     ProcessPriority = 600;
+    _home = Target.Position;
+  }
+
+  public override void _ExitTree() {
+    // The next search, for another use of the effect, starts from its own place.
+    Target.Position = _home;
   }
 
   protected override void OnShow() {

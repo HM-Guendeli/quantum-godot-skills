@@ -40,6 +40,7 @@
 [ext_resource type="Resource" path="res://QuantumUser/Resources/QuantumServerSettings.tres" id="38_QuantumServerSettings"]
 [ext_resource type="Resource" path="res://Arena/Settings/ArenaSessionConfig.tres" id="39_ArenaSessionConfig"]
 [ext_resource type="Script" path="res://addons/quantum/Runtime/Views/EntityViewManager.cs" id="40_EntityViewManager"]
+[ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillsPreloader.cs" id="45_SkillsPreloader"]
 [ext_resource type="PackedScene" path="res://Arena/Prefabs/ArenaPlayer.tscn" id="41_ArenaPlayer"]
 [ext_resource type="PackedScene" path="res://Common/GameMenu.tscn" id="42_GameMenu"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/UI/SkillsManagementZone.cs" id="43_zone"]
@@ -684,6 +685,9 @@ RuntimeConfig/SystemsConfig = 514732290004600427
 Players/count = 1
 Players/0/PlayerAvatar = 1420444199255397864
 Players/0/PlayerNickname = ""
+
+[node name="SkillsPreloader" type="Node" parent="."]
+script = ExtResource("45_SkillsPreloader")
 
 [node name="Views" type="Node" parent="."]
 script = ExtResource("40_EntityViewManager")

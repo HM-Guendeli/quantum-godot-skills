@@ -5,7 +5,7 @@ namespace Quantum.Addons.Skills
 
     /// <summary>
     /// Root node of a scene that <see cref="AurasView"/> spawns for an aura. The scene is assigned in <see cref="AuraConfig.ViewObjects"/>, with the spawn settings of the <see cref="AuraViewObject"/> entry.
-    /// An object that is not despawned automatically (<see cref="AuraViewObject.AutoDespawn"/> set to false) has to free itself.
+    /// An object that is not despawned automatically (<see cref="AuraViewObject.AutoDespawn"/> set to false) has to call <see cref="Release"/> when it is finished.
     /// Children subscribe to <see cref="Initialized"/> in <c>_Ready</c>, which runs before the event is raised. A pooled object raises it again on each spawn, without another <c>_Ready</c>.
     /// </summary>
     /// <remarks>
@@ -127,6 +127,31 @@ namespace Quantum.Addons.Skills
                 Log.Exception(exception);
             }
         }
+
+        /// <summary>
+        /// Returns the object to its pool, or frees it without one. For objects that end on their own. Does nothing if the object is already despawned.
+        /// </summary>
+        public void Release()
+        {
+            if (IsSpawned == false)
+                return;
+
+            IsSpawned = false;
+
+            if (Released != null)
+            {
+                Released(this);
+            }
+            else
+            {
+                QueueFree();
+            }
+        }
+
+        /// <summary>
+        /// Set by the view that spawned the object.
+        /// </summary>
+        internal System.Action<AuraViewObjectNode> Released;
 
         /// <summary>
         /// Handler of <see cref="Initialized"/>.

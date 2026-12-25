@@ -19,6 +19,10 @@ public partial class VfxSpinner : VfxBehaviour {
     _base = Target.Transform;
   }
 
+  public override void _ExitTree() {
+    Target.Transform = _base;   // for the next use of the effect
+  }
+
   protected override void OnShow() {
     _time = 0;
   }

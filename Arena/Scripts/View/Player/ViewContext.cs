@@ -36,6 +36,10 @@ public partial class ViewContext : Node {
     AddToGroup(Group);
   }
 
+  public override void _ExitTree() {
+    VfxBehaviour.Pool.Clear();
+  }
+
   internal void SetLocalPlayer(PlayerView view, PlayerRef player) {
     LocalPlayerView = view;
     LocalPlayer = player;

@@ -7,7 +7,7 @@ namespace Quantum.Addons.Skills
 
     /// <summary>
     /// Loads and instantiates the scenes named by <see cref="SkillViewObject.Scene"/> and <see cref="AuraViewObject.Scene"/>.
-    /// Each scene is loaded once, on its first spawn, and kept until a game is destroyed.
+    /// Each scene is loaded once, ahead by <see cref="Preload"/> or on its first spawn, and kept until a game is destroyed.
     /// Like <see cref="EntityViewManager"/> it owns its scenes: they are loaded past Godot's resource cache and disposed here, because a cached scene
     /// that only its C# wrapper keeps alive can crash a later load once the wrapper is collected. Main thread only.
     /// </summary>
@@ -16,6 +16,32 @@ namespace Quantum.Addons.Skills
         // A null scene is one that failed to load: it was logged and is not tried again.
         private static readonly Dictionary<string, PackedScene> _scenes = new Dictionary<string, PackedScene>();
         private static IDisposable _subscription;
+
+        /// <summary>
+        /// Loads a scene before its first spawn. Takes about 10 ms, so call it while the player waits, or once per frame as <see cref="SkillsPreloader"/> does.
+        /// A path without a scene is ignored here, <see cref="Get"/> logs it.
+        /// </summary>
+        /// <remarks>
+        /// Not on a thread: Godot .NET fails now and then if a resource is used while the thread that loaded it still releases it ("Handle is not initialized").
+        /// </remarks>
+        /// <param name="path">Path of the scene, "uid://" or "res://".</param>
+        public static void Preload(string path)
+        {
+            if (string.IsNullOrEmpty(path) || _scenes.ContainsKey(path) || ResourceLoader.Exists(path) == false)
+                return;
+
+            Subscribe();
+
+            Resource resource = ResourceLoader.Load(path, cacheMode: ResourceLoader.CacheMode.Ignore);
+            if (resource is PackedScene scene)
+            {
+                _scenes.Add(path, scene);
+            }
+            else
+            {
+                resource?.Dispose();
+            }
+        }
 
         /// <summary>
         /// Returns the scene, or null if the path is empty or not a scene. The error, or the warning for a missing file, is logged once per path and game.
@@ -30,7 +56,7 @@ namespace Quantum.Addons.Skills
             if (_scenes.TryGetValue(key, out PackedScene scene))
                 return scene;
 
-            _subscription ??= QuantumCallback.SubscribeManual<CallbackGameDestroyed>(_ => Clear());
+            Subscribe();
 
             if (string.IsNullOrEmpty(path))
             {
@@ -91,7 +117,10 @@ namespace Quantum.Addons.Skills
             parent.AddChild(node);
         }
 
-        private static void Clear()
+        /// <summary>
+        /// Unloads the scenes. Called when a game is destroyed. Spawned objects are not affected.
+        /// </summary>
+        public static void Clear()
         {
             foreach (PackedScene scene in _scenes.Values)
             {
@@ -99,6 +128,11 @@ namespace Quantum.Addons.Skills
             }
 
             _scenes.Clear();
+        }
+
+        private static void Subscribe()
+        {
+            _subscription ??= QuantumCallback.SubscribeManual<CallbackGameDestroyed>(_ => Clear());
         }
     }
 }

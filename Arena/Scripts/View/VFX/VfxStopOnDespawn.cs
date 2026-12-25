@@ -1,5 +1,6 @@
 namespace SkillsArena;
 
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
@@ -9,6 +10,7 @@ using Godot;
 /// </summary>
 [GlobalClass]
 public partial class VfxStopOnDespawn : VfxBehaviour {
+  readonly List<(MeshInstance3D Mesh, uint Layers)> _hidden = new();
   VfxGpuParticles[] _systems;
   float _time;
   float _duration;
@@ -16,6 +18,15 @@ public partial class VfxStopOnDespawn : VfxBehaviour {
   public override void _Ready() {
     base._Ready();
     OnDespawn(Target, OnDeinitialized);
+  }
+
+  public override void _ExitTree() {
+    // For the next use of the effect.
+    foreach (var (mesh, layers) in _hidden.Where(h => IsInstanceValid(h.Mesh))) {
+      mesh.Layers = layers;
+    }
+    _hidden.Clear();
+    _systems = null;
   }
 
   protected override void OnUpdate(float deltaTime) {
@@ -39,6 +50,7 @@ public partial class VfxStopOnDespawn : VfxBehaviour {
       system.StopEmitting();
     }
     foreach (var mesh in Find<MeshInstance3D>(Target)) {
+      _hidden.Add((mesh, mesh.Layers));
       mesh.Layers = 0;   // not Visible, which would also hide its children
     }
     foreach (var animation in Find<VfxAnimation>(Target)) {

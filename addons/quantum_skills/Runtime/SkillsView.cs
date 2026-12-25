@@ -645,9 +645,10 @@ namespace Quantum.Addons.Skills
             if (viewObject == null)
                 return null;
 
+            viewObject.Released = OnViewObjectReleased;
             viewObject.Initialize(Game, skillRef, skillConfig, prefab);
 
-            return viewObject;
+            return viewObject.IsSpawned ? viewObject : null;
         }
 
         private void DeinitializeViewObject(SkillViewObjectNode viewObject, EDespawnReason reason)
@@ -681,6 +682,24 @@ namespace Quantum.Addons.Skills
             };
 
             _destroyQueue.Add(despawnedObject);
+        }
+
+        private void OnViewObjectReleased(SkillViewObjectNode viewObject)
+        {
+            // The pool can give the object to another skill, so nothing here may refer to it. An active entry stays, or the object would spawn again.
+            for (int i = 0, count = _activeObjects.Count; i < count; ++i)
+            {
+                ActiveObject activeObject = _activeObjects[i];
+                if (activeObject.ViewObject == viewObject)
+                {
+                    activeObject.ViewObject = null;
+                    _activeObjects[i] = activeObject;
+                }
+            }
+
+            _predictedObjects.RemoveAll(predictedObject => predictedObject.ViewObject == viewObject);
+
+            DestroyViewObject(viewObject);
         }
 
         private void DestroyViewObject(SkillViewObjectNode viewObject)

@@ -8,15 +8,22 @@ using Quantum.Addons.Skills;
 /// <summary>
 /// The base of the scripts of an effect. Each is a child <see cref="Node"/> of the node it acts on, its
 /// <see cref="Target"/>, and stands for a component of a Unity object: it starts anew whenever its target becomes
-/// visible, and does nothing while the target is hidden. Main thread.
+/// visible or enters the tree again, from a pool, and does nothing while the target is hidden. Main thread.
 /// </summary>
 public abstract partial class VfxBehaviour : Node {
+  /// <summary>The effects of <see cref="Spawn"/>, for reuse. <see cref="ViewContext"/> clears it with the level.</summary>
+  public static readonly ViewObjectPool<Node3D> Pool = new();
+
   bool _isShown;
 
   protected Node3D Target { get; private set; }
 
   public override void _Ready() {
     Target = GetParent<Node3D>();
+  }
+
+  public override void _EnterTree() {
+    _isShown = false;
   }
 
   public override void _Process(double delta) {
@@ -67,9 +74,8 @@ public abstract partial class VfxBehaviour : Node {
     return new Basis(x, z.Cross(x), z);
   }
 
-  /// <summary>Adds an effect that frees itself to the level.</summary>
+  /// <summary>Adds an effect that ends itself (<see cref="VfxDestroyAfter"/>) to the level.</summary>
   public static void Spawn(PackedScene scene, Node parent, Vector3 position, Quaternion rotation) {
-    var effect = scene.Instantiate<Node3D>();
-    ViewObjectScenes.Attach(effect, new Godot.Transform3D(new Basis(rotation), position), parent);
+    Pool.Get(scene, new Godot.Transform3D(new Basis(rotation), position), parent);
   }
 }
