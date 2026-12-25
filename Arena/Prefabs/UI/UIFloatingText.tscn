@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cqry3lb1iluoj"]
 
 [ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIFloatingText.cs" id="2_UIFloatingText"]

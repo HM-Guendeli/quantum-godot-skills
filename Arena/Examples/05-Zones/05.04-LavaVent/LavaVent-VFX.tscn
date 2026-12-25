@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bayk7ah44oikd"]
 
 [ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.04-LavaVent/Materials/VFX-LavaVent-Scorch.tres" id="1_VFX-LavaVent-Scorch"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="2_Quad-XZ"]

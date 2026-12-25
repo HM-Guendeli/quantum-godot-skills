@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cgckwh8j3a7oc"]
 
 [ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Models/box_large.fbx" id="1_box_large"]
 

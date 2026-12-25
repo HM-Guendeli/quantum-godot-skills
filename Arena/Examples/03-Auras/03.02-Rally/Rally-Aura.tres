@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 276822961832879787
-Icon = "res://Arena/Examples/03-Auras/03.02-Rally/Rally-Aura-Icon.png"
+Icon = "uid://03ne3shy1iug"
 IsDebuff = false
 DisplayName = "Rally"
 Tooltip = "You deal 15% more damage."
@@ -29,7 +29,7 @@ OnDeactivateEffects/0/DamageReduction = 0
 OnRefreshEffects/count = 0
 OnTickEffects/count = 0
 ViewObjects/count = 1
-ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.02-Rally/Rally-VFX-Aura.tscn"
+ViewObjects/0/Scene = "uid://b4xrnofvd208t"
 ViewObjects/0/SpawnEvent = 1
 ViewObjects/0/SpawnFrame = 0
 ViewObjects/0/CancelTime = 0.3

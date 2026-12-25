@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c3amhj5y2cue8"]
 
 [ext_resource type="Script" path="res://Arena/Scripts/View/UI/UITooltip.cs" id="1_UITooltip"]
 [ext_resource type="Theme" path="res://Common/UITheme.tres" id="2_UITheme"]

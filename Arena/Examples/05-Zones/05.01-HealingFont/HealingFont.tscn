@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://nsrcsiidrx4e"]
 
 [ext_resource type="Script" path="res://addons/quantum/Runtime/Views/QuantumEntityView.cs" id="1_QuantumEntityView"]
 [ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_QuantumEntityPrototype"]

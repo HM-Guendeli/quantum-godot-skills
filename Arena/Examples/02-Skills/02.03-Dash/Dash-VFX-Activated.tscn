@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dn31spxo7ncmq"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.03-Dash/Materials/VFX-Dash-Ring.tres" id="6_VFX-Dash-Ring"]

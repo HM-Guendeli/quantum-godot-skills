@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://8t6ec0ad5pj6"]
 
 [ext_resource type="Script" path="res://Arena/Scripts/View/UI/GameUI.cs" id="1_GameUI"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/UI/UIBlur.cs" id="2_UIBlur"]

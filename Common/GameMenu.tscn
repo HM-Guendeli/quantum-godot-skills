@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c426msyqmbwdf"]
 
 [ext_resource type="Script" path="res://Common/GameMenu.cs" id="1_menu"]
 [ext_resource type="Script" path="res://Common/UICanvas.cs" id="2_canvas"]

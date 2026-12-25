@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dsmy30v4hmsqx"]
 
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.03-VenomDart/Materials/VFX-VenomDart-Ring.tres" id="5_VFX-VenomDart-Ring"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="6_Quad-XZ"]

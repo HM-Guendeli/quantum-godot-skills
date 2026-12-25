@@ -21,6 +21,18 @@ addon. The Arena has 28 playable skills, with auras, projectiles, zones and stan
 Online play needs a Quantum 3 AppId: set `QUANTUM_APP_ID`, or the AppId in
 `QuantumUser/Resources/QuantumServerSettings.tres`. Play Online joins the named room, or a random room of the game.
 
+## Export
+
+`export_presets.cfg` has presets for macOS, Windows and Linux. They write to `Export/`, which git ignores.
+
+1. Once per Godot version, install the .NET export templates: Editor → Manage Export Templates. The first export for a
+   platform also downloads its .NET runtime from NuGet.
+2. Project → Export, choose a preset, Export Project. Or run `godot --headless --path . --export-release macOS`.
+
+Before you publish a game, set your own bundle identifier in the macOS preset. It is signed ad hoc, so macOS warns
+about it on other computers until you sign and notarize it. For online play, set the AppId in
+`QuantumServerSettings.tres` before you export.
+
 ## Controls
 
 | Input | Action |

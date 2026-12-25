@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://1c05vg0l4ok6"]
 
 [ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.03-CinderTrail/Materials/VFX-CinderTrail-Scorch.tres" id="1_VFX-CinderTrail-Scorch"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="2_Quad-XZ"]

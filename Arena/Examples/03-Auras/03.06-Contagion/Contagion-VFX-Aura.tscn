@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c3hbn8umurqxw"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/AuraViewObjectNode.cs" id="1_AuraViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.06-Contagion/Materials/VFX-Contagion-Ring.tres" id="8_VFX-Contagion-Ring"]

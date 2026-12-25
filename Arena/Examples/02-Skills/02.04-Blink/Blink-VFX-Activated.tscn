@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dua3d63lib444"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.04-Blink/Materials/VFX-Blink-Ring.tres" id="5_VFX-Blink-Ring"]

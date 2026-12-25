@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://4y78vsjftjw0"]
 
 [ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
 [ext_resource type="Texture2D" path="res://Arena/Textures/UI/BarFrame.png" id="2_BarFrame"]

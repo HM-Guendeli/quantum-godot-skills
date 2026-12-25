@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://qngox8vcw5yo"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.02-Riposte/Materials/VFX-Riposte-Beam.tres" id="6_VFX-Riposte-Beam"]

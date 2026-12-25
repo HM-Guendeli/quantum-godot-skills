@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bsf6gbcrc2ij3"]
 
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.02-PiercingBolt/Materials/VFX-PiercingBolt-Bolt.tres" id="1_VFX-PiercingBolt-Bolt"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Dart.obj" id="2_Dart"]

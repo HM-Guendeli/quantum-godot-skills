@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cdcdb8sja6ur8"]
 
 [ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/UI/UISkillSlot.cs" id="2_UISkillSlot"]

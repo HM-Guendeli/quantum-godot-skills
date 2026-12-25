@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cnst0hxho7nfy"]
 
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Core.tres" id="gpu0_VFX-Fireball-Core"]
 [ext_resource type="Shader" path="res://Arena/Shaders/VFX/ParticleProcess.gdshader" id="gpu1_ParticleProcess"]

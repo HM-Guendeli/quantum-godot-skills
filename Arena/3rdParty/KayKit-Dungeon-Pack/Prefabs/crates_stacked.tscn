@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bqtnsq01edikg"]
 
 [ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Models/crates_stacked.fbx" id="1_crates_stacked"]
 

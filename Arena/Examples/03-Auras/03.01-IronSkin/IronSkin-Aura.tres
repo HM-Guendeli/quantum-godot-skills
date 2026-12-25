@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 275939726037564390
-Icon = "res://Arena/Examples/03-Auras/03.01-IronSkin/IronSkin-Aura-Icon.png"
+Icon = "uid://bcgf71gknv8nl"
 IsDebuff = false
 DisplayName = "Iron Skin"
 Tooltip = "You take 30% less damage."
@@ -29,7 +29,7 @@ OnDeactivateEffects/0/DamageReduction = -19661
 OnRefreshEffects/count = 0
 OnTickEffects/count = 0
 ViewObjects/count = 1
-ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.01-IronSkin/IronSkin-VFX-Aura.tscn"
+ViewObjects/0/Scene = "uid://cf1smc1703cif"
 ViewObjects/0/SpawnEvent = 1
 ViewObjects/0/SpawnFrame = 0
 ViewObjects/0/CancelTime = 0.3

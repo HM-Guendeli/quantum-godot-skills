@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bpecshbicb6sf"]
 
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.05-Firestorm/Materials/VFX-Firestorm-Meteor.tres" id="1_VFX-Firestorm-Meteor"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Shard-Rock.obj" id="2_Shard-Rock"]

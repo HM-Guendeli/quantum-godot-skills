@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 368341121644570452
-Icon = "res://Arena/Examples/03-Auras/03.05-Empower/Empower-Aura-Icon.png"
+Icon = "uid://qk2q1fsesrnd"
 IsDebuff = false
 DisplayName = "Empower"
 Tooltip = "Execute is available."
@@ -27,7 +27,7 @@ OnDeactivateEffects/0/Config = 353730350920014087
 OnRefreshEffects/count = 0
 OnTickEffects/count = 0
 ViewObjects/count = 1
-ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.05-Empower/Empower-VFX-Aura.tscn"
+ViewObjects/0/Scene = "uid://b5vvmvx51crik"
 ViewObjects/0/SpawnEvent = 1
 ViewObjects/0/SpawnFrame = 0
 ViewObjects/0/CancelTime = 0.3

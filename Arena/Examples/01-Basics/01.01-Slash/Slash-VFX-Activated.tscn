@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dxmk1bk1oqw5e"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/01-Basics/01.01-Slash/Materials/VFX-Slash-Arc.tres" id="2_VFX-Slash-Arc"]

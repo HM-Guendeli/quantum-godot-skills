@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cf1smc1703cif"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/AuraViewObjectNode.cs" id="1_AuraViewObjectNode"]
 [ext_resource type="Script" path="res://Arena/Scripts/View/VFX/VfxSkinOverlay.cs" id="6_VfxSkinOverlay"]

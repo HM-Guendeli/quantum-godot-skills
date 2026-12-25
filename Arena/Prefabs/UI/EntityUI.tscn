@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ma6r3alycsrp"]
 
 [ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/UIAuraIcon.tscn" id="1_UIAuraIcon"]
 [ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/UIFloatingText.tscn" id="2_UIFloatingText"]

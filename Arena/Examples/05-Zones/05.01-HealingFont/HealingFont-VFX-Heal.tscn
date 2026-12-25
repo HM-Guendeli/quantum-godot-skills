@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://boc1cmtym6cn7"]
 
 [ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-White-Ring.tres" id="3_VFX-HealingFont-White-Ring"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="4_Quad-XZ"]

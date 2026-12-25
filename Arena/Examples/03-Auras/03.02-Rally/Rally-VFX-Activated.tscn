@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cn4n7ikdkqey1"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Solid.tres" id="2_VFX-Rally-Solid"]

@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d2wfp0d0ntc6a"]
 
 [ext_resource type="Script" path="res://Arena/Scripts/View/Player/PlayerView.cs" id="1_view"]
 [ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumEntityPrototype.cs" id="2_prototype"]

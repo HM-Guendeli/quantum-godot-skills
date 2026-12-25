@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 447436550346505165
-Icon = "res://Arena/Examples/03-Auras/03.07-Burst/Burst-Aura-Icon.png"
+Icon = "uid://sy7jyepmckdy"
 IsDebuff = true
 DisplayName = "Bursted"
 Tooltip = "Took 200 damage from a burst. Further bursts deal no damage and reset Bursted to 3s."
@@ -26,7 +26,7 @@ OnDeactivateEffects/count = 0
 OnRefreshEffects/count = 0
 OnTickEffects/count = 0
 ViewObjects/count = 1
-ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.07-Burst/Burst-VFX-Aura.tscn"
+ViewObjects/0/Scene = "uid://bwi0iu7wi7s0q"
 ViewObjects/0/SpawnEvent = 1
 ViewObjects/0/SpawnFrame = 0
 ViewObjects/0/CancelTime = 0.0

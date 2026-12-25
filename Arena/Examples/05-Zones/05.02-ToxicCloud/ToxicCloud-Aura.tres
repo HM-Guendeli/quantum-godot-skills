@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 330662617905345987
-Icon = "res://Arena/Examples/05-Zones/05.02-ToxicCloud/ToxicCloud-Icon.png"
+Icon = "uid://4c674f8bqw0t"
 IsDebuff = true
 DisplayName = "Toxic Cloud"
 Tooltip = "Taking 180 damage every second while you stand in the cloud. Can't be cleansed."
@@ -26,7 +26,7 @@ OnTickEffects/0/__type = "Quantum.DamageEffect"
 OnTickEffects/0/Amount = 11796480
 OnTickEffects/0/IgnoreOwner = false
 ViewObjects/count = 1
-ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.03-Blight/Blight-VFX-Aura.tscn"
+ViewObjects/0/Scene = "uid://di20nnxb4t2lg"
 ViewObjects/0/SpawnEvent = 1
 ViewObjects/0/SpawnFrame = 0
 ViewObjects/0/CancelTime = 0.3

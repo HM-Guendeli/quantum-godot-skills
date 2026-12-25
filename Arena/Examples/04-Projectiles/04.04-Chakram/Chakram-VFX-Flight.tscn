@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dyo3cjf1t8dbj"]
 
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.04-Chakram/Materials/VFX-Chakram-Blade.tres" id="1_VFX-Chakram-Blade"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Disc-Serrated.obj" id="2_Disc-Serrated"]

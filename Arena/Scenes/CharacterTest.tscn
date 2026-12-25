@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dasegc8ei3ry"]
 
 [ext_resource type="Script" path="res://addons/quantum/Runtime/Authoring/QuantumMap.cs" id="1_map"]
 [ext_resource type="Script" path="res://addons/quantum/Runtime/QuantumSessionStarter.cs" id="2_starter"]

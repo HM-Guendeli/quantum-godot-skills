@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 531333183781215659
-Icon = "res://Arena/Examples/03-Auras/03.06-Contagion/Contagion-Aura-Icon.png"
+Icon = "uid://dn7jnr35d66vr"
 IsDebuff = true
 DisplayName = "Contagion"
 Tooltip = "Every 2s: 45 damage, and a Blight stack on every other enemy within 2.5m (45 damage per second per stack for 6s, up to 3)."
@@ -48,7 +48,7 @@ OnTickEffects/1/Effects/0/AuraOverrides/InitialTickOffset = 0
 OnTickEffects/1/Effects/0/AuraOverrides/OverrideStacks = false
 OnTickEffects/1/Effects/0/AuraOverrides/Stacks = 0
 ViewObjects/count = 1
-ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.06-Contagion/Contagion-VFX-Aura.tscn"
+ViewObjects/0/Scene = "uid://c3hbn8umurqxw"
 ViewObjects/0/SpawnEvent = 1
 ViewObjects/0/SpawnFrame = 0
 ViewObjects/0/CancelTime = 0.3

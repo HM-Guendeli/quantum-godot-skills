@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cd10be1vlwcrv"]
 
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.07-Burst/Materials/VFX-Burst-Ring.tres" id="3_VFX-Burst-Ring"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="4_Quad-XZ"]

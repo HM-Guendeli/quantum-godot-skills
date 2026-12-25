@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b4xrnofvd208t"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/AuraViewObjectNode.cs" id="1_AuraViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.02-Rally/Materials/VFX-Rally-Wood.tres" id="4_VFX-Rally-Wood"]

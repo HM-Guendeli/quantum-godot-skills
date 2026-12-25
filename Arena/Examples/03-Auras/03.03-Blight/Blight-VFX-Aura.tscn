@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://di20nnxb4t2lg"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/AuraViewObjectNode.cs" id="1_AuraViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/03-Auras/03.03-Blight/Materials/VFX-Blight-Disc.tres" id="2_VFX-Blight-Disc"]

@@ -45,5 +45,8 @@ reused object gets `Initialized` again, not `_Ready`.
 
 Scenes load on their first spawn and stay loaded until a game is destroyed (`ViewObjectScenes`).
 
-Export: a config names its scenes in strings, which Godot does not see as dependencies. Export all resources, or list
-the scenes in the preset.
+Prefer `uid://` paths: the file can then be moved or renamed. The inspector's pickers store them. A scene that was not
+saved by the editor may have no UID yet, and is stored as `res://`; save it once in the editor and pick it again.
+
+Export: a config names its scenes and icons in strings, which Godot does not see as dependencies. Keep the preset on
+"Export all resources in the project", or list the files in it.

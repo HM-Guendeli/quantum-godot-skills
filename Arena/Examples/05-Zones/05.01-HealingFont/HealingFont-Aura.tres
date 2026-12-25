@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 409829859479193539
-Icon = "res://Arena/Examples/01-Basics/01.02-Mend/Mend-Icon.png"
+Icon = "uid://b3q3kskrouypl"
 IsDebuff = false
 DisplayName = "Healing Font"
 Tooltip = "Healing 150 every second while you stand in the font."

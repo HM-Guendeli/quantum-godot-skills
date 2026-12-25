@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://deiay7bpfxlnu"]
 
 [ext_resource type="Material" path="res://Arena/Examples/05-Zones/05.01-HealingFont/Materials/VFX-HealingFont-Light-Surface.tres" id="1_VFX-HealingFont-Light-Surface"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="2_Quad-XZ"]

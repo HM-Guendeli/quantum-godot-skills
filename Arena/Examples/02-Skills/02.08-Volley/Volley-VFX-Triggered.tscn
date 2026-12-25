@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://drrf6twik4ku7"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.08-Volley/Materials/VFX-Volley-Ring.tres" id="2_VFX-Volley-Ring"]

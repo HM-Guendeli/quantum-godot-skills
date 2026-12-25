@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b4ksj8jlyu4uu"]
 
 [ext_resource type="Theme" path="res://Common/UITheme.tres" id="1_UITheme"]
 [ext_resource type="PackedScene" path="res://Arena/Prefabs/UI/UISkillSlot.tscn" id="2_UISkillSlot"]

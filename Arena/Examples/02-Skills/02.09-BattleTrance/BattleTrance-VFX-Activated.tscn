@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ds1ray5dd5p15"]
 
 [ext_resource type="Script" path="res://addons/quantum_skills/Runtime/SkillViewObjectNode.cs" id="1_SkillViewObjectNode"]
 [ext_resource type="Material" path="res://Arena/Examples/02-Skills/02.09-BattleTrance/Materials/VFX-BattleTrance-Poison-Solid.tres" id="8_VFX-BattleTrance-Poison-Solid"]

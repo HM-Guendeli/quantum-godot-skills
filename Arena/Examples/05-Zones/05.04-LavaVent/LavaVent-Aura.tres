@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 469212654929670486
-Icon = "res://Arena/Examples/05-Zones/05.03-CinderTrail/CinderTrail-Icon.png"
+Icon = "uid://djbi0h67utsjx"
 IsDebuff = true
 DisplayName = "Lava Vent"
 Tooltip = "Burning for 150 damage every second while you stand in the lava."

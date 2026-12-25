@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b3mxkap7o4cb0"]
 
 [ext_resource type="Material" path="res://Arena/Examples/04-Projectiles/04.01-Fireball/Materials/VFX-Fireball-Ring.tres" id="7_VFX-Fireball-Ring"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="8_Quad-XZ"]

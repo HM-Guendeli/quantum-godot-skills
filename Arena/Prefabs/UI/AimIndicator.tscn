@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://baqhoqtnydial"]
 
 [ext_resource type="Material" path="res://Arena/Materials/UI/UI-AimIndicator.tres" id="1_UI-AimIndicator"]
 [ext_resource type="Mesh" path="res://Arena/Models/VFX/Quad-XZ.obj" id="2_Quad-XZ"]

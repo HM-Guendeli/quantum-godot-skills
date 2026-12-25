@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bcx5h20es0evu"]
 
 [ext_resource type="Script" path="res://Common/UIButton.cs" id="1_button"]
 [ext_resource type="Texture2D" path="res://Common/Graphics/Frame.png" id="2_frame"]

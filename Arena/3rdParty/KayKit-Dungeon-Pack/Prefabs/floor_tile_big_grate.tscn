@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dpb3ceidrn4jr"]
 
 [ext_resource type="PackedScene" path="res://Arena/3rdParty/KayKit-Dungeon-Pack/Models/floor_tile_big_grate.fbx" id="1_floor_tile_big_grate"]
 

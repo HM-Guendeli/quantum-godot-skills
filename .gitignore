@@ -33,3 +33,7 @@ Arena/.DS_Store
 
 # Rider settings
 .idea/
+
+# Exported games
+/Export/*
+!/Export/.gdignore

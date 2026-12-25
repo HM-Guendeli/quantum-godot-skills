@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 AssetType = "Quantum.Addons.Skills.AuraConfig"
 Guid = 497863468815714922
-Icon = "res://Arena/Examples/03-Auras/03.03-Blight/Blight-Aura-Icon.png"
+Icon = "uid://cy0in25lep107"
 IsDebuff = true
 DisplayName = "Blight"
 Tooltip = "Taking 45 damage every second per stack. Up to 3 stacks."
@@ -26,7 +26,7 @@ OnTickEffects/0/__type = "Quantum.DamageEffect"
 OnTickEffects/0/Amount = 2949120
 OnTickEffects/0/IgnoreOwner = false
 ViewObjects/count = 1
-ViewObjects/0/Scene = "res://Arena/Examples/03-Auras/03.03-Blight/Blight-VFX-Aura.tscn"
+ViewObjects/0/Scene = "uid://di20nnxb4t2lg"
 ViewObjects/0/SpawnEvent = 1
 ViewObjects/0/SpawnFrame = 0
 ViewObjects/0/CancelTime = 0.3
